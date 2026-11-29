@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Solvrik App — Mobile App Experience</title>
+  <meta name="theme-color" content="#050811" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: #0d1424;
+      --card: #121c33;
+      --border: rgba(148, 163, 184, 0.16);
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --purple: #8b5cf6;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+    .app-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(9, 15, 28, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .app-bar-left { display: flex; align-items: center; gap: 10px; }
+    .app-logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: grid; place-items: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px;
+    }
+    .app-bar h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+    .app-bar span { font-size: 11px; color: #34d399; font-weight: 600; display: block; }
+    .btn-install {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .install-banner {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 18px; padding: 16px; margin-bottom: 16px;
+    }
+    .install-banner h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 4px; }
+    .install-banner p { font-size: 12.8px; color: #cbd5e1; margin-bottom: 12px; }
+
+    .sec-label {
+      font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px;
+    }
+
+    .native-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .card-main { display: flex; align-items: center; gap: 12px; }
+    .tile-ico {
+      width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 22px;
+    }
+    .native-card h3 { font-size: 15px; font-weight: 700; }
+    .native-card p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge-pro {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px; margin-top: 5px;
+      background: rgba(16, 185, 129, 0.15); color: #34d399;
+    }
+
+    .open-pill {
+      background: #2563eb; color: #fff; border: none; text-decoration: none;
+      padding: 9px 13px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .open-pill.alt {
+      background: rgba(16, 185, 129, 0.16); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .list-row {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 14px; margin-bottom: 9px;
+      display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+    .list-row b { font-size: 13.5px; display: block; }
+    .list-row span { font-size: 11.5px; color: var(--muted); }
+
+    .profile-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    }
+    .support-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(37, 99, 235, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px; padding: 16px;
+    }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(9, 15, 28, 0.96); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px;
+    }
+    .tab-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 600; padding: 5px; border-radius: 10px; cursor: pointer;
+    }
+    .tab-btn.active { color: #60a5fa; background: rgba(59, 130, 246, 0.14); }
+  </style>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-bar-left">
+      <div class="app-logo">S</div>
+      <div>
+        <h1>Solvrik App</h1>
+        <span>Zero-Knowledge Mobile Hub</span>
+      </div>
+    </div>
+    <button class="btn-install" onclick="installShortcut()">📲 Install</button>
+  </header>
+
+  <div class="container">
+    <!-- TAB 1: HOME / APP EDITION BOTS -->
+    <div id="tab-home" class="tab-page active">
+      <div class="install-banner">
+        <h2>Chrome Shortcut / App Install</h2>
+        <p>Is page ko apne phone ke Home Screen par app icon ki tarah add karein — fast launch aur clean app experience ke liye.</p>
+        <button class="btn-install" onclick="installShortcut()">📲 Add Solvrik App to Home Screen</button>
+      </div>
+
+      <div class="sec-label">App Edition Bots &amp; Suites</div>
+
+      <div class="native-card">
+        <div class="card-main">
+          <div class="tile-ico" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">🧰</div>
+          <div>
+            <h3>Solvrik ToolBox · App Edition</h3>
+            <p>165+ tools, PDF Ink Saver &amp; 20KB Exam Photo</p>
+            <span class="badge-pro">APP EDITION • INSTANT</span>
+          </div>
+        </div>
+        <button class="open-pill alt" onclick="openTg('SolvrikToolsBot')">Launch</button>
+      </div>
+
+      <div class="native-card">
+        <div class="card-main">
+          <div class="tile-ico" style="background:linear-gradient(135deg,#059669,#10b981)">🎬</div>
+          <div>
+            <h3>Solvrik Media · App Edition</h3>
+            <p>Media downloader, audio tools &amp; video trimmer</p>
+            <span class="badge-pro">APP EDITION • FAST</span>
+          </div>
+        </div>
+        <button class="open-pill alt" onclick="openTg('SolvrikMediaBot')">Launch</button>
+      </div>
+
+      <div class="native-card">
+        <div class="card-main">
+          <div class="tile-ico" style="background:linear-gradient(135deg,#d97706,#f59e0b)">📚</div>
+          <div>
+            <h3>Solvrik Notes · App Edition</h3>
+            <p>CBSE, State Boards, JEE, NEET &amp; SSC library</p>
+            <span class="badge-pro">APP EDITION • FREE LIBRARY</span>
+          </div>
+        </div>
+        <button class="open-pill alt" onclick="openTg('SolvrikNotesBot')">Launch</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: STUDIOS & TOOLS -->
+    <div id="tab-studios" class="tab-page">
+      <div class="sec-label">On-Device Studios</div>
+
+      <div class="native-card">
+        <div class="card-main">
+          <div class="tile-ico" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">🎨</div>
+          <div>
+            <h3>Solvrik Pro Studio</h3>
+            <p>4-corner crop, exact KB/MB &amp; PDF Ink Saver</p>
+            <span class="badge-pro">100% LOCAL PRIVACY</span>
+          </div>
+        </div>
+        <a class="open-pill" href="studio.html">Open</a>
+      </div>
+
+      <div class="native-card">
+        <div class="card-main">
+          <div class="tile-ico" style="background:linear-gradient(135deg,#10b981,#0284c7)">🎧</div>
+          <div>
+            <h3>Solvrik Media Studio</h3>
+            <p>500MB+ audio extract, trim &amp; volume boost</p>
+            <span class="badge-pro">ON-DEVICE ENGINE</span>
+          </div>
+        </div>
+        <a class="open-pill" href="media.html">Open</a>
+      </div>
+    </div>
+
+    <!-- TAB 3: PROFILE / MENU (TOOLS + SOCIALS + SUPPORT AT BOTTOM) -->
+    <div id="tab-menu" class="tab-page">
+      <div class="profile-box">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="tile-ico" style="background:linear-gradient(135deg,#2563eb,#10b981)">🔒</div>
+          <div>
+            <h3 style="font-size:16px">Solvrik Zero-Knowledge Profile</h3>
+            <p style="font-size:12px;color:#34d399;font-weight:600">0 Bytes Stored • Local First Privacy</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-label">Web Links &amp; Tools</div>
+      <a class="list-row" href="index.html">
+        <div><b>Solvrik Store (Full Hub)</b><span>solvrikhq.github.io</span></div>
+        <span>↗</span>
+      </a>
+      <a class="list-row" href="studio.html">
+        <div><b>Pro Studio Web</b><span>Photo &amp; PDF Ink Saver</span></div>
+        <span>↗</span>
+      </a>
+      <a class="list-row" href="media.html">
+        <div><b>Media Studio Web</b><span>Audio Extractor &amp; Trimmer</span></div>
+        <span>↗</span>
+      </a>
+
+      <div class="sec-label">Social Links</div>
+      <div class="list-row" onclick="openTg('SolvrikHQ')">
+        <div><b>Telegram Channel</b><span>@SolvrikHQ</span></div>
+        <span>↗</span>
+      </div>
+      <a class="list-row" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
+        <div><b>Instagram</b><span>@solvrik.hq</span></div>
+        <span>↗</span>
+      </a>
+      <a class="list-row" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">
+        <div><b>YouTube Shorts</b><span>@SolvrikHQ</span></div>
+        <span>↗</span>
+      </a>
+
+      <!-- SUPPORT AT THE VERY BOTTOM OF PROFILE SECTION -->
+      <div class="support-card">
+        <h3 style="font-size:15.5px;margin-bottom:4px">💬 Solvrik Support &amp; Help Desk</h3>
+        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:12px">
+          Koi help, bug report ya custom bot/website query ho toh seedha Support Desk se connect karein.
+        </p>
+        <button class="open-pill" style="width:100%;padding:11px" onclick="openTg('SolvrikSupportBot')">
+          🚀 Contact Support Desk
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-bar">
+    <button class="tab-btn active" onclick="switchTab('tab-home', this)">
+      <span>🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab-studios', this)">
+      <span>⚡</span>
+      <span>Studios</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab-menu', this)">
+      <span>👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTg(user) {
+      const clean = user.replace(/^@/, '');
+      window.location.href = `tg://resolve?domain=${clean}`;
+      setTimeout(() => {
+        if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener');
+      }, 900);
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function installShortcut() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert('📲 Chrome se Home Screen shortcut banane ke liye:\n\nUpar 3-dots (⋮) → "Install app" ya "Add to Home screen" dabayein.');
+      }
+    }
+  </script>
+</body>
+</html>
