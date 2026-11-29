@@ -429,4 +429,322 @@
       <div class="query-box">
         <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:8px">⚡ Quick Query Launcher</div>
         <select id="q-topic">
-          <option value="Custom Bot / Website Order">🛠️ Custom Bot / Website /
+          <option value="Custom Bot / Website Order">🛠️ Custom Bot / Website / App Banwana Hai</option>
+          <option value="Tool Help / Issue Report">⚠️ Kisi Tool Mein Help / Issue Report</option>
+          <option value="Study Notes / Feature Request">📚 Study Notes / Naya Tool Request</option>
+          <option value="General Query">💬 General Question / Partnership</option>
+        </select>
+        <input type="text" id="q-text" placeholder="Apna message ya requirement likhein (optional)..." />
+        <button onclick="sendQuickQuery()" class="act-btn act-web" style="width:100%;padding:11px">
+          🚀 Send Query to Support Desk
+        </button>
+      </div>
+    </section>
+
+    <div id="socials-sec" class="sec-hdr">
+      <h3>Official Socials &amp; Direct Links</h3>
+      <span>CONNECT WITH SOLVRIK</span>
+    </div>
+    <section id="social-grid" class="grid-4"></section>
+
+    <section class="privacy-vault" id="privacy-section">
+      <h3>🔒 Solvrik Zero-Knowledge Privacy Guarantee</h3>
+      <div class="pv-grid">
+        <div class="pv-item">
+          <b>1. 100% Client-Side Engine</b>
+          <span>Mini Apps aur Android APKs aapke apne device par process karte hain — aapki file server par upload nahi hoti.</span>
+        </div>
+        <div class="pv-item">
+          <b>2. Auto-Purge Bot Workers</b>
+          <span>Telegram bots mein bheji gayi files process hote hi temporary RAM se wipe ho jaati hain.</span>
+        </div>
+        <div class="pv-item">
+          <b>3. Zero Trackers &amp; Zero Ads</b>
+          <span>Na third-party ad SDKs, na personal data harvesting, aur na koi unnecessary permissions.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Solvrik HQ · Zero-Knowledge Tech Ecosystem</span>
+      <span>Solvrik Web · Browser &amp; Android Hub</span>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" onclick="navJump('store-sec', null, this)">
+      <span class="ico">🌐</span>
+      <span>Web</span>
+    </button>
+    <a class="bnav-btn" href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk">
+      <span class="ico">⬇️</span>
+      <span>Store APK</span>
+    </a>
+    <button class="bnav-btn" onclick="openMiniAppsModal()">
+      <span class="ico">⚡</span>
+      <span>Mini Apps</span>
+    </button>
+    <button class="bnav-btn" onclick="navJump('support-sec', null, this)">
+      <span class="ico">💬</span>
+      <span>Support</span>
+    </button>
+  </nav>
+
+  <div class="modal-bg" id="app-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet" id="modal-content"></div>
+  </div>
+
+  <script>
+    function navJump(targetId, topBtn, bottomBtn) {
+      if (topBtn) {
+        document.querySelectorAll('#top-nav-links button').forEach(b => b.classList.remove('active'));
+        topBtn.classList.add('active');
+      }
+      if (bottomBtn) {
+        document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+        bottomBtn.classList.add('active');
+      }
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+
+    function openMiniAppsModal() {
+      document.getElementById('modal-content').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px">⚡ Solvrik Mini Apps &amp; APKs</h3>
+            <div style="font-size:12px;color:#34d399;font-weight:600">100% On-Device • Zero Server Upload</div>
+          </div>
+          <button onclick="closeModal()" style="background:#1e293b;border:none;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-weight:700">✕</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk" style="display:flex;align-items:center;justify-content:space-between;background:#121c33;border:1px solid #10b981;padding:14px;border-radius:14px;text-decoration:none;color:#fff">
+            <div>
+              <b style="display:block;font-size:15px">🏪 Solvrik Store APK (Official Hub)</b>
+              <span style="font-size:12px;color:#94a3b8">Direct App Installs &amp; Auto-Updates</span>
+            </div>
+            <span style="background:#10b981;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700">APK</span>
+          </a>
+          <a href="studio.html" style="display:flex;align-items:center;justify-content:space-between;background:#121c33;border:1px solid rgba(148,163,184,0.18);padding:14px;border-radius:14px;text-decoration:none;color:#fff">
+            <div>
+              <b style="display:block;font-size:15px">🎨 Solvrik Pro Studio</b>
+              <span style="font-size:12px;color:#94a3b8">4-Corner Crop, Exact KB/MB &amp; PDF Ink Saver</span>
+            </div>
+            <span style="background:#2563eb;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700">Open</span>
+          </a>
+          <a href="media.html" style="display:flex;align-items:center;justify-content:space-between;background:#121c33;border:1px solid rgba(148,163,184,0.18);padding:14px;border-radius:14px;text-decoration:none;color:#fff">
+            <div>
+              <b style="display:block;font-size:15px">🎬 Solvrik Media Studio</b>
+              <span style="font-size:12px;color:#94a3b8">500MB+ Audio Extractor, Video Trim &amp; Boost</span>
+            </div>
+            <span style="background:#10b981;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700">Open</span>
+          </a>
+        </div>
+      `;
+      document.getElementById('app-modal').classList.add('open');
+    }
+
+    function openTelegramDirect(username, prefillText) {
+      const clean = username.replace(/^@/, '');
+      const textParam = prefillText ? `&text=${encodeURIComponent(prefillText)}` : '';
+      window.location.href = `tg://resolve?domain=${clean}${textParam}`;
+      setTimeout(() => {
+        if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener');
+      }, 900);
+    }
+
+    function sendQuickQuery() {
+      const topic = document.getElementById('q-topic').value;
+      const msg = (document.getElementById('q-text').value || '').trim();
+      const full = msg ? `[${topic}] ${msg}` : `[${topic}] Hi Solvrik Support, mujhe help chahiye.`;
+      openTelegramDirect('SolvrikSupportBot', full);
+    }
+
+    const STORE_APPS = [
+      {
+        id: 'solvrik-store-app',
+        name: 'Solvrik Store (Official App Hub)',
+        sub: 'Direct Android APK • Auto-Updates • Pre-Registration',
+        version: 'v5.0 Live',
+        cats: ['apk'],
+        icon: '🏪',
+        grad: 'linear-gradient(135deg, #2563eb, #10b981)',
+        desc: 'Solvrik ka official Android App Store — yahan se Solvrik Media, ToolBox aur Notes apps direct install aur auto-update karein.',
+        bullets: ['• 1-Tap Direct APK Install & Auto-Update Alerts', '• Pre-Register for Solvrik ToolBox & Notes', '• Zero Ads, Zero Trackers (~5.4 MB)'],
+        tags: ['Official Store APK', 'Auto-Updates', 'Android'],
+        webUrl: 'https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk',
+        webBtnLabel: '⬇️ Download Store APK',
+        tgUser: 'SolvrikHQ',
+        botBtnLabel: '📢 Official Channel'
+      },
+      {
+        id: 'media-suite',
+        name: 'Solvrik Media & Studio ⚡',
+        sub: 'Android App + Web Mini App + Bot • YouTube & 16 Tools',
+        version: 'v1.4 APK Live',
+        cats: ['apk', 'dual'],
+        icon: '🎬',
+        grad: 'linear-gradient(135deg, #059669, #10b981)',
+        desc: 'YouTube, Shorts & Reels HD MP4/MP3 downloader + 16 on-device Video & Audio editing tools. Direct APK download karein ya Web Studio chalayein.',
+        bullets: ['• Direct YouTube / Shorts / Reels Quality Picker', '• 16 On-Device Studio Tools (MP3, Trim, Lo-Fi, Boost)', '• Available as Android APK + Web App + Bot'],
+        tags: ['Direct Media APK', '16 Studio Tools', 'No Server Limit'],
+        webUrl: 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk',
+        webBtnLabel: '⬇️ Download Media APK',
+        tgUser: 'SolvrikMediaBot',
+        botBtnLabel: '🤖 Media Bot / Web'
+      },
+      {
+        id: 'toolbox-suite',
+        name: 'Solvrik ToolBox & Pro Studio ⚡',
+        sub: '165+ Tools • Auto-Crop • KB/MB • PDF Ink Saver',
+        version: 'v4.2 HD',
+        cats: ['dual', 'student'],
+        icon: '🧰',
+        grad: 'linear-gradient(135deg, #2563eb, #06b6d4)',
+        desc: 'Students aur exam forms ke liye complete utility suite — Mini App mein 4-corner crop & PDF Ink Saver, aur Bot mein 165+ instant tools.',
+        bullets: ['• Auto-Crop + Movable 4-Corner ID Card Scan', '• Exact 10 KB – 5 MB Exam Photo & Passport', '• High-DPI PDF Ink Saver (APK Coming Soon)'],
+        tags: ['Zero-Upload Local', '165+ Tools', 'SSC/UPSC/JEE'],
+        webUrl: 'studio.html',
+        tgUser: 'SolvrikToolsBot'
+      },
+      {
+        id: 'notes-hub',
+        name: 'Solvrik All-India Notes',
+        sub: 'CBSE • 6 State Boards • JEE • NEET • CUET • SSC',
+        version: 'v2.1 Special',
+        cats: ['student'],
+        icon: '📚',
+        grad: 'linear-gradient(135deg, #d97706, #f59e0b)',
+        desc: 'All-India boards aur competitive exams ki structured chapter-wise notes & PYQs library seedha Telegram par free.',
+        bullets: ['• CBSE Class 9, 10, 11 & 12 NCERT Notes', '• UP, Bihar, MP, Rajasthan, Haryana & MH Boards', '• JEE, NEET, CUET, NDA & SSC Material'],
+        tags: ['All-India Syllabus', 'Free Library', 'Exam Ready'],
+        webUrl: null,
+        tgUser: 'SolvrikNotesBot',
+        botBtnLabel: '🤖 Open Notes Bot'
+      }
+    ];
+
+    const PRIVATE_SYSTEMS = [
+      {
+        icon: '🤖', tag: 'PRIVATE · PIN LOCKED', name: 'AI Laptop Controller',
+        desc: 'Multi-AI voice & Telegram remote workstation controller with built-in privacy guard.',
+        bullets: ['• Multi-AI Engine (Groq + Gemini Fallback)', '• Hotkey Voice Assistant, RAM Doctor & Auto-Clean', '• Remote Screenshot, Cam Check & Sleep'],
+        foot: '🔒 Private in-house system — custom builds on request'
+      },
+      {
+        icon: '🛡️', tag: 'PRIVATE · SECURITY', name: 'Laptop Unlock Alert',
+        desc: 'Real-time Telegram security alert system triggered instantly on every login or unlock.',
+        bullets: ['• Instant Unlock & Login Timestamp Alerts', '• Lightweight Background Windows Integration', '• Zero External Server Exposure'],
+        foot: '🔒 Private in-house system — custom builds on request'
+      }
+    ];
+
+    const SERVICES = [
+      {
+        icon: '🤖', tag: 'FROM ₹799', name: 'Custom Telegram Bots',
+        desc: 'Paid/VIP bots, Notes library, Force Join, Broadcast, Auto-Downloaders & Admin Panels.',
+        bullets: ['• 24×7 Cloud Deployment Ready', '• Built-in UPI / VIP & Key System', '• Complete Admin Control Panel'],
+        btn: '💬 Order Custom Bot'
+      },
+      {
+        icon: '🌐', tag: 'FROM ₹999', name: 'Websites, Web Apps & AI Tools',
+        desc: 'Fast dark-tech websites, coaching portals, Telegram Mini Apps & AI automation scripts.',
+        bullets: ['• Desktop + Mobile App-Style UI', '• Zero Bloat & Client-Side Privacy', '• Custom Calculators & Dashboards'],
+        btn: '💬 Order Website / App'
+      }
+    ];
+
+    const SOCIALS = [
+      { name: 'Telegram Hub', handle: '@SolvrikHQ', action: () => openTelegramDirect('SolvrikHQ') },
+      { name: 'Support Desk', handle: '@SolvrikSupportBot', action: () => openTelegramDirect('SolvrikSupportBot') },
+      { name: 'Instagram', handle: '@solvrik.hq', url: 'https://www.instagram.com/solvrik.hq/' },
+      { name: 'YouTube Shorts', handle: '@SolvrikHQ', url: 'https://www.youtube.com/@SolvrikHQ' }
+    ];
+
+    let activeCat = 'all';
+    function setCategory(cat, chipEl) {
+      activeCat = cat;
+      if (chipEl) {
+        document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+        chipEl.classList.add('active');
+      }
+      filterStore();
+    }
+
+    function filterStore() {
+      const q = (document.getElementById('store-search').value || '').trim().toLowerCase();
+      const filtered = STORE_APPS.filter(app => {
+        const catOk = activeCat === 'all' || app.cats.includes(activeCat);
+        const qOk = !q || app.name.toLowerCase().includes(q) || app.sub.toLowerCase().includes(q) || app.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      document.getElementById('grid-count').textContent = `${filtered.length} Product${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('store-grid').innerHTML = filtered.map(app => `
+        <article class="app-card">
+          <div>
+            <div class="app-top">
+              <div class="app-ico" style="background:${app.grad}">${app.icon}</div>
+              <div class="app-meta">
+                <div class="app-title-row">
+                  <h4>${app.name}</h4>
+                  <span class="v-badge">${app.version}</span>
+                </div>
+                <div class="app-sub">${app.sub}</div>
+              </div>
+            </div>
+            <p class="app-desc">${app.desc}</p>
+            <ul class="app-bullets">${app.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+            <div class="app-tags">${app.tags.map(t => `<span class="mini-tag">${t}</span>`).join('')}</div>
+          </div>
+          <div class="app-actions">
+            ${app.webUrl ? `<a class="act-btn act-web" href="${app.webUrl}">${app.webBtnLabel || '🌐 Open Web App'}</a>` : ''}
+            <button class="act-btn act-bot" onclick="openTelegramDirect('${app.tgUser}')">${app.botBtnLabel || '🤖 Open Bot Version'}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderStatic() {
+      document.getElementById('private-grid').innerHTML = PRIVATE_SYSTEMS.map(p => `
+        <article class="app-card" style="cursor:default">
+          <div>
+            <div class="app-top">
+              <div class="app-ico" style="background:linear-gradient(135deg,#334155,#1e293b)">${p.icon}</div>
+              <div class="app-meta"><div class="app-title-row"><h4>${p.name}</h4><span class="v-badge priv">${p.tag}</span></div></div>
+            </div>
+            <p class="app-desc">${p.desc}</p>
+            <ul class="app-bullets">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#fbbf24;border-top:1px solid var(--border);padding-top:10px;margin-top:12px">${p.foot}</div>
+        </article>
+      `).join('');
+
+      document.getElementById('services-grid').innerHTML = SERVICES.map(sv => `
+        <article class="app-card" style="cursor:default">
+          <div>
+            <div class="app-top">
+              <div class="app-ico" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">${sv.icon}</div>
+              <div class="app-meta"><div class="app-title-row"><h4>${sv.name}</h4><span class="v-badge">${sv.tag}</span></div></div>
+            </div>
+            <p class="app-desc">${sv.desc}</p>
+            <ul class="app-bullets">${sv.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          </div>
+          <div class="app-actions"><button class="act-btn act-web" onclick="openTelegramDirect('SolvrikSupportBot')">${sv.btn}</button></div>
+        </article>
+      `).join('');
+
+      document.getElementById('social-grid').innerHTML = SOCIALS.map((s, idx) =>
+        s.url
+          ? `<a href="${s.url}" target="_blank" rel="noopener" class="soc-tile"><div class="soc-left"><strong>${s.name}</strong><span>${s.handle}</span></div><span class="soc-arrow">↗</span></a>`
+          : `<div onclick="SOCIALS[${idx}].action()" class="soc-tile"><div class="soc-left"><strong>${s.name}</strong><span>${s.handle}</span></div><span class="soc-arrow">↗</span></div>`
+      ).join('');
+    }
+
+    function closeModal() { document.getElementById('app-modal').classList.remove('open'); }
+    renderStatic();
+    filterStore();
+  </script>
+</body>
+</html>
