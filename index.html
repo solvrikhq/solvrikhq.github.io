@@ -2,99 +2,431 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solvrik HQ — Official App Store & Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Solvrik Web — Official Tech &amp; Tools Hub</title>
+  <meta name="description" content="Solvrik Web: 100% Faceless, Zero-Knowledge Tech Ecosystem — 180+ Student Utility Tools, Mini Apps, Media Studio, All-India Notes Library, and Custom AI Bots." />
+  <meta name="keywords" content="Solvrik, Solvrik Web, Solvrik Store, Solvrik HQ, SolvrikToolsBot, SolvrikMediaBot, SolvrikNotesBot, PDF Ink Saver, 20 KB Photo Compressor" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://solvrikhq.github.io/" />
+  <meta name="theme-color" content="#050811" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #050811; color: #f8fafc; line-height: 1.6; }
-    .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
-    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid #1e293b; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #10b981); display: grid; place-items: center; font-weight: 800; font-size: 20px; }
-    .hero { margin-top: 28px; background: linear-gradient(145deg, #0f172a, #121c33); border: 1px solid #10b981; border-radius: 18px; padding: 26px; }
-    .badge { display: inline-block; background: #064e3b; color: #34d399; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-    h1 { font-size: 26px; margin-bottom: 8px; }
-    p.sub { color: #94a3b8; font-size: 14.5px; margin-bottom: 18px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; }
-    .btn-primary { background: #2563eb; color: #fff; }
-    .btn-green { background: #10b981; color: #fff; }
-    .btn-outline { background: #090f1c; color: #e2e8f0; border: 1px solid #334155; }
-    h2 { font-size: 13px; letter-spacing: 0.08em; color: #94a3b8; margin: 28px 0 12px; text-transform: uppercase; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .card { background: #121c33; border: 1px solid #1e293b; border-radius: 16px; padding: 18px; }
-    .card h3 { font-size: 17px; margin: 8px 0 4px; }
-    .tag { font-size: 12px; color: #34d399; font-weight: 600; }
-    .tag.soon { color: #fbbf24; }
-    .card p { font-size: 13px; color: #94a3b8; margin: 8px 0 14px; }
-    .steps { background: #090f1c; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; margin-top: 22px; font-size: 13.5px; color: #cbd5e1; }
-    .steps li { margin-left: 18px; margin-top: 6px; }
+    :root {
+      --bg: #050811;
+      --card: rgba(17, 25, 44, 0.80);
+      --card-hover: rgba(24, 36, 62, 0.96);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-glow: rgba(59, 130, 246, 0.45);
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    [id] { scroll-margin-top: 86px; }
+
+    .bg-mesh {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    }
+
+    .top-strip {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 7px 12px;
+      background: rgba(37, 99, 235, 0.13);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: #bae6fd; text-align: center;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+      background: var(--emerald); box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .app-shell {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto;
+      padding: 14px 16px 64px;
+    }
+
+    .topbar {
+      position: sticky; top: 10px; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px;
+      background: rgba(9, 15, 28, 0.92);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; color: inherit; min-width: 0; cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: grid; place-items: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px; color: #fff;
+    }
+    .brand-txt { white-space: nowrap; }
+    .brand-txt h1 { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; line-height: 1.15; }
+    .brand-txt span { display: block; font-size: 10px; color: #34d399; font-weight: 600; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 4px; border-radius: 12px;
+    }
+    .nav-links button {
+      background: none; border: none; color: var(--muted);
+      font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap;
+      padding: 6px 12px; border-radius: 9px; cursor: pointer;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      background: rgba(59, 130, 246, 0.18); color: var(--text);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .privacy-pill {
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      padding: 6px 10px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .app-cta-btn {
+      padding: 7px 12px; border: none; border-radius: 10px; white-space: nowrap;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    .search-wrap { margin-top: 14px; position: relative; }
+    .search-input {
+      width: 100%; padding: 13px 16px 13px 44px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: #fff; font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; pointer-events: none; }
+
+    .hero-banner {
+      margin-top: 14px; padding: 24px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.52) 0%, rgba(15, 23, 42, 0.94) 55%, rgba(6, 78, 59, 0.42) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 20px;
+      background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .hero-banner h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(22px, 3.2vw, 33px); line-height: 1.16; margin-top: 10px;
+    }
+    .hero-banner p { color: #cbd5e1; font-size: 13.8px; line-height: 1.56; margin-top: 9px; max-width: 54ch; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-primary {
+      padding: 11px 17px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    }
+    .btn-ghost {
+      padding: 11px 16px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      color: #f8fafc; font-weight: 600; font-size: 13.5px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-box { background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+    .stat-box b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #38bdf8; }
+    .stat-box span { font-size: 11.5px; color: var(--muted); }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex: 0 0 auto; padding: 8px 15px; border-radius: 22px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .cat-chip.active { background: #f8fafc; color: #050811; border-color: #f8fafc; }
+
+    .sec-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .sec-hdr h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18.5px; }
+    .sec-hdr span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
+
+    .store-grid, .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .app-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 17px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s, border-color 0.2s; cursor: pointer;
+    }
+    .app-card:hover { transform: translateY(-2px); border-color: var(--border-glow); background: var(--card-hover); }
+    .app-top { display: flex; gap: 12px; align-items: flex-start; }
+    .app-ico {
+      width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 25px;
+    }
+    .app-meta { flex: 1; min-width: 0; }
+    .app-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .app-title-row h4 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: #f8fafc; }
+    .v-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      padding: 2px 6px; border-radius: 6px;
+      background: rgba(59, 130, 246, 0.18); color: #60a5fa; font-weight: 600;
+    }
+    .v-badge.priv { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+    .app-sub { font-size: 12px; color: #34d399; font-weight: 600; margin-top: 2px; }
+    .app-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 10px; }
+    .app-bullets { list-style: none; font-size: 12.5px; color: #cbd5e1; margin-top: 9px; }
+    .app-bullets li { padding: 2px 0; }
+    .app-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .mini-tag {
+      font-size: 11px; padding: 3px 8px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05); color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .app-actions {
+      display: flex; gap: 8px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .act-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: none;
+      font-size: 12.5px; font-weight: 700; text-align: center; text-decoration: none;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .act-web { background: #2563eb; color: #fff; }
+    .act-bot { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .soc-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+    .soc-left strong { display: block; font-size: 14px; font-weight: 700; }
+    .soc-left span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
+    .soc-arrow { color: var(--cyan); font-weight: 700; }
+
+    .privacy-vault {
+      margin-top: 28px; padding: 20px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.32), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .privacy-vault h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #34d399; }
+    .pv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .pv-item { background: rgba(5, 8, 17, 0.55); border: 1px solid var(--border); border-radius: 13px; padding: 13px; }
+    .pv-item b { display: block; font-size: 13.5px; color: #f8fafc; margin-bottom: 4px; }
+    .pv-item span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .support-desk {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.38), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 20px; padding: 22px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+    }
+    .support-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 20px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399; font-size: 11px; font-weight: 700; margin-bottom: 8px;
+    }
+    .support-desk h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 6px; }
+    .support-desk p { font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+    .query-box {
+      background: rgba(5, 8, 17, 0.68); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px;
+    }
+    .query-box select, .query-box input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #0b1222; border: 1px solid var(--border);
+      color: #fff; font-size: 13px; margin-bottom: 9px; outline: none;
+    }
+
+    footer {
+      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+    }
+
+    .bottom-nav { display: none; }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 520px;
+      background: #0f172a; border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 22px; padding: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links, .privacy-pill { display: none; }
+      .hero-banner, .store-grid, .grid-2, .pv-grid, .support-desk { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app-shell { padding-bottom: 92px; }
+      .bottom-nav {
+        display: grid;
+        position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 50;
+        width: min(520px, calc(100% - 24px));
+        background: rgba(11, 17, 32, 0.95);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 20px;
+        padding: 7px 10px; grid-template-columns: repeat(4, 1fr); gap: 4px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      }
+      .bnav-btn {
+        background: none; border: none; color: var(--muted);
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        padding: 6px 4px; border-radius: 13px; cursor: pointer;
+        font-size: 10.5px; font-weight: 600; text-decoration: none;
+      }
+      .bnav-btn span.ico { font-size: 18px; }
+      .bnav-btn.active { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo">S</div>
-        <div>
-          <strong>Solvrik HQ</strong><br />
-          <small style="color:#34d399;">Official Android Ecosystem & Web Studio</small>
+  <div class="bg-mesh"></div>
+
+  <div class="top-strip">
+    <span class="pulse-dot"></span>
+    <span>SOLVRIK.WEB // SOLVRIK STORE &amp; MEDIA APK LIVE · 100% ZERO-KNOWLEDGE PRIVACY</span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div onclick="window.scrollTo({top:0,behavior:'smooth'})" class="brand">
+        <div class="brand-icon">S</div>
+        <div class="brand-txt">
+          <h1>Solvrik Web</h1>
+          <span>Official Tech Hub</span>
         </div>
       </div>
-      <a href="https://t.me/SolvrikHQ" class="btn btn-outline" style="padding:8px 14px;font-size:13px;">📢 @SolvrikHQ</a>
+      <nav class="nav-links" id="top-nav-links">
+        <button onclick="navJump('store-sec', this)">Tools</button>
+        <button onclick="openMiniAppsModal()">Mini Apps</button>
+        <button onclick="navJump('private-sec', this)">Automation</button>
+        <button onclick="navJump('support-sec', this)">Support</button>
+      </nav>
+      <div class="top-actions">
+        <button class="privacy-pill" onclick="navJump('privacy-section')">
+          <span class="pulse-dot"></span>
+          <span>100% Private</span>
+        </button>
+        <a href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk" class="app-cta-btn">
+          <span>⬇️ Solvrik Store</span>
+        </a>
+      </div>
     </header>
 
-    <section class="hero">
-      <span class="badge">🏪 OFFICIAL APP HUB • AUTO-UPDATES</span>
-      <h1>Download Solvrik Store</h1>
-      <p class="sub">
-        Solvrik ke sabhi official apps — <strong>Solvrik Media</strong>, <strong>Solvrik ToolBox</strong>, aur <strong>Solvrik Notes</strong> — ek hi lightweight Store app se direct install aur auto-update karein.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk">
-          ⬇️ Download Solvrik Store APK (~5.4 MB)
-        </a>
-        <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">
-          🎬 Direct Solvrik Media APK
-        </a>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="store-search"
+        class="search-input"
+        placeholder="Search Solvrik Web: Solvrik Store APK, Solvrik Media, Mini Apps, Bots, Notes..."
+        oninput="filterStore()"
+      />
+    </div>
+
+    <section class="hero-banner">
+      <div>
+        <div class="hero-tag">🚀 Solvrik Store &amp; Media Android Apps Live</div>
+        <h2>Ek Jagah, Saare Smart Tools — Bina Privacy Compromise Kiye</h2>
+        <p>
+          Browser Mini Apps, Telegram Bots aur dedicated <strong>Solvrik Store App</strong> ek hi ecosystem mein. Direct Android APK download karein — saare updates automatic milenge.
+        </p>
+        <div class="hero-btns">
+          <a href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk" class="btn-primary">🏪 Download Solvrik Store APK</a>
+          <a href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk" class="btn-ghost">🎬 Direct Solvrik Media APK</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><b>180+</b><span>Live Smart Utilities</span></div>
+        <div class="stat-box"><b>0 Bytes</b><span>User Files on Server</span></div>
+        <div class="stat-box"><b>Android + Web</b><span>Native APK + Mini Apps</span></div>
+        <div class="stat-box"><b>₹0</b><span>Free Core Access</span></div>
       </div>
     </section>
 
-    <div class="steps">
-      <strong>📲 Install Kaise Karein (30 Seconds):</strong>
-      <ol>
-        <li>Upar <strong>Download Solvrik Store APK</strong> button par tap karke file download karein.</li>
-        <li>Downloaded APK open karein (agar browser <em>"Install unknown apps"</em> maange toh Allow karein).</li>
-        <li>Solvrik Store open karke <strong>Solvrik Media</strong> install karein — future updates Store mein auto-detect honge!</li>
-      </ol>
+    <div class="cats">
+      <button class="cat-chip active" onclick="setCategory('all', this)">✨ All Products</button>
+      <button class="cat-chip" onclick="setCategory('apk', this)">📱 Android APKs</button>
+      <button class="cat-chip" onclick="setCategory('dual', this)">⚡ Mini App + Bot</button>
+      <button class="cat-chip" onclick="setCategory('student', this)">📚 Student &amp; Exam</button>
     </div>
 
-    <h2>Solvrik Official Apps</h2>
-    <div class="grid">
-      <div class="card" style="border-color:#10b981;">
-        <div style="font-size:26px;">🎬</div>
-        <h3>Solvrik Media</h3>
-        <div class="tag">LIVE • Video & Audio Studio</div>
-        <p>YouTube, Shorts & Reels HD MP4/MP3 downloader + 16 on-device Video & Audio editing tools.</p>
-        <a class="btn btn-green" style="width:100%;justify-content:center;" href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk">Install via Solvrik Store</a>
-      </div>
-
-      <div class="card">
-        <div style="font-size:26px;">🧰</div>
-        <h3>Solvrik ToolBox</h3>
-        <div class="tag soon">COMING SOON • 165+ Tools</div>
-        <p>PDF, Photo Resize, Exam Forms, Calculators & Developer utilities — pre-register inside Solvrik Store.</p>
-        <a class="btn btn-outline" style="width:100%;justify-content:center;" href="https://t.me/SolvrikToolsBot">Use Telegram Bot</a>
-      </div>
-
-      <div class="card">
-        <div style="font-size:26px;">📚</div>
-        <h3>Solvrik Notes</h3>
-        <div class="tag soon">COMING SOON • Study Hub</div>
-        <p>CBSE, State Boards, JEE, NEET & SSC notes — pre-register inside Solvrik Store.</p>
-        <a class="btn btn-outline" style="width:100%;justify-content:center;" href="https://t.me/SolvrikNotesBot">Use Telegram Bot</a>
-      </div>
+    <div id="store-sec" class="sec-hdr">
+      <h3>Solvrik Web · Apps, Tools &amp; Bots</h3>
+      <span id="grid-count">4 Products</span>
     </div>
-  </div>
-</body>
-</html>
+    <div class="store-grid" id="store-grid"></div>
+
+    <div id="private-sec" class="sec-hdr">
+      <h3>Private AI &amp; Automation Showcase</h3>
+      <span>2 IN-HOUSE · PIN LOCKED</span>
+    </div>
+    <section id="private-grid" class="grid-2"></section>
+
+    <div id="services-sec" class="sec-hdr">
+      <h3>Build With Solvrik · Custom Services</h3>
+      <span>BOTS · WEBSITES · AI TOOLS</span>
+    </div>
+    <section id="services-grid" class="grid-2"></section>
+
+    <section id="support-sec" class="support-desk">
+      <div>
+        <div class="support-badge">💬 24×7 DIRECT SUPPORT &amp; QUERY DESK</div>
+        <h3>Koi Sawal, Bug Report ya Custom Project Query Hai?</h3>
+        <p>
+          Chahe kisi tool mein help chahiye, naya feature suggest karna ho, ya apne Coaching, YouTube Channel ya Business ke liye custom Bot/Website banwana ho — seedha apni query bhejein.
+        </p>
+        <div class="hero-btns">
+          <button onclick="openTelegramDirect('SolvrikSupportBot')" class="btn-primary">💬 Open Support Chat</button>
+          <button onclick="openTelegramDirect('SolvrikHQ')" class="btn-ghost">📢 Official Updates</button>
+        </div>
+      </div>
+      <div class="query-box">
+        <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:8px">⚡ Quick Query Launcher</div>
+        <select id="q-topic">
+          <option value="Custom Bot / Website Order">🛠️ Custom Bot / Website /
