@@ -1,6 +1,6 @@
 {
-  "storeVersionCode": 5,
-  "storeVersionName": "4.1.0",
+  "storeVersionCode": 7,
+  "storeVersionName": "5.1.0",
   "storeApkUrl": "https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk",
   "maintenance": false,
   "maintenanceTitle": "Solvrik Store Upgrading",
@@ -12,7 +12,7 @@
       "name": "Solvrik Media",
       "packageName": "com.solvrikhq.media",
       "icon": "🎬",
-      "versionName": "1.4.2",
+      "versionName": "1.4.3",
       "versionCode": 7,
       "size": "~36 MB",
       "category": "Video & Audio Studio",
