@@ -1,12 +1,25 @@
 {
-  "storeVersionCode": 3,
-  "storeVersionName": "3.0.0",
+  "storeVersionCode": 5,
+  "storeVersionName": "4.1.0",
   "storeApkUrl": "https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk",
   "maintenance": false,
   "maintenanceTitle": "Solvrik Store Upgrading",
-  "maintenanceMsg": "Naye apps aur updates deploy ho rahe hain. Kuch minutes mein wapas check karein ya Support Desk se baat karein.",
-  "announcement": "🚀 Solvrik Media v1.1.0 Update Live — 8 Media Studio Tools + System Theme!",
+  "maintenanceMsg": "Naye apps aur updates deploy ho rahe hain. Kuch minutes mein wapas check karein.",
+  "announcement": "🚀 Solvrik Media v1.4.1 Live — YouTube Downloader + 16 Studio Tools Working!",
   "apps": [
+    {
+      "id": "media",
+      "name": "Solvrik Media",
+      "packageName": "com.solvrikhq.media",
+      "icon": "🎬",
+      "versionName": "1.4.1",
+      "versionCode": 6,
+      "size": "~36 MB",
+      "category": "Video & Audio Studio",
+      "desc": "Direct YouTube, Shorts, Reels MP4/MP3 download + 16 On-Device Video & Audio Studio Tools.",
+      "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
+      "status": "live"
+    },
     {
       "id": "toolbox",
       "name": "Solvrik ToolBox",
@@ -16,22 +29,9 @@
       "versionCode": 1,
       "size": "~6 MB",
       "category": "Utilities • 165+ Tools",
-      "desc": "PDF, Photo, Exam Forms, Calculators, Text & Dev tools — offline + online hybrid engine aur local History ke saath.",
+      "desc": "PDF, Photo, Exam Forms, Calculators, Text & Dev tools — offline + online hybrid engine.",
       "apkUrl": "",
       "status": "coming_soon"
-    },
-    {
-      "id": "media",
-      "name": "Solvrik Media",
-      "packageName": "com.solvrikhq.media",
-      "icon": "🎬",
-      "versionName": "1.4.0",
-      "versionCode": 5,
-      "size": "~36 MB",
-      "category": "Video & Audio Engine",
-      "desc": "Direct YouTube, Shorts, Reels MP4/MP3 download + 8 On-Device Studio Tools (Audio Extract, Trim, Compress, Boost, Lo-Fi).",
-      "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
-      "status": "live"
     },
     {
       "id": "notes",
@@ -42,7 +42,7 @@
       "versionCode": 1,
       "size": "~5 MB",
       "category": "All-India Study Hub",
-      "desc": "CBSE, 6 State Boards, JEE, NEET & SSC notes — PythonAnywhere se live synced, bina Telegram ke direct app mein.",
+      "desc": "CBSE, 6 State Boards, JEE, NEET & SSC notes — bina Telegram ke direct app mein.",
       "apkUrl": "",
       "status": "coming_soon"
     }
