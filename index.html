@@ -144,8 +144,9 @@
     }
     .install-btn {
       padding: 8px 14px; border: none; border-radius: 11px; white-space: nowrap;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      background: linear-gradient(135deg, #2563eb, #10b981);
       color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer;
+      text-decoration: none;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
       display: inline-flex; align-items: center; gap: 6px;
     }
@@ -413,9 +414,9 @@
           <span>100% Private</span>
           <span class="hide-sm">• Local</span>
         </button>
-        <button id="pwa-install-btn" class="install-btn" onclick="triggerPwaInstall()">
-          <span>📲 Install App</span>
-        </button>
+        <a href="app.html" class="install-btn">
+          <span>📱 Solvrik App</span>
+        </a>
       </div>
     </header>
 
@@ -439,7 +440,7 @@
         </p>
         <div class="hero-btns">
           <button onclick="navJump('store-sec')" class="btn-primary">⚡ Explore Solvrik Store</button>
-          <button onclick="navJump('support-sec')" class="btn-ghost">💬 Help &amp; Query Desk</button>
+          <a href="app.html" class="btn-ghost">📱 Open App UI</a>
         </div>
       </div>
       <div class="hero-stats">
@@ -540,13 +541,13 @@
       <span class="ico">🏪</span>
       <span>Store</span>
     </button>
+    <a class="bnav-btn" href="app.html">
+      <span class="ico">📱</span>
+      <span>App UI</span>
+    </a>
     <a class="bnav-btn" href="studio.html">
       <span class="ico">🎨</span>
-      <span>Pro Studio</span>
-    </a>
-    <a class="bnav-btn" href="media.html">
-      <span class="ico">🎬</span>
-      <span>Media</span>
+      <span>Studio</span>
     </a>
     <button class="bnav-btn" onclick="navJump('support-sec', null, this)">
       <span class="ico">💬</span>
@@ -676,26 +677,26 @@
       },
       {
         id: 'solvrik-apk',
-        name: 'Solvrik Offline Android App',
-        sub: 'Built-in Local Downloader + Offline Studio Vault',
-        version: 'v1.0 Building',
+        name: 'Solvrik App (Android / iOS / Desktop)',
+        sub: 'Native App UI + Android APK + Home Screen Install',
+        version: 'v1.0 Live',
         cats: ['apk'],
         icon: '📱',
         grad: 'linear-gradient(135deg, #7c3aed, #3b82f6)',
-        desc: 'Coming Soon: Dedicated Android APK jisme built-in local downloader (zero server IP block) aur offline Pro Studio ek saath milega.',
+        desc: 'Solvrik ka dedicated App UI — Android APK download karein ya iPhone/Desktop/Chrome par direct app icon ki tarah install karein.',
         bullets: [
-          '• Direct YouTube / Shorts / Reels on Phone Network',
-          '• Bundled Offline Pro Studio & Media Studio',
-          '• Zero Ads, Zero Trackers & SHA-256 Verified'
+          '• Dedicated Native-Style App Interface',
+          '• Direct Android APK + Desktop/iOS Shortcut',
+          '• Zero Ads, Zero Trackers & Local Privacy'
         ],
-        tags: ['Native Engine', 'Offline Vault', 'Zero-Knowledge'],
-        webUrl: null,
+        tags: ['Android APK', 'iOS & Desktop', 'Zero-Knowledge'],
+        webUrl: 'app.html',
         tgUser: 'SolvrikHQ',
-        comingSoon: true,
+        botBtnLabel: '📢 Updates Channel',
         highlights: [
-          'Runs natively on your own phone connection — zero server block',
-          'All photo & PDF processing works 100% offline',
-          'Updates & APK release announcements live on Official Channel'
+          'Clean 3-tab App UI with Profile, Socials & Support Desk',
+          'Direct Android APK download from GitHub Releases',
+          'Instant browser-based Add to Home Screen for iOS & Desktop'
         ]
       }
     ];
@@ -806,10 +807,7 @@
           </div>
           <div class="app-actions" onclick="event.stopPropagation()">
             ${app.webUrl ? `<a class="act-btn act-web" href="${app.webUrl}">🌐 Open Web App</a>` : ''}
-            ${app.comingSoon
-              ? `<button class="act-btn act-soon" onclick="openTelegramDirect('${app.tgUser}')">🔔 Notify on Channel</button>`
-              : `<button class="act-btn act-bot" onclick="openTelegramDirect('${app.tgUser}')">${app.botBtnLabel || '🤖 Open Bot Version'}</button>`
-            }
+            <button class="act-btn act-bot" onclick="openTelegramDirect('${app.tgUser}')">${app.botBtnLabel || '🤖 Open Bot Version'}</button>
           </div>
         </article>
       `).join('');
@@ -903,22 +901,6 @@
     }
 
     function closeModal() { document.getElementById('app-modal').classList.remove('open'); }
-
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
-    async function triggerPwaInstall() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        alert('📲 Solvrik Store ko App ki tarah install karne ke liye:\n\n• Android Chrome: Upar 3-dots (⋮) dabayein → "Install app" ya "Add to Home screen" chunein.\n• iPhone Safari: Share icon (↑) dabayein → "Add to Home Screen" chunein.\n\n(100% Safe — Zero APK Warning!)');
-      }
-    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
