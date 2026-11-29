@@ -5,7 +5,7 @@
   "maintenance": false,
   "maintenanceTitle": "Solvrik Store Upgrading",
   "maintenanceMsg": "Naye apps aur updates deploy ho rahe hain. Kuch minutes mein wapas check karein ya Support Desk se baat karein.",
-  "announcement": "🚀 Solvrik Store v3.0 Live — Direct APK Install & Auto-Update Active!",
+  "announcement": "🚀 Solvrik Media v1.0 Live on Solvrik Store — Direct Download & Install!",
   "apps": [
     {
       "id": "toolbox",
@@ -30,8 +30,8 @@
       "size": "~35 MB",
       "category": "Video & Audio Engine",
       "desc": "Direct YouTube, Shorts, Reels MP4/MP3 download (zero server block) + Audio Extract, Trim & Compress.",
-      "apkUrl": "",
-      "status": "coming_soon"
+      "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
+      "status": "live"
     },
     {
       "id": "notes",
