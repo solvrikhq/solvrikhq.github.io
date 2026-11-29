@@ -1,0 +1,41 @@
+{
+  "appVersion": "2.0.0",
+  "maintenance": false,
+  "maintenanceTitle": "Solvrik Store Upgrading",
+  "maintenanceMsg": "Naye tools aur speed upgrades live ho rahe hain. Kuch minutes mein wapas check karein ya Support se baat karein.",
+  "announcement": "⚡ Solvrik Store v2.0 Live — Auto Dark/Light Theme & In-App Tools!",
+  "apkUrl": "https://github.com/solvrikhq/solvrik-app/releases/latest",
+  "adminPin": "2026",
+  "notes": [
+    {
+      "title": "CBSE Class 10 Science — Complete NCERT Notes",
+      "category": "CBSE",
+      "tag": "Class 10",
+      "url": "https://telegram.me/SolvrikNotesBot"
+    },
+    {
+      "title": "CBSE Class 12 Physics — Formula & Chapter Sheet",
+      "category": "CBSE",
+      "tag": "Class 12",
+      "url": "https://telegram.me/SolvrikNotesBot"
+    },
+    {
+      "title": "JEE & NEET — Organic Chemistry Short Notes",
+      "category": "Competitive",
+      "tag": "JEE / NEET",
+      "url": "https://telegram.me/SolvrikNotesBot"
+    },
+    {
+      "title": "SSC CGL / CHSL — Static GK & Math Tricks",
+      "category": "Competitive",
+      "tag": "SSC",
+      "url": "https://telegram.me/SolvrikNotesBot"
+    },
+    {
+      "title": "State Boards (UP / Bihar / MP / RJ) — Imp PYQs",
+      "category": "State Boards",
+      "tag": "All-India",
+      "url": "https://telegram.me/SolvrikNotesBot"
+    }
+  ]
+}
