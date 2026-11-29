@@ -1,22 +1,22 @@
 {
-  "storeVersionCode": 7,
-  "storeVersionName": "5.1.0",
+  "storeVersionCode": 8,
+  "storeVersionName": "6.0.0",
   "storeApkUrl": "https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk",
   "maintenance": false,
   "maintenanceTitle": "Solvrik Store Upgrading",
   "maintenanceMsg": "Naye apps aur updates deploy ho rahe hain. Kuch minutes mein wapas check karein.",
-  "announcement": "🚀 Solvrik Media v1.4.1 Live — YouTube Downloader + 16 Studio Tools Working!",
+  "announcement": "🚀 Solvrik Store v6.0 & Media v2.3 Live — Fast Size/Duration Fetch + Auto-Update Popups!",
   "apps": [
     {
       "id": "media",
       "name": "Solvrik Media",
       "packageName": "com.solvrikhq.media",
       "icon": "🎬",
-      "versionName": "2.2.0",
-      "versionCode": 12,
+      "versionName": "2.3.0",
+      "versionCode": 13,
       "size": "~36 MB",
       "category": "Video & Audio Studio",
-      "desc": "Direct YouTube, Shorts, Reels MP4/MP3 download + 16 On-Device Video & Audio Studio Tools.",
+      "desc": "Fast YouTube, Shorts & Reels downloader with size/duration preview + 16 On-Device Studio Tools.",
       "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
       "status": "live"
     },
