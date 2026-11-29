@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik App — Browser &amp; Mobile Experience</title>
-  <meta name="theme-color" content="#050811" />
+  <title>Solvrik Store — Mobile &amp; Desktop App</title>
+  <meta name="theme-color" content="#090f1c" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,29 +12,22 @@
   <style>
     :root {
       --bg: #050811;
-      --surface: #0d1424;
       --card: #121c33;
       --border: rgba(148, 163, 184, 0.16);
-      --blue: #3b82f6;
-      --emerald: #10b981;
-      --amber: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--bg); color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
-      padding-bottom: 86px;
-      min-height: 100vh;
+      padding-bottom: 84px; min-height: 100vh;
     }
     .app-bar {
       position: sticky; top: 0; z-index: 30;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 16px;
-      background: rgba(9, 15, 28, 0.94);
-      backdrop-filter: blur(16px);
+      background: rgba(9, 15, 28, 0.95); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .app-bar-left { display: flex; align-items: center; gap: 10px; }
@@ -53,45 +46,36 @@
       padding: 7px 11px; font-size: 11.5px; font-weight: 700;
       text-decoration: none; cursor: pointer;
     }
-    .btn-sm.primary {
-      background: linear-gradient(135deg, #2563eb, #10b981); border: none;
-    }
+    .btn-sm.primary { background: linear-gradient(135deg, #2563eb, #10b981); border: none; }
 
     .container { max-width: 720px; margin: 0 auto; padding: 16px; }
     .tab-page { display: none; }
     .tab-page.active { display: block; }
 
-    /* Multi-Platform Get App Hub */
     .get-app-box {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(16, 185, 129, 0.14));
       border: 1px solid rgba(96, 165, 250, 0.35);
       border-radius: 18px; padding: 16px; margin-bottom: 18px;
     }
-    .get-app-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin-bottom: 4px; }
+    .get-app-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; margin-bottom: 4px; }
     .get-app-box p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; }
-    .platform-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .plat-btn {
-      background: rgba(9, 15, 28, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 8px;
-      color: #fff; text-decoration: none; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      text-align: center;
+      background: rgba(9, 15, 28, 0.85); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; color: #fff; text-decoration: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
     }
-    .plat-btn:hover { border-color: #60a5fa; }
     .plat-btn b { font-size: 12px; }
     .plat-btn span { font-size: 10px; color: #94a3b8; }
 
     .sec-label {
-      font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px;
+      font-family: 'Space Grotesk', sans-serif; font-size: 12.5px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.6px; margin: 16px 0 10px;
     }
 
     .native-card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      border-radius: 16px; padding: 14px; margin-bottom: 11px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .card-main { display: flex; align-items: center; gap: 12px; }
@@ -99,23 +83,34 @@
       width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
       display: grid; place-items: center; font-size: 22px;
     }
-    .native-card h3 { font-size: 15px; font-weight: 700; }
+    .native-card h3 { font-size: 14.5px; font-weight: 700; }
     .native-card p { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge-pro {
       display: inline-block; font-size: 10px; font-weight: 700;
       padding: 2px 7px; border-radius: 6px; margin-top: 5px;
       background: rgba(16, 185, 129, 0.15); color: #34d399;
     }
-
     .open-pill {
       background: #2563eb; color: #fff; border: none; text-decoration: none;
       padding: 9px 13px; border-radius: 10px; font-size: 12px; font-weight: 700;
       white-space: nowrap; cursor: pointer;
     }
-    .open-pill.alt {
-      background: rgba(16, 185, 129, 0.16); color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+
+    /* Fullscreen In-App Tool Workspace Overlay */
+    .inapp-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: #050811; display: none; flex-direction: column;
     }
+    .inapp-overlay.open { display: flex; }
+    .inapp-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: #090f1c; border-bottom: 1px solid var(--border);
+    }
+    .inapp-back {
+      background: #1e293b; color: #fff; border: none;
+      padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .inapp-frame { flex: 1; width: 100%; border: none; background: #050811; }
 
     .list-row {
       background: var(--card); border: 1px solid var(--border);
@@ -150,9 +145,7 @@
     }
     .tab-btn.active { color: #60a5fa; background: rgba(59, 130, 246, 0.14); }
 
-    @media (max-width: 520px) {
-      .platform-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 520px) { .platform-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -160,32 +153,32 @@
     <div class="app-bar-left">
       <div class="app-logo">S</div>
       <div>
-        <h1>Solvrik App</h1>
-        <span>Browser &amp; Mobile Edition</span>
+        <h1>Solvrik Store</h1>
+        <span>In-App Zero-Knowledge Hub</span>
       </div>
     </div>
     <div class="top-btn-group">
-      <a href="index.html" class="btn-sm">🌐 Web Hub</a>
-      <button class="btn-sm primary" onclick="installDesktopOrAndroid()">📲 Install</button>
+      <a href="index.html" class="btn-sm">🌐 Solvrik Web</a>
+      <button class="btn-sm primary" onclick="installShortcut()">📲 Install</button>
     </div>
   </header>
 
   <div class="container">
-    <!-- TAB 1: HOME / APP EDITION BOTS + MULTI-PLATFORM INSTALL -->
+    <!-- TAB 1: HOME (IN-APP TOOLS — NO TELEGRAM TELEPORT) -->
     <div id="tab-home" class="tab-page active">
       <div class="get-app-box">
-        <h2>Install Solvrik on Your Device</h2>
-        <p>Apne device ke hisaab se direct Android APK download karein ya Home Screen / Desktop par app ki tarah add karein:</p>
+        <h2>Install Solvrik Store on Your Device</h2>
+        <p>Android APK download karein ya apne Phone/Desktop/iPhone par direct shortcut install karein:</p>
         <div class="platform-grid">
           <a class="plat-btn" href="https://github.com/solvrikhq/solvrik-app/releases/latest" target="_blank" rel="noopener">
             <span style="font-size:20px">🤖</span>
             <b>Android APK</b>
             <span>Direct Download</span>
           </a>
-          <button class="plat-btn" onclick="installDesktopOrAndroid()">
+          <button class="plat-btn" onclick="installShortcut()">
             <span style="font-size:20px">💻</span>
             <b>Desktop / Phone</b>
-            <span>Install on Screen</span>
+            <span>Install Shortcut</span>
           </button>
           <button class="plat-btn" onclick="showIosGuide()">
             <span style="font-size:20px">🍎</span>
@@ -195,99 +188,97 @@
         </div>
       </div>
 
-      <div class="sec-label">App Edition Bots &amp; Suites</div>
+      <div class="sec-label">In-App Smart Tools (Runs Inside App)</div>
 
       <div class="native-card">
         <div class="card-main">
           <div class="tile-ico" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">🧰</div>
           <div>
-            <h3>Solvrik ToolBox · App Edition</h3>
-            <p>165+ tools, PDF Ink Saver &amp; 20KB Exam Photo</p>
-            <span class="badge-pro">APP EDITION • INSTANT</span>
+            <h3>Solvrik ToolBox · Pro Studio</h3>
+            <p>4-Corner Crop, Exact KB/MB &amp; PDF Ink Saver</p>
+            <span class="badge-pro">RUNS IN-APP • 100% LOCAL</span>
           </div>
         </div>
-        <button class="open-pill alt" onclick="openTg('SolvrikToolsBot')">Launch</button>
+        <button class="open-pill" onclick="openInApp('Solvrik ToolBox', 'studio.html')">Open</button>
       </div>
 
       <div class="native-card">
         <div class="card-main">
           <div class="tile-ico" style="background:linear-gradient(135deg,#059669,#10b981)">🎬</div>
           <div>
-            <h3>Solvrik Media · App Edition</h3>
-            <p>Media downloader, audio tools &amp; video trimmer</p>
-            <span class="badge-pro">APP EDITION • FAST</span>
+            <h3>Solvrik Media Studio</h3>
+            <p>500MB+ Audio Extractor, Video Trim &amp; Boost</p>
+            <span class="badge-pro">RUNS IN-APP • FAST</span>
           </div>
         </div>
-        <button class="open-pill alt" onclick="openTg('SolvrikMediaBot')">Launch</button>
+        <button class="open-pill" onclick="openInApp('Solvrik Media Studio', 'media.html')">Open</button>
       </div>
 
       <div class="native-card">
         <div class="card-main">
           <div class="tile-ico" style="background:linear-gradient(135deg,#d97706,#f59e0b)">📚</div>
           <div>
-            <h3>Solvrik Notes · App Edition</h3>
-            <p>CBSE, State Boards, JEE, NEET &amp; SSC library</p>
-            <span class="badge-pro">APP EDITION • FREE LIBRARY</span>
+            <h3>Solvrik All-India Notes</h3>
+            <p>CBSE, 6 State Boards, JEE, NEET &amp; SSC</p>
+            <span class="badge-pro">STUDY LIBRARY</span>
           </div>
         </div>
-        <button class="open-pill alt" onclick="openTg('SolvrikNotesBot')">Launch</button>
+        <button class="open-pill" onclick="openTg('SolvrikNotesBot')">Open</button>
       </div>
     </div>
 
-    <!-- TAB 2: STUDIOS & TOOLS -->
+    <!-- TAB 2: MINI APPS -->
     <div id="tab-studios" class="tab-page">
-      <div class="sec-label">On-Device Studios</div>
-
+      <div class="sec-label">Quick In-App Mini Apps</div>
       <div class="native-card">
         <div class="card-main">
           <div class="tile-ico" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">🎨</div>
           <div>
-            <h3>Solvrik Pro Studio</h3>
-            <p>4-corner crop, exact KB/MB &amp; PDF Ink Saver</p>
-            <span class="badge-pro">100% LOCAL PRIVACY</span>
+            <h3>Pro Photo &amp; PDF Studio</h3>
+            <p>Exam forms, ID cards &amp; clean print PDFs</p>
+            <span class="badge-pro">ON-DEVICE</span>
           </div>
         </div>
-        <a class="open-pill" href="studio.html">Open</a>
+        <button class="open-pill" onclick="openInApp('Pro Studio', 'studio.html')">Launch</button>
       </div>
-
       <div class="native-card">
         <div class="card-main">
           <div class="tile-ico" style="background:linear-gradient(135deg,#10b981,#0284c7)">🎧</div>
           <div>
-            <h3>Solvrik Media Studio</h3>
-            <p>500MB+ audio extract, trim &amp; volume boost</p>
-            <span class="badge-pro">ON-DEVICE ENGINE</span>
+            <h3>Audio &amp; Video Studio</h3>
+            <p>Extract WAV audio, trim &amp; compress clips</p>
+            <span class="badge-pro">ON-DEVICE</span>
           </div>
         </div>
-        <a class="open-pill" href="media.html">Open</a>
+        <button class="open-pill" onclick="openInApp('Media Studio', 'media.html')">Launch</button>
       </div>
     </div>
 
-    <!-- TAB 3: PROFILE / MENU (TOOLS + SOCIALS + SUPPORT AT BOTTOM) -->
+    <!-- TAB 3: PROFILE / MENU -->
     <div id="tab-menu" class="tab-page">
       <div class="profile-box">
         <div style="display:flex;align-items:center;gap:12px">
           <div class="tile-ico" style="background:linear-gradient(135deg,#2563eb,#10b981)">🔒</div>
           <div>
             <h3 style="font-size:16px">Solvrik Zero-Knowledge Profile</h3>
-            <p style="font-size:12px;color:#34d399;font-weight:600">0 Bytes Stored • Local First Privacy</p>
+            <p style="font-size:12px;color:#34d399;font-weight:600">0 Bytes Stored • Local-First Privacy</p>
           </div>
         </div>
       </div>
 
       <div class="sec-label">Web Links &amp; Tools</div>
       <a class="list-row" href="index.html">
-        <div><b>Solvrik Store (Full Hub)</b><span>solvrikhq.github.io</span></div>
+        <div><b>Solvrik Web (Main Website)</b><span>solvrikhq.github.io</span></div>
         <span>↗</span>
       </a>
-      <a class="list-row" href="studio.html">
-        <div><b>Pro Studio Web</b><span>Photo &amp; PDF Ink Saver</span></div>
+      <div class="list-row" onclick="openInApp('Pro Studio', 'studio.html')">
+        <div><b>Pro Studio Mini App</b><span>Photo &amp; PDF Ink Saver</span></div>
         <span>↗</span>
-      </a>
-      <a class="list-row" href="media.html">
-        <div><b>Media Studio Web</b><span>Audio Extractor &amp; Trimmer</span></div>
+      </div>
+      <div class="list-row" onclick="openInApp('Media Studio', 'media.html')">
+        <div><b>Media Studio Mini App</b><span>Audio Extractor &amp; Trimmer</span></div>
         <span>↗</span>
-      </a>
+      </div>
 
       <div class="sec-label">Social Links</div>
       <div class="list-row" onclick="openTg('SolvrikHQ')">
@@ -303,27 +294,36 @@
         <span>↗</span>
       </a>
 
-      <!-- SUPPORT AT THE VERY BOTTOM OF PROFILE SECTION -->
       <div class="support-card">
         <h3 style="font-size:15.5px;margin-bottom:4px">💬 Solvrik Support &amp; Help Desk</h3>
         <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:12px">
           Koi help, bug report ya custom bot/website query ho toh seedha Support Desk se connect karein.
         </p>
-        <button class="open-pill" style="width:100%;padding:11px" onclick="openTg('SolvrikSupportBot')">
+        <button class="open-pill" style="width:100%;padding:11px;background:#10b981" onclick="openTg('SolvrikSupportBot')">
           🚀 Contact Support Desk
         </button>
       </div>
     </div>
   </div>
 
+  <!-- IN-APP FULLSCREEN WORKSPACE -->
+  <div class="inapp-overlay" id="inapp-overlay">
+    <div class="inapp-hdr">
+      <button class="inapp-back" onclick="closeInApp()">← Back</button>
+      <b id="inapp-title" style="font-size:14px">Solvrik Tool</b>
+      <span style="font-size:11px;color:#34d399;font-weight:700">🔒 Local</span>
+    </div>
+    <iframe id="inapp-frame" class="inapp-frame"></iframe>
+  </div>
+
   <nav class="bottom-bar">
     <button class="tab-btn active" onclick="switchTab('tab-home', this)">
       <span>🏠</span>
-      <span>Home</span>
+      <span>Store</span>
     </button>
     <button class="tab-btn" onclick="switchTab('tab-studios', this)">
       <span>⚡</span>
-      <span>Studios</span>
+      <span>Mini Apps</span>
     </button>
     <button class="tab-btn" onclick="switchTab('tab-menu', this)">
       <span>👤</span>
@@ -340,6 +340,17 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function openInApp(title, url) {
+      document.getElementById('inapp-title').textContent = title;
+      document.getElementById('inapp-frame').src = url;
+      document.getElementById('inapp-overlay').classList.add('open');
+    }
+
+    function closeInApp() {
+      document.getElementById('inapp-overlay').classList.remove('open');
+      document.getElementById('inapp-frame').src = 'about:blank';
+    }
+
     function openTg(user) {
       const clean = user.replace(/^@/, '');
       window.location.href = `tg://resolve?domain=${clean}`;
@@ -354,18 +365,18 @@
       deferredPrompt = e;
     });
 
-    async function installDesktopOrAndroid() {
+    async function installShortcut() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         await deferredPrompt.userChoice;
         deferredPrompt = null;
       } else {
-        alert('📲 Solvrik App ko Phone ya Desktop par install karne ke liye:\n\n• Android Chrome: Upar 3-dots (⋮) → "Install app" ya "Add to Home screen"\n• Windows / Mac Chrome / Edge: Address bar ke right side mein Install icon (⊕) dabayein.');
+        alert('📲 Solvrik Store Shortcut install karne ke liye:\n\n• Android Chrome: Upar 3-dots (⋮) → "Install app" ya "Add to Home screen"\n• Desktop Chrome/Edge: Address bar mein Install icon (⊕) dabayein.');
       }
     }
 
     function showIosGuide() {
-      alert('🍎 iPhone / iPad (Safari) par Add to Display karne ke liye:\n\n1. Neeche Share icon (↑) par tap karein.\n2. Scroll karke "Add to Home Screen" par tap karein.\n3. Upar "Add" daba dein — Solvrik App aapki Home Screen par aa jayega!');
+      alert('🍎 iPhone / iPad (Safari) par Add to Display karne ke liye:\n\n1. Neeche Share icon (↑) par tap karein.\n2. "Add to Home Screen" chunein aur "Add" daba dein.');
     }
   </script>
 </body>
