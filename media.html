@@ -37,7 +37,7 @@
       text-decoration: none; cursor: pointer;
     }
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
-    .sec-head { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; margin: 12px 0 9px; text-transform: uppercase; }
+    .sec-head { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; margin: 14px 0 9px; text-transform: uppercase; }
     .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 15px; padding: 15px; margin-bottom: 12px; }
     .card.green { border-color: #10b981; }
     .input {
@@ -61,6 +61,11 @@
     .chip.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
     .meta-box { background: var(--input); border: 1px solid var(--stroke); border-radius: 11px; padding: 11px; margin: 10px 0; }
     .q-btn { margin-bottom: 7px; }
+    .link-row {
+      background: var(--card); border: 1px solid var(--stroke); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      text-decoration: none; color: inherit;
+    }
     .bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: var(--surface); border-top: 1px solid var(--stroke);
@@ -107,7 +112,7 @@
 
     function installMediaPwa() {
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      else alert('📲 Install Solvrik Media PWA:\n\n• Android: Chrome (⋮) → "Add to Home Screen"\n• iOS: Safari Share (⬆️) → "Add to Home Screen"\n• Desktop / Mac: Address bar right icon (⊕)');
+      else alert('📲 Install Solvrik Media PWA:\n\n• Android: Chrome (⋮) → "Add to Home Screen"\n• iOS: Safari Share (⬆️) → "Add to Home Screen"\n• Windows / Mac: Address bar right icon (⊕)');
     }
 
     let currentTab = 'save';
@@ -225,7 +230,6 @@
         }
       }
 
-      // Fallback if mirror busy or non-YouTube Reels link
       fetchedMeta = {
         title: 'Direct Media Link Ready',
         channel: 'YouTube / Shorts / Reels',
@@ -297,9 +301,8 @@
           return;
         }
 
-        // Video speed / mute / trim / compress browser canvas/recorder or APK handoff
         st.style.color = '#10b981';
-        st.innerHTML = '⚡ Heavy MP4 video rendering ke liye neeche <strong>Android APK</strong> ya <strong>@SolvrikMediaBot</strong> par 1-tap karein!';
+        st.innerHTML = '⚡ Heavy MP4 video rendering ke liye <strong>Android APK</strong> ya <strong>@SolvrikMediaBot</strong> par 1-tap karein!';
       } catch (e) {
         st.style.color = '#10b981';
         st.innerHTML = '⚡ Is file format ke liye <strong>Android APK</strong> ya <strong>@SolvrikMediaBot</strong> use karein!';
@@ -415,23 +418,51 @@
         `;
       } else {
         box.innerHTML = `
-          <div class="sec-head">SOLVRIK STORE (OFFICIAL HUB)</div>
+          <div class="sec-head">SOLVRIK STORE &amp; WEBSITE</div>
           <div class="card green">
-            <strong>🏪 Solvrik Store</strong>
-            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Sabhi Solvrik Apps, PWAs &amp; Bots ka Official Hub.</p>
-            <a class="btn btn-blue" href="app.html">🏪 Open Solvrik Store</a>
+            <strong>🏪 Solvrik Store (Official Hub)</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Android, iOS, Windows &amp; Mac Official App, PWA &amp; Bot Hub.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <a class="btn btn-blue" href="app.html">🏪 Open Store</a>
+              <a class="btn btn-green" href="index.html">🌐 Main Website</a>
+            </div>
           </div>
-          <div class="sec-head">MORE SOLVRIK APPS</div>
-          <div class="card">
-            <strong>🧰 Solvrik ToolBox</strong>
-            <p style="font-size:12px;color:var(--muted);margin:4px 0 9px">165+ Utilities • Android APK &amp; Full PWA Coming Soon</p>
-            <a class="btn btn-green" href="app.html">⏳ Pre-Register in Store</a>
+
+          <div class="sec-head">SOLVRIK TELEGRAM BOTS &amp; WEB TOOLS</div>
+          <div class="link-row" onclick="openTg('SolvrikToolsBot')">
+            <div><strong>🧰 Solvrik ToolBox Bot</strong><br><small style="color:var(--muted)">@SolvrikToolsBot • 165+ Instant Utilities</small></div>
+            <strong style="color:#10b981">↗</strong>
           </div>
-          <div class="card">
-            <strong>📚 Solvrik Notes</strong>
-            <p style="font-size:12px;color:var(--muted);margin:4px 0 9px">All-India Study Hub • Bot Live / App Coming Soon</p>
-            <button class="btn btn-blue" onclick="openTg('SolvrikNotesBot')">🤖 Open Notes Bot</button>
+          <div class="link-row" onclick="openTg('SolvrikMediaBot')">
+            <div><strong>🎬 Solvrik Media Bot</strong><br><small style="color:var(--muted)">@SolvrikMediaBot • Reels, Shorts &amp; Audio</small></div>
+            <strong style="color:#10b981">↗</strong>
           </div>
+          <div class="link-row" onclick="openTg('SolvrikNotesBot')">
+            <div><strong>📚 Solvrik Notes Bot</strong><br><small style="color:var(--muted)">@SolvrikNotesBot • All-India Boards &amp; JEE/NEET</small></div>
+            <strong style="color:#10b981">↗</strong>
+          </div>
+          <a class="link-row" href="studio.html">
+            <div><strong>🎨 Exam Photo &amp; Doc Web Tool</strong><br><small style="color:var(--muted)">Exact KB Resize, Passport &amp; QR Generator</small></div>
+            <strong style="color:#10b981">↗</strong>
+          </a>
+
+          <div class="sec-head">OFFICIAL SOCIAL CHANNELS &amp; SUPPORT</div>
+          <div class="link-row" onclick="openTg('SolvrikHQ')">
+            <div><strong>📢 Telegram Official Channel</strong><br><small style="color:var(--muted)">@SolvrikHQ</small></div>
+            <strong style="color:#2563eb">↗</strong>
+          </div>
+          <div class="link-row" onclick="openTg('SolvrikSupportBot')">
+            <div><strong>💬 Support Desk</strong><br><small style="color:var(--muted)">@SolvrikSupportBot</small></div>
+            <strong style="color:#2563eb">↗</strong>
+          </div>
+          <a class="link-row" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
+            <div><strong>📸 Instagram</strong><br><small style="color:var(--muted)">@solvrik.hq</small></div>
+            <strong style="color:#2563eb">↗</strong>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">
+            <div><strong>▶️ YouTube Shorts</strong><br><small style="color:var(--muted)">@SolvrikHQ</small></div>
+            <strong style="color:#2563eb">↗</strong>
+          </a>
         `;
       }
     }
