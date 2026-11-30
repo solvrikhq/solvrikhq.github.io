@@ -204,8 +204,9 @@
       background: var(--stat-bg); color: var(--subtext); border: 1px solid var(--border);
     }
 
-    .tri-actions {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    /* 4-BUTTON GRID: WEB | BOT | APK | PWA */
+    .quad-actions {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
       margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
     }
     .act-btn {
@@ -217,6 +218,7 @@
     .act-web { background: #2563eb; color: #fff; }
     .act-bot { background: #0d9488; color: #fff; }
     .act-apk { background: #10b981; color: #fff; }
+    .act-pwa { background: #7c3aed; color: #fff; }
     .act-soon {
       background: var(--stat-bg); color: #d97706;
       border: 1px dashed rgba(217, 119, 6, 0.5); cursor: default;
@@ -275,7 +277,7 @@
 <body>
   <div class="top-strip">
     <span class="pulse-dot"></span>
-    <span>SOLVRIK.WEB // SYSTEM AUTO-THEME · ZERO-KNOWLEDGE PRIVACY · WEB + BOT + APK</span>
+    <span>SOLVRIK.WEB // SYSTEM AUTO-THEME · ZERO-KNOWLEDGE PRIVACY · WEB + BOT + APK + PWA</span>
   </div>
 
   <div class="app-shell">
@@ -308,40 +310,40 @@
 
     <section class="hero-banner">
       <div>
-        <div class="hero-tag">🌐 Web Mini Apps • Telegram Bots • Android APKs</div>
+        <div class="hero-tag">🌐 Web • Telegram Bots • Android APKs • Installable PWAs</div>
         <h2>Ek Jagah, Saare Smart Tools — Bina Privacy Compromise Kiye</h2>
         <p>
-          Har tool ke liye 3 options: seedha browser mein <strong>Web App</strong> chalayein, Telegram par <strong>Bot</strong> use karein, ya <strong>Solvrik Store</strong> se native Android, Desktop &amp; iOS apps paayein.
+          Har product ke liye 4 options: seedha browser mein <strong>Web App</strong>, Telegram par <strong>Bot</strong>, phone par <strong>Android APK</strong>, ya Home Screen par <strong>Installable PWA</strong>.
         </p>
         <div class="hero-btns">
-          <a href="app.html" class="btn-primary">🏪 Open Solvrik Store (Android / PC / iOS)</a>
+          <a href="app.html" class="btn-primary">🏪 Open Solvrik Store (Android / iOS / PC / Mac)</a>
           <button onclick="openTelegramDirect('SolvrikHQ')" class="btn-ghost">📢 Join Official Channel</button>
         </div>
       </div>
       <div class="hero-stats">
         <div class="stat-box"><b>180+</b><span>Smart Utilities</span></div>
         <div class="stat-box"><b>0 Bytes</b><span>Files Stored on Server</span></div>
-        <div class="stat-box"><b>3-in-1</b><span>Web • Bot • Android APK</span></div>
-        <div class="stat-box"><b>₹0</b><span>Free Core Access</span></div>
+        <div class="stat-box"><b>4-in-1</b><span>Web • Bot • APK • PWA</span></div>
+        <div class="stat-box"><b>100%</b><span>Privacy Guaranteed</span></div>
       </div>
     </section>
 
     <div class="cats">
       <button class="cat-chip active" onclick="setCategory('all', this)">✨ All Ecosystem</button>
-      <button class="cat-chip" onclick="setCategory('apk', this)">📱 Live Apps &amp; APKs</button>
-      <button class="cat-chip" onclick="setCategory('web', this)">🌐 Web Mini Apps</button>
+      <button class="cat-chip" onclick="setCategory('apk', this)">📱 Live APKs</button>
+      <button class="cat-chip" onclick="setCategory('web', this)">📲 Web &amp; PWA Apps</button>
       <button class="cat-chip" onclick="setCategory('student', this)">📚 Student &amp; Exam</button>
     </div>
 
     <div id="store-sec" class="sec-hdr">
-      <h3>Solvrik Ecosystem · Web, Bot &amp; APK</h3>
+      <h3>Solvrik Ecosystem · Web, Bot, APK &amp; PWA</h3>
       <span id="grid-count">4 Products</span>
     </div>
     <div class="store-grid" id="store-grid"></div>
 
     <div id="services-sec" class="sec-hdr">
       <h3>Build With Solvrik · Custom Services</h3>
-      <span>BOTS · WEBSITES · ANDROID APPS</span>
+      <span>BOTS · WEBSITES · APPS &amp; PWAS</span>
     </div>
     <section id="services-grid" class="grid-2"></section>
 
@@ -383,7 +385,7 @@
       <div class="pv-grid">
         <div class="pv-item">
           <b>1. 100% On-Device Processing</b>
-          <span>Web Mini Apps aur Android APKs aapke apne device par run hote hain — files server par upload nahi hoti.</span>
+          <span>Web Mini Apps, PWAs aur Android APKs aapke apne device par run hote hain — files server par upload nahi hoti.</span>
         </div>
         <div class="pv-item">
           <b>2. Auto-Purge Bot Workers</b>
@@ -398,7 +400,7 @@
 
     <footer>
       <span>© 2026 Solvrik HQ · Zero-Knowledge Tech Ecosystem</span>
-      <span>Solvrik Web · Web + Bot + Android Hub</span>
+      <span>Solvrik Web · Web + Bot + APK + PWA Hub</span>
     </footer>
   </div>
 
@@ -423,81 +425,85 @@
       {
         id: 'solvrik-store',
         name: 'Solvrik Store (Official Hub)',
-        sub: 'Android APK • Windows/Mac Desktop • iOS App Hub',
-        version: 'PWA Live',
-        cats: ['apk', 'web'],
+        sub: 'Android • iOS • Windows & Mac Universal Hub',
+        version: 'v7.0 PWA Live',
+        cats: ['web'],
         icon: '🏪',
         grad: 'linear-gradient(135deg, #2563eb, #10b981)',
-        desc: 'Solvrik ka official App Store — Android APKs, Desktop Web Apps aur iOS shortcuts ek hi jagah se install karein.',
-        bullets: ['• Android Direct APK Downloads (Zero Play Protect Block)', '• Dedicated Tabs for Android, Desktop & iOS', '• Add to Home Screen & Auto-Updates'],
-        tags: ['Official Hub', 'Android / PC / iOS', 'Auto-Updates'],
+        desc: 'Solvrik ka official App Hub — Android APKs, iOS shortcuts aur Desktop PWAs ek hi jagah se install karein.',
+        bullets: ['• Dedicated Platform Support (Android, iOS, Desktop & Mac)', '• Direct APK Downloads + Home Screen PWA Install', '• Zero Play Protect Block & Live Auto-Updates'],
+        tags: ['Official Hub', 'Android / iOS / PC / Mac', 'PWA Live'],
         webUrl: 'app.html',
         tgUser: 'SolvrikHQ',
         botLabel: '📢 Channel',
-        apkUrl: 'app.html'
+        apkUrl: null,
+        pwaUrl: 'app.html'
       },
       {
         id: 'media-suite',
         name: 'Solvrik Media & Studio ⚡',
-        sub: 'YouTube/Reels Saver + 16 On-Device Video & Audio Tools',
+        sub: 'YouTube/Reels Saver + 16 Video & Audio Tools',
         version: 'v2.4.1 Live',
         cats: ['apk', 'web'],
         icon: '🎬',
         grad: 'linear-gradient(135deg, #059669, #10b981)',
         desc: 'YouTube, Shorts & Reels quality picker downloader (with file size & duration) + 16 on-device Video & Audio Studio tools.',
-        bullets: ['• YouTube / Shorts / Reels Saver with Size Preview', '• 16 Studio Tools (Extract Audio, Trim, Lo-Fi, Boost)', '• Available on Web, Telegram Bot & Android APK'],
-        tags: ['Web + Bot + APK', '16 Studio Tools', 'Fast Engine'],
+        bullets: ['• YouTube / Shorts / Reels Saver with Size Preview', '• 16 Studio Tools (Extract Audio, Trim, Lo-Fi, Boost)', '• Web, Bot, Android APK & Installable PWA Live'],
+        tags: ['Web + Bot + APK + PWA', '16 Studio Tools', 'Fast Engine'],
         webUrl: 'media.html',
         tgUser: 'SolvrikMediaBot',
         botLabel: '🤖 Bot',
-        apkUrl: 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk'
+        apkUrl: 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk',
+        pwaUrl: 'media.html'
       },
       {
         id: 'toolbox-suite',
         name: 'Solvrik ToolBox & Pro Studio ⚡',
-        sub: '165+ Tools • Auto-Crop • Exact KB/MB • PDF Ink Saver',
+        sub: '165+ Tools • Exact KB/MB Photo • PDF Ink Saver',
         version: 'v4.2 HD',
         cats: ['web', 'student'],
         icon: '🧰',
         grad: 'linear-gradient(135deg, #2563eb, #06b6d4)',
-        desc: 'Students aur exam forms ke liye complete utility suite — Web Mini App mein 4-corner crop & PDF Ink Saver, aur Bot mein 165+ tools.',
-        bullets: ['• Auto-Crop + Movable 4-Corner ID Card Scan', '• Exact 10 KB – 5 MB Exam Photo & Passport', '• High-DPI PDF Ink Saver (Android APK Coming Soon)'],
+        desc: 'Students aur exam forms ke liye complete utility suite — Web & PWA mein Exam Photo Compressor & Scan, aur Bot mein 165+ tools.',
+        bullets: ['• Exact 20 KB – 100 KB Exam Photo & Passport Resize', '• High-Contrast Doc Scan & Instant HD QR', '• 165+ PDF & Student Tools on Bot (APK Coming Soon)'],
         tags: ['Zero-Upload Local', '165+ Tools', 'SSC/UPSC/JEE'],
         webUrl: 'studio.html',
         tgUser: 'SolvrikToolsBot',
         botLabel: '🤖 Bot',
-        apkUrl: null
+        apkUrl: null,
+        pwaUrl: 'studio.html'
       },
       {
         id: 'notes-hub',
         name: 'Solvrik All-India Notes',
         sub: 'CBSE • 6 State Boards • JEE • NEET • CUET • SSC',
-        version: 'v2.1 Special',
+        version: 'Bot Live',
         cats: ['student'],
         icon: '📚',
         grad: 'linear-gradient(135deg, #d97706, #f59e0b)',
-        desc: 'All-India boards aur competitive exams ki structured chapter-wise notes & PYQs library seedha Telegram par free.',
-        bullets: ['• CBSE Class 9, 10, 11 & 12 NCERT Notes', '• UP, Bihar, MP, Rajasthan, Haryana & MH Boards', '• JEE, NEET, CUET, NDA & SSC Material'],
-        tags: ['All-India Syllabus', 'Free Library', 'Exam Ready'],
+        desc: 'All-India boards aur competitive exams ki structured chapter-wise notes & PYQs library seedha Telegram Bot par.',
+        bullets: ['• CBSE Class 9, 10, 11 & 12 NCERT Notes', '• UP, Bihar, MP, Rajasthan, Haryana & MH Boards', '• JEE, NEET, CUET, NDA & SSC Material (Web/APK/PWA Soon)'],
+        tags: ['All-India Syllabus', 'Telegram Bot Live', 'Exam Ready'],
         webUrl: null,
         tgUser: 'SolvrikNotesBot',
-        botLabel: '🤖 Bot',
-        apkUrl: null
+        botLabel: '🤖 Open Bot',
+        apkUrl: null,
+        pwaUrl: null
       }
     ];
 
     const SERVICES = [
       {
-        icon: '🤖', tag: 'FROM ₹799', name: 'Custom Telegram Bots',
+        icon: '🤖', tag: 'CUSTOM BUILD', name: 'Custom Telegram Bots',
         desc: 'Paid/VIP bots, Notes library, Force Join, Broadcast, Auto-Downloaders & Admin Panels.',
         bullets: ['• 24×7 Cloud Deployment Ready', '• Built-in UPI / VIP & Key System', '• Complete Admin Control Panel'],
-        btn: '💬 Order Custom Bot'
+        btn: '💬 Request Custom Bot'
       },
       {
-        icon: '🌐', tag: 'FROM ₹999', name: 'Websites, Web Apps & Android APKs',
-        desc: 'Fast dark/light websites, coaching portals, Telegram Mini Apps & custom Android apps.',
+        icon: '🌐', tag: 'ON REQUEST', name: 'Websites, PWAs & Android APKs',
+        desc: 'Fast dark/light websites, coaching portals, installable PWAs & custom Android apps.',
         bullets: ['• Auto System Theme (Light + Dark)', '• Zero Bloat & Client-Side Privacy', '• Custom Calculators & Dashboards'],
-        btn: '💬 Order Website / App'
+        btn: '💬 Request Website / App'
       }
     ];
 
@@ -532,8 +538,11 @@
           : `<span class="act-btn act-soon">🌐 Coming Soon</span>`;
         const botBtn = `<button class="act-btn act-bot" onclick="openTelegramDirect('${app.tgUser}')">${app.botLabel || '🤖 Bot'}</button>`;
         const apkBtn = app.apkUrl
-          ? `<a class="act-btn act-apk" href="${app.apkUrl}">📱 APK / App</a>`
+          ? `<a class="act-btn act-apk" href="${app.apkUrl}">📱 APK</a>`
           : `<span class="act-btn act-soon">📱 Coming Soon</span>`;
+        const pwaBtn = app.pwaUrl
+          ? `<a class="act-btn act-pwa" href="${app.pwaUrl}">📲 PWA App</a>`
+          : `<span class="act-btn act-soon">📲 Coming Soon</span>`;
 
         return `
           <article class="app-card">
@@ -552,10 +561,11 @@
               <ul class="app-bullets">${app.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
               <div class="app-tags">${app.tags.map(t => `<span class="mini-tag">${t}</span>`).join('')}</div>
             </div>
-            <div class="tri-actions">
+            <div class="quad-actions">
               ${webBtn}
               ${botBtn}
               ${apkBtn}
+              ${pwaBtn}
             </div>
           </article>
         `;
