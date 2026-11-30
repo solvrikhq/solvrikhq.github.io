@@ -1,12 +1,12 @@
 {
   "storeVersionName": "8.2 PWA",
-  "announcement": "🚀 Solvrik Media v2.4.3 Update Live — Full 16 Tools + Inner Options + Auto-Update Ready!",
+  "announcement": "🚀 Solvrik Media v2.4.2 Update Live — Full 16 Tools + Inner Options + Auto-Update Ready!",
   "apps": [
     {
       "id": "media",
       "name": "Solvrik Media",
       "icon": "🎬",
-      "versionName": "2.4.3",
+      "versionName": "2.4.2",
       "size": "~36 MB",
       "category": "Video & Audio Studio",
       "desc": "YouTube, Shorts & Reels saver + All 16 Video & Audio Studio tools with full inner options.",
