@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solvrik-hq-v8.0';
+const CACHE_NAME = 'solvrik-hq-v8.1';
 const CORE_ASSETS = [
   './',
   './index.html',
