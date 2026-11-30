@@ -1,6 +1,6 @@
 {
-  "storeVersionName": "7.0 PWA",
-  "announcement": "🚀 Solvrik Store PWA Live — Web • Bot • APK • PWA (Android, iOS, Desktop & Mac Ready)!",
+  "storeVersionName": "8.0 PWA",
+  "announcement": "🚀 Solvrik Store PWA Live — Direct Media APK + Installable PWAs + Telegram Bots (100% Free Access)!",
   "apps": [
     {
       "id": "media",
@@ -9,7 +9,7 @@
       "versionName": "2.4.1",
       "size": "~36 MB",
       "category": "Video & Audio Studio",
-      "desc": "YouTube, Shorts & Reels saver + 16 On-Device Video & Audio Studio Tools (1-Tap Choice Chips).",
+      "desc": "YouTube, Shorts & Reels downloader + 15 On-Device Video & Audio Studio tools (1-Tap Choice Chips).",
       "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
       "pwaUrl": "media.html",
       "botUser": "SolvrikMediaBot",
@@ -22,7 +22,7 @@
       "versionName": "4.2 HD",
       "size": "~6 MB",
       "category": "Utilities • 165+ Tools",
-      "desc": "Exact 20KB–100KB Exam Photo Compressor, Passport Resize & High-DPI PDF Ink Saver.",
+      "desc": "Exact 20KB–100KB Exam Photo Compressor, Passport Resize, Doc Scan & HD QR (Bot Live • Full PWA Soon).",
       "apkUrl": "",
       "pwaUrl": "studio.html",
       "botUser": "SolvrikToolsBot",
