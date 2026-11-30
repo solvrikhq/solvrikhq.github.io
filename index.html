@@ -3,601 +3,280 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik Web — Official Tech &amp; Tools Hub</title>
-  <meta name="description" content="Solvrik Web: 100% Faceless, Zero-Knowledge Tech Ecosystem — 180+ Student Utility Tools, Mini Apps, Media Studio, All-India Notes Library, and Android Apps." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://solvrikhq.github.io/" />
+  <title>Solvrik HQ — Solvrik Ki Duniya | Privacy-First Tech Ecosystem</title>
+  <meta name="description" content="Solvrik HQ: 100% Faceless, Zero-Knowledge Tech Ecosystem built by Ashit Mehta — Telegram Bots, Installable PWAs, Web Mini Apps & Android Apps." />
   <meta name="theme-color" content="#050811" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050811;
-      --topbar-bg: rgba(9, 15, 28, 0.92);
-      --card: rgba(17, 25, 44, 0.85);
-      --card-hover: rgba(24, 36, 62, 0.96);
-      --stat-bg: rgba(5, 8, 17, 0.65);
-      --input-bg: rgba(15, 23, 42, 0.9);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(59, 130, 246, 0.45);
-      --blue: #2563eb;
-      --cyan: #38bdf8;
-      --emerald: #10b981;
-      --text: #f8fafc;
-      --subtext: #cbd5e1;
-      --muted: #94a3b8;
-      --hero-bg: linear-gradient(135deg, rgba(30, 58, 138, 0.52) 0%, rgba(15, 23, 42, 0.95) 55%, rgba(6, 78, 59, 0.42) 100%);
+      --bg: #050811; --topbar: rgba(9, 15, 28, 0.92); --card: rgba(17, 25, 44, 0.88);
+      --stat: rgba(5, 8, 17, 0.68); --border: rgba(148, 163, 184, 0.16);
+      --glow: rgba(59, 130, 246, 0.45); --blue: #2563eb; --cyan: #38bdf8;
+      --emerald: #10b981; --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8;
+      --hero: linear-gradient(135deg, rgba(30, 58, 138, 0.5) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(6, 78, 59, 0.4) 100%);
     }
-
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f1f5f9;
-        --topbar-bg: rgba(255, 255, 255, 0.94);
-        --card: #ffffff;
-        --card-hover: #f8fafc;
-        --stat-bg: #f8fafc;
-        --input-bg: #ffffff;
-        --border: #cbd5e1;
-        --border-glow: #3b82f6;
-        --blue: #2563eb;
-        --cyan: #0284c7;
-        --emerald: #059669;
-        --text: #0f172a;
-        --subtext: #334155;
-        --muted: #475569;
-        --hero-bg: linear-gradient(135deg, #dbeafe 0%, #ffffff 55%, #d1fae5 100%);
+        --bg: #f1f5f9; --topbar: rgba(255, 255, 255, 0.94); --card: #ffffff;
+        --stat: #f8fafc; --border: #cbd5e1; --glow: #3b82f6;
+        --blue: #2563eb; --cyan: #0284c7; --emerald: #059669;
+        --text: #0f172a; --sub: #334155; --muted: #475569;
+        --hero: linear-gradient(135deg, #dbeafe 0%, #ffffff 55%, #d1fae5 100%);
       }
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.55;
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
+    .strip {
+      display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px;
+      background: rgba(37, 99, 235, 0.14); border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); text-align: center;
     }
-    [id] { scroll-margin-top: 86px; }
-
-    .top-strip {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 7px 12px;
-      background: rgba(37, 99, 235, 0.14);
-      border-bottom: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; color: var(--cyan); text-align: center;
-    }
-    .pulse-dot {
-      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
-      background: var(--emerald); box-shadow: 0 0 8px var(--emerald);
-    }
-
-    .app-shell { max-width: 1120px; margin: 0 auto; padding: 14px 16px 72px; }
-
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .shell { max-width: 1080px; margin: 0 auto; padding: 14px 16px 70px; }
     .topbar {
       position: sticky; top: 10px; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 12px;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: var(--topbar); backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; cursor: pointer; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, #2563eb, #10b981);
-      display: grid; place-items: center;
-      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px; color: #fff;
+      display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px; color: #fff;
     }
-    .brand-txt h1 { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; line-height: 1.15; }
-    .brand-txt span { display: block; font-size: 10px; color: var(--emerald); font-weight: 700; }
-
-    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .ch-btn {
-      padding: 7px 11px; border-radius: 10px;
-      background: var(--stat-bg); border: 1px solid var(--border);
-      color: var(--text); font-size: 12px; font-weight: 700;
-      text-decoration: none; cursor: pointer; white-space: nowrap;
+    .top-acts { display: flex; gap: 8px; }
+    .btn-pill {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--stat); color: var(--text); font-size: 12.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
     }
-    .app-cta-btn {
-      padding: 7px 12px; border: none; border-radius: 10px; white-space: nowrap;
-      background: linear-gradient(135deg, #2563eb, #10b981);
-      color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    .btn-store {
+      padding: 8px 14px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #2563eb, #10b981); color: #fff;
+      font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
     }
-
-    .search-wrap { margin-top: 14px; position: relative; }
-    .search-input {
-      width: 100%; padding: 13px 16px 13px 44px;
-      background: var(--input-bg); border: 1px solid var(--border);
-      border-radius: 14px; color: var(--text); font-size: 14px; outline: none;
+    .hero {
+      margin-top: 16px; padding: 28px; border-radius: 22px; background: var(--hero); border: 1px solid var(--glow);
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
     }
-    .search-input:focus { border-color: var(--blue); }
-    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
-
-    .hero-banner {
-      margin-top: 14px; padding: 24px; border-radius: 22px;
-      background: var(--hero-bg);
-      border: 1px solid var(--border-glow);
-      display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: center;
-    }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 20px;
+    .tag {
+      display: inline-block; padding: 4px 11px; border-radius: 20px;
       background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(59, 130, 246, 0.35);
       color: var(--cyan); font-size: 11px; font-weight: 700; text-transform: uppercase;
     }
-    .hero-banner h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(22px, 3.2vw, 32px); line-height: 1.18; margin-top: 10px;
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 3.5vw, 36px); line-height: 1.18; margin-top: 10px; }
+    .hero p { color: var(--sub); font-size: 14.5px; margin-top: 10px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .cta-main {
+      padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
     }
-    .hero-banner p { color: var(--subtext); font-size: 13.8px; line-height: 1.56; margin-top: 9px; max-width: 54ch; }
-    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    .btn-primary {
-      padding: 11px 17px; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    .cta-sec {
+      padding: 12px 18px; border-radius: 12px; background: var(--stat); border: 1px solid var(--border);
+      color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer;
     }
-    .btn-ghost {
-      padding: 11px 16px; border-radius: 12px;
-      background: var(--stat-bg); border: 1px solid var(--border);
-      color: var(--text); font-weight: 600; font-size: 13.5px; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-    }
-
-    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .stat-box { background: var(--stat-bg); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
-    .stat-box b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: var(--cyan); }
-    .stat-box span { font-size: 11.5px; color: var(--muted); }
-
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; scrollbar-width: none; }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-chip {
-      flex: 0 0 auto; padding: 8px 15px; border-radius: 22px;
-      background: var(--card); border: 1px solid var(--border);
-      color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .cat-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { background: var(--stat); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat-box b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: var(--cyan); }
+    .stat-box span { font-size: 12px; color: var(--muted); }
 
     .sec-hdr {
       display: flex; justify-content: space-between; align-items: center;
-      margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+      margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
-    .sec-hdr h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18.5px; }
+    .sec-hdr h2 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
     .sec-hdr span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
 
-    .store-grid, .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+    .list { list-style: none; margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .list li { padding: 3px 0; }
 
-    .app-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 17px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.18s, border-color 0.2s;
+    .explore-banner {
+      margin-top: 28px; padding: 26px; border-radius: 22px; text-align: center;
+      background: var(--hero); border: 1px solid var(--emerald);
     }
-    .app-card:hover { transform: translateY(-2px); border-color: var(--border-glow); background: var(--card-hover); }
-    .app-top { display: flex; gap: 12px; align-items: flex-start; }
-    .app-ico {
-      width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 25px;
-    }
-    .app-meta { flex: 1; min-width: 0; }
-    .app-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .app-title-row h4 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); }
-    .v-badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px;
-      padding: 2px 6px; border-radius: 6px;
-      background: rgba(37, 99, 235, 0.15); color: var(--cyan); font-weight: 700;
-    }
-    .app-sub { font-size: 12px; color: var(--emerald); font-weight: 600; margin-top: 2px; }
-    .app-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 10px; }
-    .app-bullets { list-style: none; font-size: 12.5px; color: var(--subtext); margin-top: 9px; }
-    .app-bullets li { padding: 2px 0; }
-    .app-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .mini-tag {
-      font-size: 11px; padding: 3px 8px; border-radius: 7px;
-      background: var(--stat-bg); color: var(--subtext); border: 1px solid var(--border);
-    }
+    .explore-banner h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 8px; }
+    .explore-banner p { font-size: 14px; color: var(--sub); max-width: 60ch; margin: 0 auto 16px; }
 
-    /* 4-BUTTON GRID: WEB | BOT | APK | PWA */
-    .quad-actions {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    .support-box {
+      margin-top: 26px; background: var(--card); border: 1px solid var(--glow); border-radius: 20px; padding: 22px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
     }
-    .act-btn {
-      padding: 9px 6px; border-radius: 10px; border: none;
-      font-size: 11.5px; font-weight: 700; text-align: center; text-decoration: none;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      white-space: nowrap;
+    .q-form select, .q-form input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--stat);
+      border: 1px solid var(--border); color: var(--text); font-size: 13px; margin-bottom: 9px;
     }
-    .act-web { background: #2563eb; color: #fff; }
-    .act-bot { background: #0d9488; color: #fff; }
-    .act-apk { background: #10b981; color: #fff; }
-    .act-pwa { background: #7c3aed; color: #fff; }
-    .act-soon {
-      background: var(--stat-bg); color: #d97706;
-      border: 1px dashed rgba(217, 119, 6, 0.5); cursor: default;
-    }
-
-    .soc-tile {
-      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
-      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: inherit; cursor: pointer;
-    }
-    .soc-left strong { display: block; font-size: 14px; font-weight: 700; }
-    .soc-left span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
-    .soc-arrow { color: var(--cyan); font-weight: 700; }
-
-    .privacy-vault {
-      margin-top: 28px; padding: 20px; border-radius: 20px;
-      background: var(--hero-bg); border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .privacy-vault h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--emerald); }
-    .pv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-    .pv-item { background: var(--stat-bg); border: 1px solid var(--border); border-radius: 13px; padding: 13px; }
-    .pv-item b { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 4px; }
-    .pv-item span { font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-    .support-desk {
-      margin-top: 26px; background: var(--card); border: 1px solid var(--border-glow);
-      border-radius: 20px; padding: 22px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
-    }
-    .support-badge {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald); font-size: 11px; font-weight: 700; margin-bottom: 8px;
-    }
-    .support-desk h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 6px; }
-    .support-desk p { font-size: 13.5px; color: var(--subtext); line-height: 1.55; }
-    .query-box { background: var(--stat-bg); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
-    .query-box select, .query-box input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      background: var(--input-bg); border: 1px solid var(--border);
-      color: var(--text); font-size: 13px; margin-bottom: 9px; outline: none;
-    }
-
     footer {
-      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+      margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
       font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace;
     }
-
     @media (max-width: 860px) {
-      .hero-banner, .store-grid, .grid-2, .pv-grid, .support-desk { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero, .grid-2, .grid-3, .support-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="top-strip">
-    <span class="pulse-dot"></span>
-    <span>SOLVRIK.WEB // SYSTEM AUTO-THEME · ZERO-KNOWLEDGE PRIVACY · WEB + BOT + APK + PWA</span>
+  <div class="strip">
+    <span class="dot"></span>
+    <span>SOLVRIK HQ // WELCOME TO SOLVRIK KI DUNIYA · ZERO-KNOWLEDGE PRIVACY ECOSYSTEM</span>
   </div>
 
-  <div class="app-shell">
+  <div class="shell">
     <header class="topbar">
-      <div onclick="window.scrollTo({top:0,behavior:'smooth'})" class="brand">
-        <div class="brand-icon">S</div>
-        <div class="brand-txt">
-          <h1>Solvrik Web</h1>
-          <span>Official Tech Hub</span>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <strong style="font-size:16px;font-family:'Space Grotesk',sans-serif">Solvrik HQ</strong><br />
+          <small style="color:var(--emerald);font-weight:700;font-size:11px">Solvrik Ki Duniya</small>
         </div>
       </div>
-      <div class="top-actions">
-        <button onclick="openTelegramDirect('SolvrikHQ')" class="ch-btn">📢 @SolvrikHQ</button>
-        <a href="app.html" class="app-cta-btn">
-          <span>🏪 Solvrik Store</span>
-        </a>
+      <div class="top-acts">
+        <button class="btn-pill" onclick="openTg('SolvrikHQ')">📢 Official Channel</button>
+        <a class="btn-store" href="app.html">🏪 Open Solvrik Store</a>
       </div>
     </header>
 
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input
-        type="text"
-        id="store-search"
-        class="search-input"
-        placeholder="Search Solvrik: Store, Media Studio, ToolBox, Notes, Bots..."
-        oninput="filterStore()"
-      />
-    </div>
-
-    <section class="hero-banner">
+    <!-- HERO: ABOUT SOLVRIK KI DUNIYA -->
+    <section class="hero">
       <div>
-        <div class="hero-tag">🌐 Web • Telegram Bots • Android APKs • Installable PWAs</div>
-        <h2>Ek Jagah, Saare Smart Tools — Bina Privacy Compromise Kiye</h2>
+        <span class="tag">🚀 Independent Tech Ecosystem • India</span>
+        <h1>Solvrik Ki Duniya — Smart Utilities, Zero Tracking</h1>
         <p>
-          Har product ke liye 4 options: seedha browser mein <strong>Web App</strong>, Telegram par <strong>Bot</strong>, phone par <strong>Android APK</strong>, ya Home Screen par <strong>Installable PWA</strong>.
+          Solvrik HQ ek independent, privacy-first software ecosystem hai jise students, creators aur everyday users ke kaam ko fast aur ad-free banane ke liye design kiya gaya hai.
         </p>
         <div class="hero-btns">
-          <a href="app.html" class="btn-primary">🏪 Open Solvrik Store (Android / iOS / PC / Mac)</a>
-          <button onclick="openTelegramDirect('SolvrikHQ')" class="btn-ghost">📢 Join Official Channel</button>
+          <a class="cta-main" href="app.html">🏪 Explore Solvrik Store (Apps, PWAs &amp; Bots)</a>
+          <a class="cta-sec" href="#story">📖 Read Our Story</a>
         </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat-box"><b>180+</b><span>Smart Utilities</span></div>
-        <div class="stat-box"><b>0 Bytes</b><span>Files Stored on Server</span></div>
-        <div class="stat-box"><b>4-in-1</b><span>Web • Bot • APK • PWA</span></div>
-        <div class="stat-box"><b>100%</b><span>Privacy Guaranteed</span></div>
+      <div class="stats-grid">
+        <div class="stat-box"><b>180+</b><span>Smart Utility Tools</span></div>
+        <div class="stat-box"><b>0 Bytes</b><span>User Files Stored</span></div>
+        <div class="stat-box"><b>4 Platforms</b><span>Android • iOS • PC • Mac</span></div>
+        <div class="stat-box"><b>24×7</b><span>Cloud &amp; On-Device Engine</span></div>
       </div>
     </section>
 
-    <div class="cats">
-      <button class="cat-chip active" onclick="setCategory('all', this)">✨ All Ecosystem</button>
-      <button class="cat-chip" onclick="setCategory('apk', this)">📱 Live APKs</button>
-      <button class="cat-chip" onclick="setCategory('web', this)">📲 Web &amp; PWA Apps</button>
-      <button class="cat-chip" onclick="setCategory('student', this)">📚 Student &amp; Exam</button>
+    <!-- SECTION 1: WHO WE ARE & WHAT WE BUILD -->
+    <div id="story" class="sec-hdr">
+      <h2>About Solvrik HQ · Hum Kaun Hain &amp; Kya Banate Hain</h2>
+      <span>VISION &amp; ARCHITECTURE</span>
     </div>
-
-    <div id="store-sec" class="sec-hdr">
-      <h3>Solvrik Ecosystem · Web, Bot, APK &amp; PWA</h3>
-      <span id="grid-count">4 Products</span>
-    </div>
-    <div class="store-grid" id="store-grid"></div>
-
-    <div id="services-sec" class="sec-hdr">
-      <h3>Build With Solvrik · Custom Services</h3>
-      <span>BOTS · WEBSITES · APPS &amp; PWAS</span>
-    </div>
-    <section id="services-grid" class="grid-2"></section>
-
-    <section id="support-sec" class="support-desk">
-      <div>
-        <div class="support-badge">💬 24×7 DIRECT SUPPORT &amp; QUERY DESK</div>
-        <h3>Koi Sawal, Bug Report ya Custom Project Query Hai?</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h3>👨‍💻 Founder's Vision &amp; Journey</h3>
         <p>
-          Chahe kisi tool mein help chahiye, naya feature suggest karna ho, ya apne Coaching, YouTube Channel ya Business ke liye custom Bot/Website/App banwana ho — seedha apni query bhejein.
+          Aaj ke internet par ek chhoti si PDF compress karne, exam photo resize karne, ya video se audio nikalne ke liye websites ads dikhati hain aur aapki private files apne servers par save karti hain.
+        </p>
+        <p style="margin-top:8px">
+          <strong>Solvrik HQ</strong> isi problem ko khatam karne ke liye banaya gaya — jahan har tool ya toh seedha aapke device par locally process hota hai, ya auto-purge workers par run hokar turant delete ho jaata hai.
+        </p>
+      </div>
+      <div class="card">
+        <h3>⚙️ Hamara Multi-Platform Tech Stack</h3>
+        <p>
+          Ek hi ecosystem ko har device par accessible banane ke liye hum 3 layers mein software build karte hain:
+        </p>
+        <ul class="list">
+          <li>• <strong>Native Android APKs:</strong> Hardware-accelerated FFmpeg &amp; media engines.</li>
+          <li>• <strong>Installable PWAs:</strong> Android, iOS, Windows &amp; Mac par bina Play Protect block ke Home Screen install.</li>
+          <li>• <strong>24×7 Telegram Bots:</strong> Instant cloud utilities &amp; All-India study notes library.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 2: WHAT WE HAVE BUILT SO FAR -->
+    <div class="sec-hdr">
+      <h2>What We Have Built · Solvrik Ecosystem Pillars</h2>
+      <span>CORE VERTICALS</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🎬 1. Solvrik Media &amp; Studio</h3>
+        <p>
+          YouTube, Shorts aur Reels saver + 16 on-device Video &amp; Audio Studio tools (Audio Extractor, Trim, Lo-Fi, Volume Boost, Frame Capture).
+        </p>
+        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Explore in Store →</a>
+      </div>
+      <div class="card">
+        <h3>🧰 2. Solvrik ToolBox (165+ Tools)</h3>
+        <p>
+          Students aur exam forms ke liye exact KB photo compressor, ID card scanner, PDF merge/split/ink-saver aur 165+ daily utilities.
+        </p>
+        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Explore in Store →</a>
+      </div>
+      <div class="card">
+        <h3>📚 3. Solvrik All-India Notes</h3>
+        <p>
+          CBSE, 6 State Boards (UP, Bihar, MP, Rajasthan, Haryana, MH), JEE, NEET, CUET aur SSC ki structured study library.
+        </p>
+        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Explore in Store →</a>
+      </div>
+    </div>
+
+    <!-- EXPLORE STORE CALL TO ACTION -->
+    <section class="explore-banner">
+      <h2>🏪 Ready to Explore All Solvrik Apps, PWAs &amp; Bots?</h2>
+      <p>
+        Android APKs download karne, iOS/Desktop par PWAs install karne, ya Telegram Bots chalane ke liye hamare official <strong>Solvrik Store</strong> mein jaayein.
+      </p>
+      <a class="cta-main" href="app.html">🚀 Visit Solvrik Store Now</a>
+    </section>
+
+    <!-- CUSTOM DEVELOPMENT & SUPPORT -->
+    <div class="sec-hdr">
+      <h2>Build With Solvrik &amp; Support Desk</h2>
+      <span>CUSTOM SOLUTIONS</span>
+    </div>
+    <section class="support-box">
+      <div>
+        <h3>🛠️ Custom Bots, Websites, PWAs &amp; Apps</h3>
+        <p>
+          Apne Coaching Institute, YouTube Channel ya Business ke liye custom Telegram Bot, Website, PWA ya Android App banwane ke liye ya kisi tool ki help ke liye direct message bhejein.
         </p>
         <div class="hero-btns">
-          <button onclick="openTelegramDirect('SolvrikSupportBot')" class="btn-primary">💬 Open Support Chat</button>
-          <button onclick="openTelegramDirect('SolvrikHQ')" class="btn-ghost">📢 Official Channel</button>
+          <button class="cta-sec" onclick="openTg('SolvrikSupportBot')">💬 Chat With Support</button>
+          <button class="cta-sec" onclick="openTg('SolvrikHQ')">📢 Join @SolvrikHQ</button>
         </div>
       </div>
-      <div class="query-box">
-        <div style="font-size:12.5px;font-weight:700;color:var(--cyan);margin-bottom:8px">⚡ Quick Query Launcher</div>
+      <div class="q-form">
         <select id="q-topic">
-          <option value="Custom Bot / Website / App">🛠️ Custom Bot / Website / App Banwana Hai</option>
-          <option value="Tool Help / Issue Report">⚠️ Kisi Tool Mein Help / Issue Report</option>
-          <option value="Study Notes / Feature Request">📚 Study Notes / Naya Tool Request</option>
-          <option value="General Query">💬 General Question / Partnership</option>
+          <option value="Custom Project">🛠️ Custom Bot / Website / App Request</option>
+          <option value="Tool Feedback">💡 Feature Suggestion / Feedback</option>
+          <option value="Support">💬 General Help &amp; Support</option>
         </select>
-        <input type="text" id="q-text" placeholder="Apna message ya requirement likhein (optional)..." />
-        <button onclick="sendQuickQuery()" class="act-btn act-web" style="width:100%;padding:11px">
-          🚀 Send Query to Support Desk
-        </button>
-      </div>
-    </section>
-
-    <div id="socials-sec" class="sec-hdr">
-      <h3>Official Socials &amp; Direct Links</h3>
-      <span>CONNECT WITH SOLVRIK</span>
-    </div>
-    <section id="social-grid" class="grid-4"></section>
-
-    <section class="privacy-vault" id="privacy-section">
-      <h3>🔒 Solvrik Zero-Knowledge Privacy Guarantee</h3>
-      <div class="pv-grid">
-        <div class="pv-item">
-          <b>1. 100% On-Device Processing</b>
-          <span>Web Mini Apps, PWAs aur Android APKs aapke apne device par run hote hain — files server par upload nahi hoti.</span>
-        </div>
-        <div class="pv-item">
-          <b>2. Auto-Purge Bot Workers</b>
-          <span>Telegram bots mein bheji gayi files process hote hi temporary memory se delete ho jaati hain.</span>
-        </div>
-        <div class="pv-item">
-          <b>3. Zero Trackers &amp; Zero Ads</b>
-          <span>Na third-party ad SDKs, na personal data harvesting, aur na koi unnecessary permissions.</span>
-        </div>
+        <input type="text" id="q-msg" placeholder="Apna message likhein..." />
+        <button class="btn-store" style="width:100%;padding:11px" onclick="sendQuery()">🚀 Send Message</button>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 Solvrik HQ · Zero-Knowledge Tech Ecosystem</span>
-      <span>Solvrik Web · Web + Bot + APK + PWA Hub</span>
+      <span>© 2026 Solvrik HQ · Built With Privacy &amp; Precision</span>
+      <span><a href="app.html" style="color:var(--cyan);text-decoration:none">Solvrik Store</a> · <a href="https://www.instagram.com/solvrik.hq/" target="_blank" style="color:var(--muted);text-decoration:none">Instagram</a> · <a href="https://www.youtube.com/@SolvrikHQ" target="_blank" style="color:var(--muted);text-decoration:none">YouTube</a></span>
     </footer>
   </div>
 
   <script>
-    function openTelegramDirect(username, prefillText) {
-      const clean = username.replace(/^@/, '');
-      const textParam = prefillText ? `&text=${encodeURIComponent(prefillText)}` : '';
-      window.location.href = `tg://resolve?domain=${clean}${textParam}`;
-      setTimeout(() => {
-        if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener');
-      }, 900);
+    function openTg(user, text) {
+      const clean = user.replace(/^@/, '');
+      const q = text ? `&text=${encodeURIComponent(text)}` : '';
+      window.location.href = `tg://resolve?domain=${clean}${q}`;
+      setTimeout(() => { if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener'); }, 900);
     }
-
-    function sendQuickQuery() {
-      const topic = document.getElementById('q-topic').value;
-      const msg = (document.getElementById('q-text').value || '').trim();
-      const full = msg ? `[${topic}] ${msg}` : `[${topic}] Hi Solvrik Support, mujhe help chahiye.`;
-      openTelegramDirect('SolvrikSupportBot', full);
+    function sendQuery() {
+      const t = document.getElementById('q-topic').value;
+      const m = document.getElementById('q-msg').value.trim();
+      openTg('SolvrikSupportBot', m ? `[${t}] ${m}` : `[${t}] Hi Solvrik HQ!`);
     }
-
-    const STORE_APPS = [
-      {
-        id: 'solvrik-store',
-        name: 'Solvrik Store (Official Hub)',
-        sub: 'Android • iOS • Windows & Mac Universal Hub',
-        version: 'v7.0 PWA Live',
-        cats: ['web'],
-        icon: '🏪',
-        grad: 'linear-gradient(135deg, #2563eb, #10b981)',
-        desc: 'Solvrik ka official App Hub — Android APKs, iOS shortcuts aur Desktop PWAs ek hi jagah se install karein.',
-        bullets: ['• Dedicated Platform Support (Android, iOS, Desktop & Mac)', '• Direct APK Downloads + Home Screen PWA Install', '• Zero Play Protect Block & Live Auto-Updates'],
-        tags: ['Official Hub', 'Android / iOS / PC / Mac', 'PWA Live'],
-        webUrl: 'app.html',
-        tgUser: 'SolvrikHQ',
-        botLabel: '📢 Channel',
-        apkUrl: null,
-        pwaUrl: 'app.html'
-      },
-      {
-        id: 'media-suite',
-        name: 'Solvrik Media & Studio ⚡',
-        sub: 'YouTube/Reels Saver + 16 Video & Audio Tools',
-        version: 'v2.4.1 Live',
-        cats: ['apk', 'web'],
-        icon: '🎬',
-        grad: 'linear-gradient(135deg, #059669, #10b981)',
-        desc: 'YouTube, Shorts & Reels quality picker downloader (with file size & duration) + 16 on-device Video & Audio Studio tools.',
-        bullets: ['• YouTube / Shorts / Reels Saver with Size Preview', '• 16 Studio Tools (Extract Audio, Trim, Lo-Fi, Boost)', '• Web, Bot, Android APK & Installable PWA Live'],
-        tags: ['Web + Bot + APK + PWA', '16 Studio Tools', 'Fast Engine'],
-        webUrl: 'media.html',
-        tgUser: 'SolvrikMediaBot',
-        botLabel: '🤖 Bot',
-        apkUrl: 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk',
-        pwaUrl: 'media.html'
-      },
-      {
-        id: 'toolbox-suite',
-        name: 'Solvrik ToolBox & Pro Studio ⚡',
-        sub: '165+ Tools • Exact KB/MB Photo • PDF Ink Saver',
-        version: 'v4.2 HD',
-        cats: ['web', 'student'],
-        icon: '🧰',
-        grad: 'linear-gradient(135deg, #2563eb, #06b6d4)',
-        desc: 'Students aur exam forms ke liye complete utility suite — Web & PWA mein Exam Photo Compressor & Scan, aur Bot mein 165+ tools.',
-        bullets: ['• Exact 20 KB – 100 KB Exam Photo & Passport Resize', '• High-Contrast Doc Scan & Instant HD QR', '• 165+ PDF & Student Tools on Bot (APK Coming Soon)'],
-        tags: ['Zero-Upload Local', '165+ Tools', 'SSC/UPSC/JEE'],
-        webUrl: 'studio.html',
-        tgUser: 'SolvrikToolsBot',
-        botLabel: '🤖 Bot',
-        apkUrl: null,
-        pwaUrl: 'studio.html'
-      },
-      {
-        id: 'notes-hub',
-        name: 'Solvrik All-India Notes',
-        sub: 'CBSE • 6 State Boards • JEE • NEET • CUET • SSC',
-        version: 'Bot Live',
-        cats: ['student'],
-        icon: '📚',
-        grad: 'linear-gradient(135deg, #d97706, #f59e0b)',
-        desc: 'All-India boards aur competitive exams ki structured chapter-wise notes & PYQs library seedha Telegram Bot par.',
-        bullets: ['• CBSE Class 9, 10, 11 & 12 NCERT Notes', '• UP, Bihar, MP, Rajasthan, Haryana & MH Boards', '• JEE, NEET, CUET, NDA & SSC Material (Web/APK/PWA Soon)'],
-        tags: ['All-India Syllabus', 'Telegram Bot Live', 'Exam Ready'],
-        webUrl: null,
-        tgUser: 'SolvrikNotesBot',
-        botLabel: '🤖 Open Bot',
-        apkUrl: null,
-        pwaUrl: null
-      }
-    ];
-
-    const SERVICES = [
-      {
-        icon: '🤖', tag: 'CUSTOM BUILD', name: 'Custom Telegram Bots',
-        desc: 'Paid/VIP bots, Notes library, Force Join, Broadcast, Auto-Downloaders & Admin Panels.',
-        bullets: ['• 24×7 Cloud Deployment Ready', '• Built-in UPI / VIP & Key System', '• Complete Admin Control Panel'],
-        btn: '💬 Request Custom Bot'
-      },
-      {
-        icon: '🌐', tag: 'ON REQUEST', name: 'Websites, PWAs & Android APKs',
-        desc: 'Fast dark/light websites, coaching portals, installable PWAs & custom Android apps.',
-        bullets: ['• Auto System Theme (Light + Dark)', '• Zero Bloat & Client-Side Privacy', '• Custom Calculators & Dashboards'],
-        btn: '💬 Request Website / App'
-      }
-    ];
-
-    const SOCIALS = [
-      { name: 'Telegram Hub', handle: '@SolvrikHQ', action: () => openTelegramDirect('SolvrikHQ') },
-      { name: 'Support Desk', handle: '@SolvrikSupportBot', action: () => openTelegramDirect('SolvrikSupportBot') },
-      { name: 'Instagram', handle: '@solvrik.hq', url: 'https://www.instagram.com/solvrik.hq/' },
-      { name: 'YouTube Shorts', handle: '@SolvrikHQ', url: 'https://www.youtube.com/@SolvrikHQ' }
-    ];
-
-    let activeCat = 'all';
-    function setCategory(cat, chipEl) {
-      activeCat = cat;
-      if (chipEl) {
-        document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
-        chipEl.classList.add('active');
-      }
-      filterStore();
-    }
-
-    function filterStore() {
-      const q = (document.getElementById('store-search').value || '').trim().toLowerCase();
-      const filtered = STORE_APPS.filter(app => {
-        const catOk = activeCat === 'all' || app.cats.includes(activeCat);
-        const qOk = !q || app.name.toLowerCase().includes(q) || app.sub.toLowerCase().includes(q) || app.desc.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-      document.getElementById('grid-count').textContent = `${filtered.length} Product${filtered.length === 1 ? '' : 's'}`;
-      document.getElementById('store-grid').innerHTML = filtered.map(app => {
-        const webBtn = app.webUrl
-          ? `<a class="act-btn act-web" href="${app.webUrl}">🌐 Web</a>`
-          : `<span class="act-btn act-soon">🌐 Coming Soon</span>`;
-        const botBtn = `<button class="act-btn act-bot" onclick="openTelegramDirect('${app.tgUser}')">${app.botLabel || '🤖 Bot'}</button>`;
-        const apkBtn = app.apkUrl
-          ? `<a class="act-btn act-apk" href="${app.apkUrl}">📱 APK</a>`
-          : `<span class="act-btn act-soon">📱 Coming Soon</span>`;
-        const pwaBtn = app.pwaUrl
-          ? `<a class="act-btn act-pwa" href="${app.pwaUrl}">📲 PWA App</a>`
-          : `<span class="act-btn act-soon">📲 Coming Soon</span>`;
-
-        return `
-          <article class="app-card">
-            <div>
-              <div class="app-top">
-                <div class="app-ico" style="background:${app.grad}">${app.icon}</div>
-                <div class="app-meta">
-                  <div class="app-title-row">
-                    <h4>${app.name}</h4>
-                    <span class="v-badge">${app.version}</span>
-                  </div>
-                  <div class="app-sub">${app.sub}</div>
-                </div>
-              </div>
-              <p class="app-desc">${app.desc}</p>
-              <ul class="app-bullets">${app.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-              <div class="app-tags">${app.tags.map(t => `<span class="mini-tag">${t}</span>`).join('')}</div>
-            </div>
-            <div class="quad-actions">
-              ${webBtn}
-              ${botBtn}
-              ${apkBtn}
-              ${pwaBtn}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderStatic() {
-      document.getElementById('services-grid').innerHTML = SERVICES.map(sv => `
-        <article class="app-card">
-          <div>
-            <div class="app-top">
-              <div class="app-ico" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">${sv.icon}</div>
-              <div class="app-meta"><div class="app-title-row"><h4>${sv.name}</h4><span class="v-badge">${sv.tag}</span></div></div>
-            </div>
-            <p class="app-desc">${sv.desc}</p>
-            <ul class="app-bullets">${sv.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-          </div>
-          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
-            <button class="act-btn act-web" style="width:100%" onclick="openTelegramDirect('SolvrikSupportBot')">${sv.btn}</button>
-          </div>
-        </article>
-      `).join('');
-
-      document.getElementById('social-grid').innerHTML = SOCIALS.map((s, idx) =>
-        s.url
-          ? `<a href="${s.url}" target="_blank" rel="noopener" class="soc-tile"><div class="soc-left"><strong>${s.name}</strong><span>${s.handle}</span></div><span class="soc-arrow">↗</span></a>`
-          : `<div onclick="SOCIALS[${idx}].action()" class="soc-tile"><div class="soc-left"><strong>${s.name}</strong><span>${s.handle}</span></div><span class="soc-arrow">↗</span></div>`
-      ).join('');
-    }
-
-    renderStatic();
-    filterStore();
   </script>
 </body>
 </html>
