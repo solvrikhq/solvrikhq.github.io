@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Solvrik HQ — Solvrik Ki Duniya | Privacy-First Tech Ecosystem</title>
-  <meta name="description" content="Solvrik HQ: 100% Faceless, Zero-Knowledge Tech Ecosystem built by Ashit Mehta — Telegram Bots, Installable PWAs, Web Mini Apps & Android Apps." />
+  <meta name="description" content="Solvrik HQ: 100% Faceless, Zero-Knowledge Tech Ecosystem — 180+ Student Utility Tools, Telegram Bots, Installable PWAs, Web Mini Apps & Android Apps." />
   <meta name="theme-color" content="#050811" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,14 +14,14 @@
       --bg: #050811; --topbar: rgba(9, 15, 28, 0.92); --card: rgba(17, 25, 44, 0.88);
       --stat: rgba(5, 8, 17, 0.68); --border: rgba(148, 163, 184, 0.16);
       --glow: rgba(59, 130, 246, 0.45); --blue: #2563eb; --cyan: #38bdf8;
-      --emerald: #10b981; --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8;
-      --hero: linear-gradient(135deg, rgba(30, 58, 138, 0.5) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(6, 78, 59, 0.4) 100%);
+      --emerald: #10b981; --amber: #f59e0b; --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8;
+      --hero: linear-gradient(135deg, rgba(30, 58, 138, 0.52) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(6, 78, 59, 0.42) 100%);
     }
     @media (prefers-color-scheme: light) {
       :root {
         --bg: #f1f5f9; --topbar: rgba(255, 255, 255, 0.94); --card: #ffffff;
         --stat: #f8fafc; --border: #cbd5e1; --glow: #3b82f6;
-        --blue: #2563eb; --cyan: #0284c7; --emerald: #059669;
+        --blue: #2563eb; --cyan: #0284c7; --emerald: #059669; --amber: #d97706;
         --text: #0f172a; --sub: #334155; --muted: #475569;
         --hero: linear-gradient(135deg, #dbeafe 0%, #ffffff 55%, #d1fae5 100%);
       }
@@ -35,7 +35,7 @@
       font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); text-align: center;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .shell { max-width: 1080px; margin: 0 auto; padding: 14px 16px 70px; }
+    .shell { max-width: 1100px; margin: 0 auto; padding: 14px 16px 72px; }
     .topbar {
       position: sticky; top: 10px; z-index: 40;
       display: flex; align-items: center; justify-content: space-between;
@@ -93,9 +93,15 @@
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .card.vip { border-color: rgba(245, 158, 11, 0.45); }
     .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin-bottom: 8px; }
     .card p { font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+    .badge-vip {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      padding: 3px 8px; border-radius: 7px; background: rgba(245, 158, 11, 0.16); color: var(--amber); font-weight: 700; margin-bottom: 8px;
+    }
     .list { list-style: none; margin-top: 10px; font-size: 13px; color: var(--muted); }
     .list li { padding: 3px 0; }
 
@@ -105,6 +111,23 @@
     }
     .explore-banner h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 8px; }
     .explore-banner p { font-size: 14px; color: var(--sub); max-width: 60ch; margin: 0 auto 16px; }
+
+    .privacy-vault {
+      margin-top: 28px; padding: 20px; border-radius: 20px;
+      background: var(--hero); border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .privacy-vault h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--emerald); margin-bottom: 12px; }
+    .pv-item { background: var(--stat); border: 1px solid var(--border); border-radius: 13px; padding: 14px; }
+    .pv-item b { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 4px; }
+    .pv-item span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .soc-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+    .soc-tile strong { display: block; font-size: 14px; }
+    .soc-tile span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
 
     .support-box {
       margin-top: 26px; background: var(--card); border: 1px solid var(--glow); border-radius: 20px; padding: 22px;
@@ -121,13 +144,14 @@
     }
     @media (max-width: 860px) {
       .hero, .grid-2, .grid-3, .support-box { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <div class="strip">
     <span class="dot"></span>
-    <span>SOLVRIK HQ // WELCOME TO SOLVRIK KI DUNIYA · ZERO-KNOWLEDGE PRIVACY ECOSYSTEM</span>
+    <span>SOLVRIK HQ // WELCOME TO SOLVRIK KI DUNIYA · 4-IN-1 ZERO-KNOWLEDGE ECOSYSTEM</span>
   </div>
 
   <div class="shell">
@@ -151,17 +175,17 @@
         <span class="tag">🚀 Independent Tech Ecosystem • India</span>
         <h1>Solvrik Ki Duniya — Smart Utilities, Zero Tracking</h1>
         <p>
-          Solvrik HQ ek independent, privacy-first software ecosystem hai jise students, creators aur everyday users ke kaam ko fast aur ad-free banane ke liye design kiya gaya hai.
+          Solvrik HQ ek independent, privacy-first software ecosystem hai jise students, creators aur businesses ke kaam ko fast, automated aur ad-free banane ke liye design kiya gaya hai.
         </p>
         <div class="hero-btns">
           <a class="cta-main" href="app.html">🏪 Explore Solvrik Store (Apps, PWAs &amp; Bots)</a>
-          <a class="cta-sec" href="#story">📖 Read Our Story</a>
+          <a class="cta-sec" href="#story">📖 Discover Our Ecosystem</a>
         </div>
       </div>
       <div class="stats-grid">
         <div class="stat-box"><b>180+</b><span>Smart Utility Tools</span></div>
         <div class="stat-box"><b>0 Bytes</b><span>User Files Stored</span></div>
-        <div class="stat-box"><b>4 Platforms</b><span>Android • iOS • PC • Mac</span></div>
+        <div class="stat-box"><b>4-in-1</b><span>Web • Bot • APK • PWA</span></div>
         <div class="stat-box"><b>24×7</b><span>Cloud &amp; On-Device Engine</span></div>
       </div>
     </section>
@@ -169,7 +193,7 @@
     <!-- SECTION 1: WHO WE ARE & WHAT WE BUILD -->
     <div id="story" class="sec-hdr">
       <h2>About Solvrik HQ · Hum Kaun Hain &amp; Kya Banate Hain</h2>
-      <span>VISION &amp; ARCHITECTURE</span>
+      <span>FOUNDER VISION &amp; STACK</span>
     </div>
     <div class="grid-2">
       <div class="card">
@@ -178,26 +202,27 @@
           Aaj ke internet par ek chhoti si PDF compress karne, exam photo resize karne, ya video se audio nikalne ke liye websites ads dikhati hain aur aapki private files apne servers par save karti hain.
         </p>
         <p style="margin-top:8px">
-          <strong>Solvrik HQ</strong> isi problem ko khatam karne ke liye banaya gaya — jahan har tool ya toh seedha aapke device par locally process hota hai, ya auto-purge workers par run hokar turant delete ho jaata hai.
+          <strong>Solvrik HQ</strong> isi problem ko khatam karne ke liye banaya gaya — jahan har utility tool ya toh seedha aapke device par locally process hota hai, ya auto-purge workers par run hokar turant delete ho jaata hai.
         </p>
       </div>
       <div class="card">
-        <h3>⚙️ Hamara Multi-Platform Tech Stack</h3>
+        <h3>⚙️ Hamara 4-in-1 Multi-Platform Engine</h3>
         <p>
-          Ek hi ecosystem ko har device par accessible banane ke liye hum 3 layers mein software build karte hain:
+          Ek hi ecosystem ko har device par accessible banane ke liye hum 4 layers mein software build karte hain:
         </p>
         <ul class="list">
           <li>• <strong>Native Android APKs:</strong> Hardware-accelerated FFmpeg &amp; media engines.</li>
-          <li>• <strong>Installable PWAs:</strong> Android, iOS, Windows &amp; Mac par bina Play Protect block ke Home Screen install.</li>
-          <li>• <strong>24×7 Telegram Bots:</strong> Instant cloud utilities &amp; All-India study notes library.</li>
+          <li>• <strong>Installable PWAs:</strong> Android, iOS, Windows &amp; Mac par Home Screen apps.</li>
+          <li>• <strong>Browser Web Tools:</strong> Zero-upload instant client-side utilities.</li>
+          <li>• <strong>24×7 Telegram Bots:</strong> Cloud automation &amp; All-India study libraries.</li>
         </ul>
       </div>
     </div>
 
-    <!-- SECTION 2: WHAT WE HAVE BUILT SO FAR -->
+    <!-- SECTION 2: CORE PUBLIC ECOSYSTEM -->
     <div class="sec-hdr">
-      <h2>What We Have Built · Solvrik Ecosystem Pillars</h2>
-      <span>CORE VERTICALS</span>
+      <h2>Solvrik Ecosystem Pillars · Public Products</h2>
+      <span>EXPLORE IN STORE</span>
     </div>
     <div class="grid-3">
       <div class="card">
@@ -205,21 +230,56 @@
         <p>
           YouTube, Shorts aur Reels saver + 16 on-device Video &amp; Audio Studio tools (Audio Extractor, Trim, Lo-Fi, Volume Boost, Frame Capture).
         </p>
-        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Explore in Store →</a>
+        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Open in Solvrik Store →</a>
       </div>
       <div class="card">
         <h3>🧰 2. Solvrik ToolBox (165+ Tools)</h3>
         <p>
           Students aur exam forms ke liye exact KB photo compressor, ID card scanner, PDF merge/split/ink-saver aur 165+ daily utilities.
         </p>
-        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Explore in Store →</a>
+        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Open in Solvrik Store →</a>
       </div>
       <div class="card">
         <h3>📚 3. Solvrik All-India Notes</h3>
         <p>
           CBSE, 6 State Boards (UP, Bihar, MP, Rajasthan, Haryana, MH), JEE, NEET, CUET aur SSC ki structured study library.
         </p>
-        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Explore in Store →</a>
+        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Open in Solvrik Store →</a>
+      </div>
+    </div>
+
+    <!-- SECTION 3: 2 PRIVATE SPECIAL-ORDER PREMIUM BOTS -->
+    <div class="sec-hdr">
+      <h2>Private &amp; Premium Special-Order Bots</h2>
+      <span>BUILT ON SPECIAL ORDER</span>
+    </div>
+    <div class="grid-2">
+      <div class="card vip">
+        <span class="badge-vip">🔒 PRIVATE SPECIAL ORDER • BOT 01</span>
+        <h3>💎 Paid / VIP Membership &amp; Auto-Access Bot</h3>
+        <p>
+          Creators, Educators aur Communities ke liye custom-built private Telegram bot — jisme automated payment verification, time-limited VIP channel access, expiry reminders aur full admin control panel milta hai.
+        </p>
+        <ul class="list">
+          <li>• Automated UPI / QR Payment &amp; Instant Access Grant</li>
+          <li>• Auto-Expiry &amp; Renewal Alerts for Members</li>
+          <li>• Dedicated Admin Control &amp; Broadcast Suite</li>
+        </ul>
+        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Private VIP Membership Bot ke baare mein jaankari chahiye.')">💬 Inquire For Special Order</button>
+      </div>
+
+      <div class="card vip">
+        <span class="badge-vip">🔒 PRIVATE SPECIAL ORDER • BOT 02</span>
+        <h3>🏢 Custom Enterprise &amp; Coaching Automation Bot</h3>
+        <p>
+          Coaching institutes, agencies aur digital brands ke liye private white-label Telegram bot — custom notes/course vault, force-join verification, lead capture aur 24×7 cloud uptime ke saath.
+        </p>
+        <ul class="list">
+          <li>• Custom Branded Bot Name, Commands &amp; Menus</li>
+          <li>• Protected Study / Digital Asset Delivery Vault</li>
+          <li>• Live User Analytics &amp; Zero-Downtime Cloud Hosting</li>
+        </ul>
+        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Custom Enterprise / Coaching Bot ke baare mein jaankari chahiye.')">💬 Inquire For Special Order</button>
       </div>
     </div>
 
@@ -227,10 +287,53 @@
     <section class="explore-banner">
       <h2>🏪 Ready to Explore All Solvrik Apps, PWAs &amp; Bots?</h2>
       <p>
-        Android APKs download karne, iOS/Desktop par PWAs install karne, ya Telegram Bots chalane ke liye hamare official <strong>Solvrik Store</strong> mein jaayein.
+        Android APKs download karne, iOS/Windows/Mac par PWAs install karne, ya Telegram Bots chalane ke liye hamare official <strong>Solvrik Store</strong> mein jaayein.
       </p>
       <a class="cta-main" href="app.html">🚀 Visit Solvrik Store Now</a>
     </section>
+
+    <!-- ZERO-KNOWLEDGE PRIVACY VAULT -->
+    <section class="privacy-vault">
+      <h3>🔒 Solvrik Zero-Knowledge Privacy Guarantee</h3>
+      <div class="grid-3">
+        <div class="pv-item">
+          <b>1. 100% On-Device Processing</b>
+          <span>PWAs, Web Mini Apps aur Android APKs aapke apne device par run hote hain — files server par upload nahi hoti.</span>
+        </div>
+        <div class="pv-item">
+          <b>2. Auto-Purge Bot Workers</b>
+          <span>Telegram bots mein bheji gayi files process hote hi temporary memory se delete ho jaati hain.</span>
+        </div>
+        <div class="pv-item">
+          <b>3. Zero Trackers &amp; Zero Ads</b>
+          <span>Na third-party ad SDKs, na personal data harvesting, aur na koi unnecessary permissions.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL SOCIALS & CHANNELS -->
+    <div class="sec-hdr">
+      <h2>Official Social Channels &amp; Direct Links</h2>
+      <span>CONNECT WITH SOLVRIK HQ</span>
+    </div>
+    <div class="grid-4">
+      <div class="soc-tile" onclick="openTg('SolvrikHQ')">
+        <div><strong>Telegram Channel</strong><span>@SolvrikHQ</span></div>
+        <strong style="color:var(--cyan)">↗</strong>
+      </div>
+      <div class="soc-tile" onclick="openTg('SolvrikSupportBot')">
+        <div><strong>Support Desk</strong><span>@SolvrikSupportBot</span></div>
+        <strong style="color:var(--cyan)">↗</strong>
+      </div>
+      <a class="soc-tile" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
+        <div><strong>Instagram</strong><span>@solvrik.hq</span></div>
+        <strong style="color:var(--cyan)">↗</strong>
+      </a>
+      <a class="soc-tile" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">
+        <div><strong>YouTube Shorts</strong><span>@SolvrikHQ</span></div>
+        <strong style="color:var(--cyan)">↗</strong>
+      </a>
+    </div>
 
     <!-- CUSTOM DEVELOPMENT & SUPPORT -->
     <div class="sec-hdr">
@@ -239,22 +342,22 @@
     </div>
     <section class="support-box">
       <div>
-        <h3>🛠️ Custom Bots, Websites, PWAs &amp; Apps</h3>
+        <h3>🛠️ Custom Bots, Websites, PWAs &amp; Android Apps</h3>
         <p>
           Apne Coaching Institute, YouTube Channel ya Business ke liye custom Telegram Bot, Website, PWA ya Android App banwane ke liye ya kisi tool ki help ke liye direct message bhejein.
         </p>
         <div class="hero-btns">
           <button class="cta-sec" onclick="openTg('SolvrikSupportBot')">💬 Chat With Support</button>
-          <button class="cta-sec" onclick="openTg('SolvrikHQ')">📢 Join @SolvrikHQ</button>
+          <a class="cta-sec" href="app.html">🏪 Open Solvrik Store</a>
         </div>
       </div>
       <div class="q-form">
         <select id="q-topic">
-          <option value="Custom Project">🛠️ Custom Bot / Website / App Request</option>
-          <option value="Tool Feedback">💡 Feature Suggestion / Feedback</option>
-          <option value="Support">💬 General Help &amp; Support</option>
+          <option value="Private Special Bot">💎 Private Special-Order Bot</option>
+          <option value="Custom Website / App / PWA">🛠️ Custom Website / PWA / Android App</option>
+          <option value="Tool Feedback / Support">💬 Tool Help / General Query</option>
         </select>
-        <input type="text" id="q-msg" placeholder="Apna message likhein..." />
+        <input type="text" id="q-msg" placeholder="Apna message ya requirement likhein..." />
         <button class="btn-store" style="width:100%;padding:11px" onclick="sendQuery()">🚀 Send Message</button>
       </div>
     </section>
