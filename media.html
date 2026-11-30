@@ -101,7 +101,9 @@
   </nav>
 
   <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js?v=8.0').then(reg => reg.update().catch(() => {})).catch(() => {});
+    }
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
@@ -253,7 +255,6 @@
       if (inp.files && inp.files[0]) { selectedFile = inp.files[0]; render(); }
     }
 
-    // Real In-Browser Video Canvas + MediaRecorder Engine (Works for Trim, Mute, Speed, Crop, Compress, GIF)
     async function processVideoInBrowser(file, mode, opt, st) {
       const video = document.createElement('video');
       video.src = URL.createObjectURL(file);
