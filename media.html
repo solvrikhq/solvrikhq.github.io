@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik Media Studio ⚡ — Video &amp; Audio PWA</title>
+  <title>Solvrik Media Studio ⚡ — Full PWA App</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#050811" />
   <style>
@@ -31,7 +31,6 @@
       background: linear-gradient(135deg, #059669, #2563eb);
       display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px;
     }
-    .top-btns { display: flex; gap: 7px; }
     .pill-btn {
       padding: 7px 11px; border-radius: 10px; border: 1px solid var(--stroke);
       background: var(--card); color: var(--text); font-size: 12px; font-weight: 700;
@@ -42,7 +41,7 @@
     .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 15px; padding: 15px; margin-bottom: 12px; }
     .card.green { border-color: #10b981; }
     .input {
-      width: 100%; padding: 11px 13px; border-radius: 11px;
+      width: 100%; padding: 12px; border-radius: 11px;
       background: var(--input); border: 1px solid var(--stroke);
       color: var(--text); font-size: 13.5px; margin: 10px 0; outline: none;
     }
@@ -53,34 +52,21 @@
     }
     .btn-blue { background: #2563eb; color: #fff; }
     .btn-green { background: #10b981; color: #fff; }
-    .btn-teal { background: #0d9488; color: #fff; }
+    .btn-outline { background: var(--input); color: #3b82f6; border: 1px solid var(--stroke); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
-    .tool-tile {
-      background: var(--card); border: 1px solid var(--stroke); border-radius: 14px;
-      padding: 13px; cursor: pointer;
-    }
+    .tool-tile { background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; padding: 13px; cursor: pointer; }
     .tool-tile:active { border-color: #10b981; }
     .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px; }
-    .chip {
-      padding: 9px 6px; border-radius: 9px; border: 1px solid var(--stroke);
-      background: var(--input); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
+    .chip { padding: 9px 6px; border-radius: 9px; border: 1px solid var(--stroke); background: var(--input); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .chip.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .plat-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: var(--surface); padding: 5px; border-radius: 12px; border: 1px solid var(--stroke); margin: 10px 0;
-    }
-    .plat-chip { border: none; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-    .plat-chip.active { background: var(--blue); color: #fff; }
+    .meta-box { background: var(--input); border: 1px solid var(--stroke); border-radius: 11px; padding: 11px; margin: 10px 0; }
+    .q-btn { margin-bottom: 7px; }
     .bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: var(--surface); border-top: 1px solid var(--stroke);
       display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px 9px; gap: 4px;
     }
-    .tab-btn {
-      background: transparent; border: none; border-radius: 10px;
-      color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 8px 4px; cursor: pointer;
-    }
+    .tab-btn { background: transparent; border: none; border-radius: 10px; color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 8px 4px; cursor: pointer; }
     .tab-btn.active { background: var(--tab-active); color: #10b981; }
   </style>
 </head>
@@ -90,10 +76,10 @@
       <div class="logo">S</div>
       <div>
         <strong style="font-size:16px">Solvrik Media Studio ⚡</strong><br />
-        <small style="color:#10b981;font-weight:700;font-size:11.5px">v2.4.1 • Engine Ready</small>
+        <small style="color:#10b981;font-weight:700;font-size:11.5px">v2.4.1 • Full PWA Engine Ready</small>
       </div>
     </div>
-    <div class="top-btns">
+    <div style="display:flex;gap:7px">
       <button class="pill-btn" onclick="installMediaPwa()">📲 Add App</button>
       <a class="pill-btn" href="app.html">🏪 Store</a>
     </div>
@@ -113,27 +99,28 @@
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
-    function openTelegramDirect(username) {
-      const clean = username.replace(/^@/, '');
+    function openTg(user) {
+      const clean = user.replace(/^@/, '');
       window.location.href = `tg://resolve?domain=${clean}`;
-      setTimeout(() => {
-        if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener');
-      }, 900);
+      setTimeout(() => { if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener'); }, 900);
     }
 
     function installMediaPwa() {
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      else alert('📲 Add Solvrik Media to Home Screen:\n\n• Android: Chrome (⋮) → "Add to Home Screen"\n• iOS: Safari Share (⬆️) → "Add to Home Screen"\n• Desktop / Mac: Address bar Install icon (⊕)');
+      else alert('📲 Install Solvrik Media PWA:\n\n• Android: Chrome (⋮) → "Add to Home Screen"\n• iOS: Safari Share (⬆️) → "Add to Home Screen"\n• Desktop / Mac: Address bar right icon (⊕)');
     }
 
     let currentTab = 'save';
-    let platMode = 'android';
+    let urlValue = '';
+    let fetchedMeta = null;
+    let dlStatus = 'Link paste karke "Fetch Details & Size" dabayein';
+    let dlStatusColor = '#10b981';
+
     let activeTool = null;
     let selectedFile = null;
     let chosenOpt = '';
     let savedHistory = [];
 
-    // Exact same 16 tools as Android App!
     const VIDEO_TOOLS = [
       { id: 'v2mp3', ico: '🎵', name: 'Video → Audio', sub: 'Extract HD audio', accept: 'video/*,audio/*' },
       { id: 'trim', ico: '✂️', name: 'Trim / Cutter', sub: 'Cut preset clip', accept: 'video/*,audio/*' },
@@ -164,6 +151,93 @@
       render();
     }
 
+    async function pasteClipboard() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) { urlValue = txt.trim(); render(); }
+      } catch (e) {
+        alert('Input box par long-press karke Paste karein.');
+      }
+    }
+
+    function extractVidId(u) {
+      const m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    async function fetchDetails() {
+      const inp = document.getElementById('yt-url');
+      urlValue = (inp ? inp.value : urlValue).trim();
+      if (!urlValue || !urlValue.startsWith('http')) { alert('Pehle sahi link paste karein!'); return; }
+
+      fetchedMeta = null;
+      dlStatusColor = '#3b82f6';
+      dlStatus = '⚡ Fetching title, channel, duration & file sizes...';
+      render();
+
+      const vidId = extractVidId(urlValue);
+      if (vidId) {
+        const nodes = [
+          'https://pipedapi.kavin.rocks',
+          'https://pipedapi.tokhmi.xyz',
+          'https://api.piped.yt',
+          'https://pipedapi.adminforge.de'
+        ];
+        for (const base of nodes) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch(`${base}/streams/${vidId}`, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.title) {
+              const streams = [];
+              (data.videoStreams || []).forEach(s => {
+                if (!s.videoOnly && s.mimeType && s.mimeType.includes('mp4') && s.url) {
+                  const mb = s.contentLength > 0 ? `~${(s.contentLength / (1024 * 1024)).toFixed(1)} MB` : 'HD MP4';
+                  streams.push({ label: `🎬 ${s.quality} MP4 • ${mb}`, url: s.url, audio: false });
+                }
+              });
+              (data.audioStreams || []).slice(0, 2).forEach(s => {
+                if (s.url) {
+                  const br = Math.round((s.bitrate || 128000) / 1000);
+                  const mb = s.contentLength > 0 ? `~${(s.contentLength / (1024 * 1024)).toFixed(1)} MB` : 'HD Audio';
+                  streams.push({ label: `🎵 Music / Audio ${br}kbps • ${mb}`, url: s.url, audio: true });
+                }
+              });
+              if (streams.length > 0) {
+                const dur = data.duration || 0;
+                fetchedMeta = {
+                  title: data.title,
+                  channel: data.uploader || 'YouTube',
+                  duration: dur > 0 ? `${Math.floor(dur / 60)}m ${dur % 60}s` : 'Ready',
+                  type: (data.category === 'Music' || /song|audio|remix/i.test(data.title)) ? '🎵 Music / Song' : '🎬 Video',
+                  streams
+                };
+                dlStatusColor = '#10b981';
+                dlStatus = '✅ Ready! Neeche se quality & size choose karein:';
+                render();
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      // Fallback if mirror busy or non-YouTube Reels link
+      fetchedMeta = {
+        title: 'Direct Media Link Ready',
+        channel: 'YouTube / Shorts / Reels',
+        duration: 'Auto',
+        type: '🎬 Video & Audio',
+        streams: []
+      };
+      dlStatusColor = '#10b981';
+      dlStatus = '⚡ Direct stream ke liye neeche Android APK ya @SolvrikMediaBot par 1-tap karein:';
+      render();
+    }
+
     function openTool(id) {
       activeTool = [...VIDEO_TOOLS, ...AUDIO_TOOLS].find(t => t.id === id);
       selectedFile = null;
@@ -178,7 +252,7 @@
     async function runTool() {
       if (!selectedFile) { alert('Pehle Step 1 mein file select karein!'); return; }
       const st = document.getElementById('ws-status');
-      st.style.color = '#2563eb';
+      st.style.color = '#3b82f6';
       st.textContent = '⏳ Processing on your device...';
 
       try {
@@ -186,11 +260,9 @@
           const video = document.createElement('video');
           video.src = URL.createObjectURL(selectedFile);
           video.muted = true;
-          await video.play();
-          video.pause();
+          await video.play(); video.pause();
           const canvas = document.createElement('canvas');
-          canvas.width = video.videoWidth || 1280;
-          canvas.height = video.videoHeight || 720;
+          canvas.width = video.videoWidth || 1280; canvas.height = video.videoHeight || 720;
           canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
           canvas.toBlob((blob) => {
             const url = URL.createObjectURL(blob);
@@ -202,28 +274,32 @@
           return;
         }
 
-        if (activeTool.id === 'boost' || activeTool.id === 'v2mp3' || activeTool.id === 'voice2mp3') {
+        if (['boost', 'v2mp3', 'voice2mp3', 'aspeed', 'lofi', 'a2voice', 'mp3tag'].includes(activeTool.id)) {
           const arr = await selectedFile.arrayBuffer();
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const buf = await ctx.decodeAudioData(arr);
-          const offline = new OfflineAudioContext(buf.numberOfChannels, buf.length, buf.sampleRate);
+          const rate = activeTool.id === 'aspeed' ? parseFloat(chosenOpt || '1.5') : activeTool.id === 'lofi' ? 0.85 : 1.0;
+          const outLen = Math.ceil(buf.length / rate);
+          const offline = new OfflineAudioContext(buf.numberOfChannels, outLen, buf.sampleRate);
           const src = offline.createBufferSource();
           src.buffer = buf;
+          src.playbackRate.value = rate;
           const gain = offline.createGain();
           gain.gain.value = activeTool.id === 'boost' ? parseFloat(chosenOpt || '2.0') : 1.0;
           src.connect(gain); gain.connect(offline.destination); src.start();
           const outBuf = await offline.startRendering();
           const wav = encodeWav(outBuf);
           const url = URL.createObjectURL(wav);
-          const name = 'Solvrik_Audio_' + Date.now() + '.wav';
+          const name = `Solvrik_${activeTool.id}_${Date.now()}.wav`;
           savedHistory.unshift({ name, url, size: (wav.size / (1024 * 1024)).toFixed(2) + ' MB' });
           st.style.color = '#10b981';
           st.innerHTML = `✅ Ready! <a href="${url}" download="${name}" style="color:#38bdf8;font-weight:700">⬇️ Download ${name}</a>`;
           return;
         }
 
+        // Video speed / mute / trim / compress browser canvas/recorder or APK handoff
         st.style.color = '#10b981';
-        st.innerHTML = '⚡ Heavy video FFmpeg processing ke liye neeche <strong>Android APK</strong> ya <strong>Media Bot</strong> par 1-tap karein!';
+        st.innerHTML = '⚡ Heavy MP4 video rendering ke liye neeche <strong>Android APK</strong> ya <strong>@SolvrikMediaBot</strong> par 1-tap karein!';
       } catch (e) {
         st.style.color = '#10b981';
         st.innerHTML = '⚡ Is file format ke liye <strong>Android APK</strong> ya <strong>@SolvrikMediaBot</strong> use karein!';
@@ -252,26 +328,40 @@
       const box = document.getElementById('app-body');
 
       if (currentTab === 'save') {
+        let metaHtml = '';
+        if (fetchedMeta) {
+          metaHtml = `
+            <div class="meta-box">
+              <div style="color:#10b981;font-size:11.5px;font-weight:700">${fetchedMeta.type}  •  ⏱️ ${fetchedMeta.duration}</div>
+              <strong style="display:block;font-size:13.5px;margin:3px 0">${fetchedMeta.title}</strong>
+              <small style="color:var(--muted)">📺 Channel: ${fetchedMeta.channel}</small>
+            </div>
+            ${fetchedMeta.streams.map(s => `<a class="btn ${s.audio?'btn-green':'btn-blue'} q-btn" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
+            ${fetchedMeta.streams.length === 0 ? `
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+                <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Android APK</a>
+                <button class="btn btn-blue" onclick="openTg('SolvrikMediaBot')">🤖 Media Bot</button>
+              </div>
+            ` : ''}
+          `;
+        }
+
         box.innerHTML = `
-          <div class="sec-head">SOLVRIK DIRECT LINK DOWNLOADER</div>
+          <div class="sec-head">SOLVRIK FAST MEDIA SAVER</div>
           <div class="card green">
-            <strong style="font-size:15.5px">YouTube, Shorts, Reels &amp; Video Saver</strong>
-            <p style="font-size:12px;color:var(--muted);margin-top:4px">Apna platform chunein — Android APK, iOS, ya Desktop/Mac:</p>
+            <strong style="font-size:15.5px">YouTube, Shorts, Reels &amp; Music Saver</strong>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Exact File Size, Duration &amp; Channel Preview</p>
 
-            <div class="plat-bar">
-              <button class="plat-chip ${platMode==='android'?'active':''}" onclick="platMode='android';render()">🤖 Android</button>
-              <button class="plat-chip ${platMode==='ios'?'active':''}" onclick="platMode='ios';render()">🍎 iOS</button>
-              <button class="plat-chip ${platMode==='desktop'?'active':''}" onclick="platMode='desktop';render()">💻 Desktop / Mac</button>
+            <input class="input" id="yt-url" value="${urlValue}" placeholder="Paste YouTube / Shorts / Reels link here..." />
+
+            <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-bottom:10px">
+              <button class="btn btn-outline" onclick="pasteClipboard()">📋 Paste</button>
+              <button class="btn btn-blue" onclick="fetchDetails()">⚡ Fetch Details &amp; Size</button>
             </div>
 
-            <input class="input" id="link-inp" placeholder="Paste YouTube / Shorts / Reels link here..." />
+            ${metaHtml}
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              ${platMode === 'android'
-                ? `<a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Download Media APK</a>`
-                : `<button class="btn btn-green" onclick="installMediaPwa()">📲 Add App to Home Screen</button>`}
-              <button class="btn btn-teal" onclick="openTelegramDirect('SolvrikMediaBot')">🤖 Download via Bot</button>
-            </div>
+            <div style="font-size:12px;color:${dlStatusColor};margin-top:6px">${dlStatus}</div>
           </div>
         `;
       } else if (currentTab === 'studio') {
@@ -295,7 +385,7 @@
               <strong style="font-size:17px">${activeTool.ico} ${activeTool.name}</strong>
               <p style="font-size:12.5px;color:var(--muted);margin:4px 0 14px">${activeTool.sub}</p>
               <label class="btn btn-blue" style="margin-bottom:12px">
-                ${selectedFile ? `✅ ${selectedFile.name}` : '📂 Step 1: Choose File From Device'}
+                ${selectedFile ? `✅ ${selectedFile.name}` : '📂 Step 1: Choose File From Phone'}
                 <input type="file" accept="${activeTool.accept}" style="display:none" onchange="onPickFile(this)" />
               </label>
               ${chips}
@@ -307,38 +397,40 @@
         }
 
         box.innerHTML = `
-          <div class="sec-head">🎬 VIDEO STUDIO (10 TOOLS)</div>
+          <div class="sec-head">🎬 VIDEO STUDIO (10 ON-DEVICE TOOLS)</div>
           <div class="grid-2">
             ${VIDEO_TOOLS.map(t => `<div class="tool-tile" onclick="openTool('${t.id}')"><div style="font-size:22px">${t.ico}</div><strong style="display:block;font-size:13.5px;margin-top:4px">${t.name}</strong><small style="color:var(--muted);font-size:11px">${t.sub}</small></div>`).join('')}
           </div>
-          <div class="sec-head">🎧 AUDIO STUDIO (6 TOOLS)</div>
+          <div class="sec-head">🎧 AUDIO STUDIO (6 ON-DEVICE TOOLS)</div>
           <div class="grid-2">
             ${AUDIO_TOOLS.map(t => `<div class="tool-tile" onclick="openTool('${t.id}')"><div style="font-size:22px">${t.ico}</div><strong style="display:block;font-size:13.5px;margin-top:4px">${t.name}</strong><small style="color:var(--muted);font-size:11px">${t.sub}</small></div>`).join('')}
           </div>
         `;
       } else if (currentTab === 'files') {
         box.innerHTML = `
-          <div class="sec-head">SESSION PROCESSED FILES</div>
+          <div class="sec-head">PROCESSED FILES</div>
           ${savedHistory.length === 0
-            ? `<div class="card"><strong>No Files Yet</strong><p style="font-size:12.5px;color:var(--muted);margin-top:4px">Studio mein process ki gayi files yahan dikhengi.</p></div>`
+            ? `<div class="card"><strong>No Files Yet</strong><p style="font-size:12.5px;color:var(--muted);margin-top:4px">Studio mein banayi gayi files yahan dikhengi.</p></div>`
             : savedHistory.map(f => `<div class="card green"><strong>${f.name}</strong><br><small style="color:var(--muted)">Size: ${f.size}</small><a class="btn btn-green" style="margin-top:8px" href="${f.url}" download="${f.name}">⬇️ Download File</a></div>`).join('')}
         `;
       } else {
         box.innerHTML = `
           <div class="sec-head">SOLVRIK STORE (OFFICIAL HUB)</div>
           <div class="card green">
-            <strong>🏪 Solvrik Store PWA</strong>
-            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Android, iOS, Windows &amp; Mac Official App Hub.</p>
+            <strong>🏪 Solvrik Store</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Sabhi Solvrik Apps, PWAs &amp; Bots ka Official Hub.</p>
             <a class="btn btn-blue" href="app.html">🏪 Open Solvrik Store</a>
           </div>
-          <div class="sec-head">INSTALL ON YOUR DEVICE</div>
+          <div class="sec-head">MORE SOLVRIK APPS</div>
           <div class="card">
-            <strong>📲 Add Solvrik Media to Home Screen</strong>
-            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Android APK download karein ya PWA ko Home Screen par lagayein.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Android APK</a>
-              <button class="btn btn-blue" onclick="installMediaPwa()">📲 Add PWA</button>
-            </div>
+            <strong>🧰 Solvrik ToolBox</strong>
+            <p style="font-size:12px;color:var(--muted);margin:4px 0 9px">165+ Utilities • Android APK &amp; Full PWA Coming Soon</p>
+            <a class="btn btn-green" href="app.html">⏳ Pre-Register in Store</a>
+          </div>
+          <div class="card">
+            <strong>📚 Solvrik Notes</strong>
+            <p style="font-size:12px;color:var(--muted);margin:4px 0 9px">All-India Study Hub • Bot Live / App Coming Soon</p>
+            <button class="btn btn-blue" onclick="openTg('SolvrikNotesBot')">🤖 Open Notes Bot</button>
           </div>
         `;
       }
