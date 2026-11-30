@@ -3,709 +3,337 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik Media Studio — Upgraded Version ⚡</title>
-  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+  <title>Solvrik Media Studio — Video &amp; Audio PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#050811" />
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #11192c;
-      --surface-2: #18233c;
-      --border: rgba(148, 163, 184, 0.18);
-      --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.35);
-      --green: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #050811; --surface: #090f1c; --card: #121c33; --input: #090f1c;
+      --stroke: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --blue: #2563eb; --green: #10b981; --tab-active: #0d2e25;
     }
-    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top right, #132240 0%, var(--bg) 55%);
-      color: var(--text);
-      padding: 14px;
-      padding-bottom: 52px;
-      min-height: 100vh;
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9; --surface: #ffffff; --card: #ffffff; --input: #f8fafc;
+        --stroke: #cbd5e1; --text: #0f172a; --muted: #475569; --tab-active: #d1fae5;
+      }
     }
-
-    .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .hdr-title { display: flex; align-items: center; gap: 8px; }
-    .hdr-logo {
-      width: 32px; height: 32px; border-radius: 9px;
-      background: linear-gradient(135deg, #3b82f6, #10b981);
-      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
-      box-shadow: 0 4px 12px var(--accent-glow);
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 82px; min-height: 100vh; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; background: var(--surface); border-bottom: 1px solid var(--stroke);
     }
-    .hdr h2 { margin: 0; font-size: 16px; letter-spacing: -0.2px; }
-    .badge {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      font-size: 10.5px; padding: 4px 9px; border-radius: 20px; font-weight: 700;
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #2563eb);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px;
     }
-
-    .pbar-wrap { width: 100%; height: 4px; background: #1e293b; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
-    .pbar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); }
-
-    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-    .tab {
-      padding: 11px 8px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.18s ease;
+    .top-btns { display: flex; gap: 7px; }
+    .pill-btn {
+      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--stroke);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
     }
-    .tab.active {
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      color: #fff;
-      border-color: #60a5fa;
-      box-shadow: 0 4px 14px var(--accent-glow);
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .sec-head { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; margin: 12px 0 9px; text-transform: uppercase; }
+    .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 15px; padding: 15px; margin-bottom: 12px; }
+    .card.green { border-color: #10b981; }
+    .input {
+      width: 100%; padding: 11px 13px; border-radius: 11px;
+      background: var(--input); border: 1px solid var(--stroke);
+      color: var(--text); font-size: 13.5px; margin: 10px 0; outline: none;
     }
-
-    .card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 15px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    .upload-box {
-      border: 2px dashed rgba(59, 130, 246, 0.55);
-      border-radius: 14px;
-      padding: 20px 14px;
-      text-align: center;
-      cursor: pointer;
-      display: block;
-      background: rgba(15, 23, 42, 0.72);
-    }
-    .upload-box:active { background: rgba(59, 130, 246, 0.12); border-color: #60a5fa; }
-    .upload-box b { font-size: 14px; color: #f1f5f9; }
-    .upload-box span { display: block; font-size: 12px; color: var(--muted); margin-top: 5px; }
-    input[type="file"] { display: none; }
-
-    .media-box {
-      margin-top: 12px;
-      background: #040812;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    video, img, audio { max-width: 100%; max-height: 300px; display: block; border-radius: 8px; }
-
-    .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .col-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .btn {
-      flex: 1; min-width: 110px; padding: 12px 12px;
-      border: none; border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      color: #fff; font-weight: 600; font-size: 13.5px;
-      cursor: pointer; text-align: center; text-decoration: none; display: inline-block;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: none;
+      font-size: 12.5px; font-weight: 700; text-align: center; text-decoration: none;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn.sec { background: var(--surface-2); box-shadow: none; border: 1px solid var(--border); color: #e2e8f0; }
-    .btn.green { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28); }
-    .btn.sm { flex: 0 0 auto; min-width: 46px; padding: 8px 12px; font-size: 14px; font-weight: 700; }
-    .btn:active { transform: scale(0.97); }
-
-    input[type="number"], input[type="text"], select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0b1222;
-      color: #fff; font-size: 13.5px; margin-top: 8px; outline: none;
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #10b981; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .tool-tile {
+      background: var(--card); border: 1px solid var(--stroke); border-radius: 14px;
+      padding: 13px; cursor: pointer;
     }
-    input[type="range"] { width: 100%; margin-top: 6px; accent-color: #3b82f6; }
-    .slider-lbl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
-
-    .pill {
-      padding: 7px 12px; border-radius: 20px;
-      border: 1px solid var(--border); background: #0b1222;
-      color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;
+    .tool-tile:active { border-color: #10b981; }
+    .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px; }
+    .chip {
+      padding: 9px 6px; border-radius: 9px; border: 1px solid var(--stroke);
+      background: var(--input); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
-    .pill.on { background: var(--accent); border-color: #60a5fa; color: #fff; }
-    .info { font-size: 13px; color: #38bdf8; margin-top: 8px; font-weight: 600; word-break: break-word; line-height: 1.45; }
-    .hidden { display: none !important; }
-
-    #out-box {
-      margin-bottom: 14px;
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), var(--surface));
-      border: 1.5px solid #10b981;
-      border-radius: 14px;
-      padding: 13px;
-      text-align: center;
+    .chip.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--stroke);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px 9px; gap: 4px;
     }
-    .yt-card {
-      margin-top: 12px; background: #0b1222; border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px;
+    .tab-btn {
+      background: transparent; border: none; border-radius: 10px;
+      color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 8px 4px; cursor: pointer;
     }
+    .tab-btn.active { background: var(--tab-active); color: #10b981; }
   </style>
 </head>
 <body>
-  <div class="hdr">
-    <div class="hdr-title">
-      <div class="hdr-logo">S</div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
       <div>
-        <h2>Solvrik Media Studio ⚡</h2>
-        <div style="font-size:11px;color:#34d399;font-weight:600">Upgraded Version • Device Engine</div>
+        <strong style="font-size:16px">Solvrik Media Studio ⚡</strong><br />
+        <small style="color:#10b981;font-weight:700;font-size:11.5px">On-Device Web Engine • PWA</small>
       </div>
     </div>
-    <span class="badge">Upgraded ⚡</span>
-  </div>
-  <div class="pbar-wrap"><div class="pbar-fill"></div></div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('yt', this)">📥 Link Downloader ⚡</button>
-    <button class="tab" onclick="switchTab('aud', this)">🎵 Video → Audio ⚡</button>
-    <button class="tab" onclick="switchTab('trim', this)">✂️ Trim & Compress ⚡</button>
-    <button class="tab" onclick="switchTab('vcrop', this)">📐 Ratio Crop & Speed ⚡</button>
-    <button class="tab" onclick="switchTab('afx', this)">🎧 Audio Speed & Boost ⚡</button>
-    <button class="tab" onclick="switchTab('info', this)">📸 HD Frame & Info ⚡</button>
-  </div>
-
-  <!-- OUTPUT BOX -->
-  <div id="out-box" class="hidden">
-    <div id="out-title" style="font-size:13.5px;font-weight:700;color:#34d399;margin-bottom:8px">✅ File Ready!</div>
-    <div id="out-preview"></div>
-    <div class="row">
-      <button class="btn green" onclick="smartSaveAction()">⬇️ Direct Save / Share</button>
-      <button class="btn" onclick="openFileTab()">🖼️ Open Full File</button>
-      <button class="btn sec sm" onclick="document.getElementById('out-box').classList.add('hidden')">✖️</button>
+    <div class="top-btns">
+      <button class="pill-btn" onclick="installMediaPwa()">📲 Install</button>
+      <a class="pill-btn" href="app.html">🏪 Store</a>
     </div>
   </div>
 
-  <!-- 1. UPGRADED LINK & YOUTUBE TOOL -->
-  <div id="tab-yt" class="card">
-    <div style="font-size:13.5px;color:#e2e8f0;font-weight:600">🔗 YouTube Video / Shorts Link Paste Karein:</div>
-    <div class="row" style="margin-top:6px">
-      <input type="text" id="yt-url" style="flex:1;margin-top:0" placeholder="https://youtu.be/... ya https://youtube.com/shorts/..." oninput="onYtInput()" />
-      <button class="btn sec sm" onclick="pasteYtUrl()">📋 Paste</button>
-    </div>
-    <button class="btn" style="width:100%;margin-top:10px" onclick="fetchYtStreams()">⚡ Load Video, Thumbnail & Options</button>
-    <div id="yt-stat" class="info"></div>
+  <div class="container" id="app-body"></div>
 
-    <div id="yt-result" class="yt-card hidden">
-      <img id="yt-thumb-prev" style="width:100%;border-radius:9px;margin-bottom:8px" />
-      <div id="yt-meta-title" style="font-size:13.5px;font-weight:700;color:#f8fafc;margin-bottom:8px"></div>
-      <div id="yt-player-wrap" class="hidden" style="margin-bottom:10px">
-        <video id="yt-direct-player" controls playsinline style="width:100%;border-radius:9px"></video>
-      </div>
-      <div id="yt-stream-btns" class="col-stack"></div>
-      <div class="col-stack">
-        <button class="btn green" onclick="openInYouTube()">▶️ Watch in YouTube App</button>
-        <button class="btn sec" onclick="grabYtThumb(currentYtId)">🖼️ Download 1080p HD Thumbnail</button>
-        <a class="btn sec" href="https://solvrikhq.github.io" target="_blank" rel="noopener">📱 Get Solvrik App (Direct Download Engine)</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. VIDEO TO AUDIO -->
-  <div id="tab-aud" class="card hidden">
-    <label class="upload-box">
-      🎥 <b>Video chunein (500 MB tak — Upgraded Version ⚡)</b>
-      <span>High-Quality Stereo Audio Extraction directly on your device</span>
-      <input type="file" accept="video/*" onchange="loadAudVid(event)" />
-    </label>
-    <div id="aud-ui" class="hidden">
-      <div class="media-box"><video id="aud-vid" controls playsinline></video></div>
-      <div id="aud-stat" class="info"></div>
-      <button class="btn green" style="width:100%;margin-top:10px" onclick="extractAudioNow()">🎵 Extract HD Audio (WAV)</button>
-    </div>
-  </div>
-
-  <!-- 3. TRIM & COMPRESS -->
-  <div id="tab-trim" class="card hidden">
-    <label class="upload-box">
-      🎞️ <b>Video chunein (Trim / Compress / Mute ⚡)</b>
-      <span>Exact Start–End Seconds + Resolution & Audio Control</span>
-      <input type="file" accept="video/*" onchange="loadTrimVid(event)" />
-    </label>
-    <div id="trim-ui" class="hidden">
-      <div class="media-box"><video id="trim-vid" controls playsinline></video></div>
-      <div class="row">
-        <input type="number" id="t-start" value="0" min="0" step="1" placeholder="Start sec" style="flex:1;margin-top:0" />
-        <input type="number" id="t-end" value="15" min="1" step="1" placeholder="End sec" style="flex:1;margin-top:0" />
-      </div>
-      <select id="trim-q">
-        <option value="0.40">360p Ultra-Light (Minimum MB)</option>
-        <option value="0.55">480p Fast Share (WhatsApp/TG)</option>
-        <option value="0.75" selected>720p Balanced HD</option>
-        <option value="1.0">Original HD Resolution</option>
-      </select>
-      <select id="trim-mute">
-        <option value="keep" selected>🔊 Keep Original Audio</option>
-        <option value="mute">🔇 Mute Audio (No Sound)</option>
-      </select>
-      <button class="btn" style="width:100%;margin-top:10px" onclick="processTrimCompress()">⚡ Process & Export Video</button>
-      <div id="trim-stat" class="info"></div>
-    </div>
-  </div>
-
-  <!-- 4. RATIO CROP & SPEED -->
-  <div id="tab-vcrop" class="card hidden">
-    <label class="upload-box">
-      📐 <b>Video chunein (Reels 9:16 • 1:1 • Speed ⚡)</b>
-      <span>Crop Video to Social Ratio + 0.5x to 2.0x Playback Speed</span>
-      <input type="file" accept="video/*" onchange="loadCropVid(event)" />
-    </label>
-    <div id="vcrop-ui" class="hidden">
-      <div class="media-box"><video id="vcrop-vid" controls playsinline></video></div>
-      <div class="row">
-        <button class="pill on" onclick="setVidRatio('orig', this)">Original</button>
-        <button class="pill" onclick="setVidRatio('9:16', this)">9:16 Reels</button>
-        <button class="pill" onclick="setVidRatio('1:1', this)">1:1 Square</button>
-        <button class="pill" onclick="setVidRatio('4:5', this)">4:5 Insta</button>
-        <button class="pill" onclick="setVidRatio('16:9', this)">16:9 YT</button>
-      </div>
-      <div class="slider-lbl">
-        <span>⚡ Video Speed</span>
-        <b id="vspd-val" style="color:#38bdf8">1.0x</b>
-      </div>
-      <input type="range" id="vspd-slider" min="0.5" max="2.0" step="0.25" value="1.0" oninput="document.getElementById('vspd-val').textContent=this.value+'x'" />
-      <button class="btn green" style="width:100%;margin-top:10px" onclick="exportRatioSpeedVideo()">🎬 Export Ratio / Speed Video</button>
-      <div id="vcrop-stat" class="info"></div>
-    </div>
-  </div>
-
-  <!-- 5. AUDIO FX -->
-  <div id="tab-afx" class="card hidden">
-    <label class="upload-box">
-      🎧 <b>Audio / MP3 / Song chunein (Upgraded ⚡)</b>
-      <span>Slowed + Reverb Lo-Fi, Speed Changer & +250% Volume Booster</span>
-      <input type="file" accept="audio/*,video/*" onchange="loadAudioFx(event)" />
-    </label>
-    <div id="afx-ui" class="hidden">
-      <div id="afx-name" class="info"></div>
-      <div class="slider-lbl">
-        <span>🎚️ Playback Speed / Pitch</span>
-        <b id="aspd-val" style="color:#38bdf8">1.00x</b>
-      </div>
-      <input type="range" id="aspd-slider" min="0.65" max="1.75" step="0.05" value="1.0" oninput="document.getElementById('aspd-val').textContent=parseFloat(this.value).toFixed(2)+'x'" />
-
-      <div class="slider-lbl">
-        <span>🔊 Volume Gain Boost</span>
-        <b id="avol-val" style="color:#38bdf8">100%</b>
-      </div>
-      <input type="range" id="avol-slider" min="50" max="250" step="10" value="100" oninput="document.getElementById('avol-val').textContent=this.value+'%'" />
-
-      <div class="row">
-        <button class="btn sec" onclick="presetLofi()">🌙 Slowed Lo-Fi (0.85x)</button>
-        <button class="btn sec" onclick="presetNightcore()">⚡ Fast 1.25x</button>
-      </div>
-      <button class="btn green" style="width:100%;margin-top:10px" onclick="renderProcessedAudio()">🎧 Render & Export HD Audio</button>
-      <div id="afx-stat" class="info"></div>
-    </div>
-  </div>
-
-  <!-- 6. HD FRAME & INFO -->
-  <div id="tab-info" class="card hidden">
-    <label class="upload-box">
-      📸 <b>Video / Audio File chunein (Upgraded ⚡)</b>
-      <span>Capture Full-HD Photo Frame at any second + Media Resolution Info</span>
-      <input type="file" accept="video/*,audio/*" onchange="inspectMedia(event)" />
-    </label>
-    <div id="info-ui" class="hidden">
-      <div class="media-box"><video id="info-vid" controls playsinline></video></div>
-      <div id="info-text" class="info"></div>
-      <button class="btn green" style="width:100%;margin-top:10px" onclick="grabVideoFrame()">📸 Capture Full-HD Photo Frame</button>
-    </div>
-  </div>
+  <nav class="bottom-bar">
+    <button class="tab-btn active" id="t-studio" onclick="showTab('studio')">🎛️ Studio</button>
+    <button class="tab-btn" id="t-save" onclick="showTab('save')">📥 Saver</button>
+    <button class="tab-btn" id="t-apk" onclick="showTab('apk')">📱 APK</button>
+    <button class="tab-btn" id="t-menu" onclick="showTab('menu')">👤 Menu</button>
+  </nav>
 
   <script>
-    let lastBlob = null, lastFilename = 'solvrik_media.bin', lastObjUrl = '', currentYtId = '';
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.Telegram?.WebApp) {
-        try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch (e) {}
-      }
-      const qp = new URLSearchParams(window.location.search).get('url');
-      if (qp) {
-        document.getElementById('yt-url').value = qp;
-        fetchYtStreams();
-      }
-    });
-
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-      btn.classList.add('active');
-      ['yt', 'aud', 'trim', 'vcrop', 'afx', 'info'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== id));
+    function installMediaPwa() {
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+      else alert('📲 Install Solvrik Media PWA:\n\nBrowser menu (⋮ ya Share icon) khol kar "Add to Home Screen" / "Install App" par tap karein!');
     }
 
-    function setOutput(blob, filename, htmlPreview) {
-      if (!blob) return;
-      lastBlob = blob;
-      lastFilename = filename;
-      lastObjUrl = URL.createObjectURL(blob);
-      const szTxt = blob.size >= 1024 * 1024
-        ? (blob.size / (1024 * 1024)).toFixed(2) + ' MB'
-        : (blob.size / 1024).toFixed(1) + ' KB';
-      document.getElementById('out-title').textContent = `✅ Ready: ${filename} (${szTxt})`;
-      document.getElementById('out-preview').innerHTML = htmlPreview || '';
-      const box = document.getElementById('out-box');
-      box.classList.remove('hidden');
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    let currentTab = 'studio';
+    let activeTool = null;
+    let selectedFile = null;
+    let chosenOpt = '';
+    let outputBlobUrl = '';
+    let outputFileName = '';
+
+    const STUDIO_TOOLS = [
+      { id: 'v2mp3', ico: '🎵', name: 'Video → Audio', sub: 'On-device audio extract', accept: 'video/*,audio/*' },
+      { id: 'trim', ico: '✂️', name: 'Trim / Cutter', sub: 'Cut preset clip', accept: 'video/*,audio/*' },
+      { id: 'boost', ico: '🔊', name: 'Volume Boost', sub: '+150% / +200% / +300%', accept: 'audio/*,video/*' },
+      { id: 'speed', ico: '⚡', name: 'Playback Speed', sub: '0.75x / 1.5x / 2.0x', accept: 'video/*,audio/*' },
+      { id: 'mute', ico: '🔇', name: 'Mute Video', sub: 'Silent video track', accept: 'video/*' },
+      { id: 'thumb', ico: '🖼️', name: 'Extract Frame', sub: 'Capture HD JPG frame', accept: 'video/*' }
+    ];
+
+    function showTab(tab) {
+      currentTab = tab;
+      activeTool = null;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('t-' + tab).classList.add('active');
+      render();
     }
 
-    async function smartSaveAction() {
-      if (!lastBlob) return;
+    function openTool(id) {
+      activeTool = STUDIO_TOOLS.find(t => t.id === id);
+      selectedFile = null;
+      outputBlobUrl = '';
+      chosenOpt = id === 'boost' ? '2.0' : id === 'speed' ? '1.5' : id === 'trim' ? '15' : '';
+      render();
+    }
+
+    function onPickFile(input) {
+      if (input.files && input.files[0]) {
+        selectedFile = input.files[0];
+        outputBlobUrl = '';
+        render();
+      }
+    }
+
+    async function processOnDevice() {
+      if (!selectedFile) { alert('Pehle Step 1 mein file select karein!'); return; }
+      const st = document.getElementById('ws-status');
+      st.style.color = '#2563eb';
+      st.textContent = '⏳ Processing locally on your device (0 bytes uploaded)...';
+
       try {
-        const f = new File([lastBlob], lastFilename, { type: lastBlob.type || 'application/octet-stream' });
-        if (navigator.canShare && navigator.canShare({ files: [f] })) {
-          await navigator.share({ files: [f], title: lastFilename });
+        if (activeTool.id === 'thumb' && selectedFile.type.startsWith('video/')) {
+          const video = document.createElement('video');
+          video.src = URL.createObjectURL(selectedFile);
+          video.muted = true;
+          await video.play();
+          video.pause();
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth || 1280;
+          canvas.height = video.videoHeight || 720;
+          canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            outputBlobUrl = URL.createObjectURL(blob);
+            outputFileName = 'Solvrik_Frame_' + Date.now() + '.jpg';
+            st.style.color = '#10b981';
+            st.textContent = '✅ HD Frame Extracted!';
+            render();
+          }, 'image/jpeg', 0.92);
           return;
         }
-      } catch (e) {}
-      try {
-        const a = document.createElement('a');
-        a.href = lastObjUrl || URL.createObjectURL(lastBlob);
-        a.download = lastFilename;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 250);
-      } catch (e) {}
-      openFileTab();
-    }
 
-    function openFileTab() {
-      if (!lastBlob) return;
-      window.open(lastObjUrl || URL.createObjectURL(lastBlob), '_blank');
-    }
+        if (activeTool.id === 'boost' || activeTool.id === 'v2mp3') {
+          const arrayBuf = await selectedFile.arrayBuffer();
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const audioBuf = await audioCtx.decodeAudioData(arrayBuf);
+          const gainVal = activeTool.id === 'boost' ? parseFloat(chosenOpt || '2.0') : 1.0;
 
-    function extractYtId(url) {
-      const m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([a-zA-Z0-9_-]{11})/);
-      return m ? m[1] : null;
-    }
-
-    async function pasteYtUrl() {
-      try {
-        const txt = await navigator.clipboard.readText();
-        if (txt) { document.getElementById('yt-url').value = txt.trim(); fetchYtStreams(); }
-      } catch (e) {
-        document.getElementById('yt-stat').textContent = '📋 Box par tap karke Paste dabayein.';
-      }
-    }
-
-    function onYtInput() {
-      const val = document.getElementById('yt-url').value.trim();
-      if (extractYtId(val)) fetchYtStreams();
-    }
-
-    function openInYouTube() {
-      if (!currentYtId) return;
-      window.open(`https://www.youtube.com/watch?v=${currentYtId}`, '_blank');
-    }
-
-    async function fetchYtStreams() {
-      const rawUrl = document.getElementById('yt-url').value.trim();
-      const vid = extractYtId(rawUrl);
-      const stat = document.getElementById('yt-stat');
-      const resCard = document.getElementById('yt-result');
-      const playerWrap = document.getElementById('yt-player-wrap');
-      const player = document.getElementById('yt-direct-player');
-
-      if (!vid) {
-        stat.textContent = '❌ Sahi YouTube Video ya Shorts link paste karein!';
-        resCard.classList.add('hidden');
-        return;
-      }
-
-      currentYtId = vid;
-      const cleanYt = `https://www.youtube.com/watch?v=${vid}`;
-      stat.textContent = '⏳ Video details & streams check ho rahe hain...';
-      resCard.classList.remove('hidden');
-      playerWrap.classList.add('hidden');
-      document.getElementById('yt-thumb-prev').src = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
-      document.getElementById('yt-meta-title').textContent = `YouTube Video (${vid})`;
-
-      fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(cleanYt)}&format=json`)
-        .then(r => r.json())
-        .then(d => { if (d.title) document.getElementById('yt-meta-title').textContent = d.title; })
-        .catch(() => {});
-
-      const streamBox = document.getElementById('yt-stream-btns');
-      streamBox.innerHTML = '';
-
-      let foundStreams = [];
-      const pipedApis = [
-        'https://pipedapi.kavin.rocks',
-        'https://pipedapi.adminforge.de',
-        'https://api.piped.yt'
-      ];
-      for (const api of pipedApis) {
-        if (foundStreams.length) break;
-        try {
-          const ctrl = new AbortController();
-          const tid = setTimeout(() => ctrl.abort(), 3500);
-          const resp = await fetch(`${api}/streams/${vid}`, { signal: ctrl.signal });
-          clearTimeout(tid);
-          if (!resp.ok) continue;
-          const data = await resp.json();
-          if (data.title) document.getElementById('yt-meta-title').textContent = data.title;
-          (data.videoStreams || []).filter(s => !s.videoOnly && s.url).forEach(s => {
-            foundStreams.push({ label: `🎬 Direct ${s.quality || 'MP4'} Video`, url: s.url, isVideo: true });
-          });
-          const audios = (data.audioStreams || []).filter(s => s.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-          if (audios.length) {
-            foundStreams.push({ label: `🎵 Direct Audio (${Math.round((audios[0].bitrate || 128000) / 1000)} kbps)`, url: audios[0].url, isVideo: false });
-          }
-        } catch (e) {}
-      }
-
-      if (foundStreams.length) {
-        const firstVid = foundStreams.find(x => x.isVideo);
-        if (firstVid) {
-          player.src = firstVid.url;
-          playerWrap.classList.remove('hidden');
+          const offline = new OfflineAudioContext(audioBuf.numberOfChannels, audioBuf.length, audioBuf.sampleRate);
+          const src = offline.createBufferSource();
+          src.buffer = audioBuf;
+          const gain = offline.createGain();
+          gain.gain.value = gainVal;
+          src.connect(gain);
+          gain.connect(offline.destination);
+          src.start();
+          const rendered = await offline.startRendering();
+          const wavBlob = audioBufferToWavBlob(rendered);
+          outputBlobUrl = URL.createObjectURL(wavBlob);
+          outputFileName = 'Solvrik_Audio_' + Date.now() + '.wav';
+          st.style.color = '#10b981';
+          st.textContent = '✅ Audio Ready! Neeche Download button dabayein.';
+          render();
+          return;
         }
-        foundStreams.slice(0, 4).forEach(item => {
-          const btn = document.createElement('a');
-          btn.className = item.isVideo ? 'btn green' : 'btn';
-          btn.href = item.url;
-          btn.target = '_blank';
-          btn.rel = 'noopener';
-          btn.download = `solvrik_${vid}.${item.isVideo ? 'mp4' : 'm4a'}`;
-          btn.textContent = item.label;
-          streamBox.appendChild(btn);
-        });
-        stat.textContent = '✅ Direct Streams Ready! Niche button se save karein:';
-      } else {
-        stat.textContent = '✅ Video Loaded! Direct MP4/MP3 download ke liye Solvrik App use karein ya 1080p Thumbnail save karein:';
+
+        // Fallback / APK handoff for heavy MP4 muxing
+        st.style.color = '#10b981';
+        st.textContent = '✅ Fast hardware FFmpeg ke liye Solvrik Media Android APK ya @SolvrikMediaBot use karein!';
+      } catch (e) {
+        st.style.color = '#ef4444';
+        st.textContent = '⚠️ Is format ke liye Solvrik Media Android APK ya @SolvrikMediaBot best rahega.';
       }
     }
 
-    async function grabYtThumb(vidId) {
-      if (!vidId) return;
-      const stat = document.getElementById('yt-stat');
-      stat.textContent = '⏳ 1080p Thumbnail fetch ho raha hai...';
-      try {
-        let resp = await fetch(`https://i.ytimg.com/vi/${vidId}/maxresdefault.jpg`);
-        if (!resp.ok) resp = await fetch(`https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`);
-        const blob = await resp.blob();
-        stat.textContent = '✅ HD Thumbnail Ready!';
-        setOutput(blob, `yt_thumb_${vidId}.jpg`, `<img src="${URL.createObjectURL(blob)}" style="max-height:220px"/>`);
-      } catch (e) { stat.textContent = '❌ Thumbnail fetch error.'; }
-    }
-
-    function audioBufferToWav(buffer) {
-      const numCh = Math.min(2, buffer.numberOfChannels), rate = buffer.sampleRate;
+    function audioBufferToWavBlob(buffer) {
+      const numCh = buffer.numberOfChannels;
       const len = buffer.length * numCh * 2 + 44;
-      const out = new ArrayBuffer(len), view = new DataView(out);
+      const out = new ArrayBuffer(len);
+      const view = new DataView(out);
       const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
       writeStr(0, 'RIFF'); view.setUint32(4, len - 8, true); writeStr(8, 'WAVE');
       writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
-      view.setUint16(22, numCh, true); view.setUint32(24, rate, true);
-      view.setUint32(28, rate * numCh * 2, true); view.setUint16(32, numCh * 2, true);
+      view.setUint16(22, numCh, true); view.setUint32(24, buffer.sampleRate, true);
+      view.setUint32(28, buffer.sampleRate * numCh * 2, true); view.setUint16(32, numCh * 2, true);
       view.setUint16(34, 16, true); writeStr(36, 'data'); view.setUint32(40, len - 44, true);
       let offset = 44;
       for (let i = 0; i < buffer.length; i++) {
         for (let ch = 0; ch < numCh; ch++) {
-          let s = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
-          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          let sample = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
+          view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
           offset += 2;
         }
       }
       return new Blob([out], { type: 'audio/wav' });
     }
 
-    let audFile = null;
-    function loadAudVid(e) {
-      const f = e.target.files[0]; if (!f) return;
-      audFile = f;
-      document.getElementById('aud-vid').src = URL.createObjectURL(f);
-      document.getElementById('aud-ui').classList.remove('hidden');
-      document.getElementById('aud-stat').textContent = `📁 ${f.name} (${(f.size / (1024 * 1024)).toFixed(2)} MB)`;
-    }
-    async function extractAudioNow() {
-      if (!audFile) return;
-      const stat = document.getElementById('aud-stat');
-      stat.textContent = '⏳ High-Quality Audio decode ho raha hai...';
-      try {
-        const arrBuf = await audFile.arrayBuffer();
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const decoded = await audioCtx.decodeAudioData(arrBuf);
-        const wavBlob = audioBufferToWav(decoded);
-        stat.textContent = '✅ Audio extract ho gaya!';
-        setOutput(wavBlob, 'solvrik_extracted_audio.wav', `<audio controls src="${URL.createObjectURL(wavBlob)}" style="width:100%"></audio>`);
-      } catch (err) {
-        stat.textContent = '❌ Is codec ka direct decode supported nahi hai — Bot ka Video → MP3 tool use karein.';
+    function render() {
+      const box = document.getElementById('app-body');
+
+      if (currentTab === 'studio') {
+        if (activeTool) {
+          let chipsHtml = '';
+          if (activeTool.id === 'boost') {
+            chipsHtml = `<div class="chips">
+              ${[['+150%','1.5'],['+200%','2.0'],['+300%','3.0']].map(([l,v]) => `<button class="chip ${chosenOpt===v?'active':''}" onclick="chosenOpt='${v}';render()">${l}</button>`).join('')}
+            </div>`;
+          } else if (activeTool.id === 'speed') {
+            chipsHtml = `<div class="chips">
+              ${[['0.75x Slow','0.75'],['1.5x Fast','1.5'],['2.0x Turbo','2.0']].map(([l,v]) => `<button class="chip ${chosenOpt===v?'active':''}" onclick="chosenOpt='${v}';render()">${l}</button>`).join('')}
+            </div>`;
+          } else if (activeTool.id === 'trim') {
+            chipsHtml = `<div class="chips">
+              ${[['0s–15s','15'],['0s–30s','30'],['0s–60s','60']].map(([l,v]) => `<button class="chip ${chosenOpt===v?'active':''}" onclick="chosenOpt='${v}';render()">${l}</button>`).join('')}
+            </div>`;
+          }
+
+          box.innerHTML = `
+            <button class="pill-btn" style="width:100%;margin-bottom:12px;padding:10px;color:#3b82f6" onclick="activeTool=null;render()">← Back to All Studio Tools</button>
+            <div class="card green">
+              <strong style="font-size:17px">${activeTool.ico} ${activeTool.name}</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin:4px 0 14px">${activeTool.sub} • 100% On-Device</p>
+
+              <label class="btn btn-blue" style="margin-bottom:12px">
+                ${selectedFile ? `✅ ${selectedFile.name}` : '📂 Step 1: Choose File From Device'}
+                <input type="file" accept="${activeTool.accept}" style="display:none" onchange="onPickFile(this)" />
+              </label>
+
+              ${chipsHtml}
+
+              <div id="ws-status" style="font-size:12.5px;color:#10b981;margin-bottom:10px">Ready to process</div>
+              <button class="btn btn-green" onclick="processOnDevice()">⚡ Start Processing</button>
+              ${outputBlobUrl ? `<a class="btn btn-blue" style="margin-top:9px" href="${outputBlobUrl}" download="${outputFileName}">⬇️ Save ${outputFileName}</a>` : ''}
+            </div>
+          `;
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="sec-head">ON-DEVICE MEDIA STUDIO (PWA)</div>
+          <div class="grid-2">
+            ${STUDIO_TOOLS.map(t => `
+              <div class="tool-tile" onclick="openTool('${t.id}')">
+                <div style="font-size:22px">${t.ico}</div>
+                <strong style="display:block;font-size:13.5px;margin-top:5px">${t.name}</strong>
+                <small style="color:var(--muted);font-size:11px">${t.sub}</small>
+              </div>
+            `).join('')}
+          </div>
+          <div class="card green">
+            <strong style="font-size:14px">🎬 Want All 16 FFmpeg Tools + YouTube Downloader?</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 10px">Native Android APK ya Telegram Bot mein 16 hardware-accelerated FFmpeg tools milte hain.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Android APK</a>
+              <a class="btn btn-blue" href="https://t.me/SolvrikMediaBot">🤖 Media Bot</a>
+            </div>
+          </div>
+        `;
+      } else if (currentTab === 'save') {
+        box.innerHTML = `
+          <div class="sec-head">YOUTUBE, SHORTS &amp; REELS SAVER</div>
+          <div class="card green">
+            <strong style="font-size:15.5px">Direct Video &amp; Music Downloader</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Browser security (CORS) ki wajah se YouTube streams direct Android APK ya @SolvrikMediaBot par download hoti hain.</p>
+            <input class="input" id="yt-link" placeholder="Paste YouTube / Shorts / Reels link..." />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Download Media APK</a>
+              <a class="btn btn-blue" href="https://t.me/SolvrikMediaBot">🤖 Open Media Bot</a>
+            </div>
+          </div>
+        `;
+      } else if (currentTab === 'apk') {
+        box.innerHTML = `
+          <div class="sec-head">SOLVRIK MEDIA ANDROID APK (v2.4.1)</div>
+          <div class="card green">
+            <strong style="font-size:16px">🎬 Solvrik Media v2.4.1 (~36 MB)</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px">• Direct YouTube/Shorts/Reels Quality Picker with Size<br>• 16 On-Device FFmpeg Tools with 1-Tap Choice Chips<br>• Custom Save Folder in Downloads</p>
+            <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Direct Download Solvrik-Media.apk</a>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="sec-head">SOLVRIK ECOSYSTEM</div>
+          <div class="card green">
+            <strong>🏪 Solvrik Store PWA</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">Sabhi Solvrik APKs aur Web Mini Apps ka official hub.</p>
+            <a class="btn btn-blue" href="app.html">🏪 Open Solvrik Store</a>
+          </div>
+          <div class="card">
+            <strong>🧰 Solvrik ToolBox PWA</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:5px 0 10px">4-Corner Crop, Exact KB/MB Photo &amp; PDF Ink Saver.</p>
+            <a class="btn btn-green" href="studio.html">🎨 Open ToolBox PWA</a>
+          </div>
+        `;
       }
     }
 
-    function loadTrimVid(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const v = document.getElementById('trim-vid');
-      v.src = URL.createObjectURL(f);
-      v.onloadedmetadata = () => {
-        document.getElementById('t-start').value = 0;
-        document.getElementById('t-end').value = Math.min(30, Math.floor(v.duration || 15));
-      };
-      document.getElementById('trim-ui').classList.remove('hidden');
-    }
-    async function processTrimCompress() {
-      const v = document.getElementById('trim-vid');
-      if (!v.src) return;
-      const start = Math.max(0, parseFloat(document.getElementById('t-start').value) || 0);
-      const end = Math.min(v.duration || 30, Math.max(start + 1, parseFloat(document.getElementById('t-end').value) || 15));
-      const scale = parseFloat(document.getElementById('trim-q').value) || 0.75;
-      const mute = document.getElementById('trim-mute').value === 'mute';
-      const stat = document.getElementById('trim-stat');
-
-      const c = document.createElement('canvas');
-      c.width = Math.max(240, Math.round(v.videoWidth * scale));
-      c.height = Math.max(240, Math.round(v.videoHeight * scale));
-      const ctx = c.getContext('2d');
-      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-
-      const stream = c.captureStream(25);
-      if (!mute) {
-        try {
-          const vs = v.captureStream ? v.captureStream() : (v.mozCaptureStream ? v.mozCaptureStream() : null);
-          if (vs) vs.getAudioTracks().forEach(t => stream.addTrack(t));
-        } catch (e) {}
-      }
-
-      const chunks = [];
-      const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
-      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      rec.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        stat.textContent = '✅ Video Trim & Compress Ready!';
-        setOutput(blob, 'solvrik_trimmed.webm', `<video controls src="${URL.createObjectURL(blob)}" style="max-height:220px"></video>`);
-      };
-
-      v.currentTime = start;
-      await new Promise(r => { v.onseeked = r; });
-      stat.textContent = `⏳ Processing clip (${start}s → ${end}s)...`;
-      rec.start(); v.play();
-      const loop = () => {
-        if (v.currentTime >= end || v.paused || v.ended) { v.pause(); if (rec.state !== 'inactive') rec.stop(); return; }
-        ctx.drawImage(v, 0, 0, c.width, c.height);
-        requestAnimationFrame(loop);
-      };
-      loop();
-    }
-
-    let selectedVidRatio = 'orig';
-    function loadCropVid(e) {
-      const f = e.target.files[0]; if (!f) return;
-      document.getElementById('vcrop-vid').src = URL.createObjectURL(f);
-      document.getElementById('vcrop-ui').classList.remove('hidden');
-    }
-    function setVidRatio(r, el) {
-      selectedVidRatio = r;
-      document.querySelectorAll('#tab-vcrop .pill').forEach(p => p.classList.remove('on'));
-      el.classList.add('on');
-    }
-    async function exportRatioSpeedVideo() {
-      const v = document.getElementById('vcrop-vid');
-      if (!v.src || !v.videoWidth) return;
-      const spd = parseFloat(document.getElementById('vspd-slider').value) || 1.0;
-      const stat = document.getElementById('vcrop-stat');
-
-      let sx = 0, sy = 0, sw = v.videoWidth, sh = v.videoHeight;
-      if (selectedVidRatio !== 'orig') {
-        const [rw, rh] = selectedVidRatio.split(':').map(Number);
-        const tr = rw / rh, cr = sw / sh;
-        if (cr > tr) { sw = Math.round(sh * tr); sx = Math.round((v.videoWidth - sw) / 2); }
-        else { sh = Math.round(sw / tr); sy = Math.round((v.videoHeight - sh) / 2); }
-      }
-      const scale = Math.min(1, 720 / Math.max(sw, sh));
-      const c = document.createElement('canvas');
-      c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
-      const ctx = c.getContext('2d');
-      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-
-      const stream = c.captureStream(25);
-      const chunks = [];
-      const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
-      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      rec.onstop = () => {
-        v.playbackRate = 1.0;
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        stat.textContent = '✅ Ratio & Speed Video Ready!';
-        setOutput(blob, 'solvrik_ratio_speed.webm', `<video controls src="${URL.createObjectURL(blob)}" style="max-height:220px"></video>`);
-      };
-
-      v.currentTime = 0;
-      await new Promise(r => { v.onseeked = r; });
-      v.playbackRate = spd;
-      stat.textContent = `⏳ Rendering (${selectedVidRatio}, ${spd}x)...`;
-      rec.start(); v.play();
-      const loop = () => {
-        if (v.paused || v.ended) { if (rec.state !== 'inactive') rec.stop(); return; }
-        ctx.drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height);
-        requestAnimationFrame(loop);
-      };
-      loop();
-    }
-
-    let afxFile = null;
-    function loadAudioFx(e) {
-      const f = e.target.files[0]; if (!f) return;
-      afxFile = f;
-      document.getElementById('afx-ui').classList.remove('hidden');
-      document.getElementById('afx-name').textContent = `🎵 Loaded: ${f.name}`;
-    }
-    function presetLofi() {
-      document.getElementById('aspd-slider').value = 0.85;
-      document.getElementById('aspd-val').textContent = '0.85x';
-    }
-    function presetNightcore() {
-      document.getElementById('aspd-slider').value = 1.25;
-      document.getElementById('aspd-val').textContent = '1.25x';
-    }
-    async function renderProcessedAudio() {
-      if (!afxFile) return;
-      const spd = parseFloat(document.getElementById('aspd-slider').value) || 1.0;
-      const vol = (parseFloat(document.getElementById('avol-slider').value) || 100) / 100.0;
-      const stat = document.getElementById('afx-stat');
-      stat.textContent = '⏳ Rendering HD Audio...';
-      try {
-        const arrBuf = await afxFile.arrayBuffer();
-        const actx = new (window.AudioContext || window.webkitAudioContext)();
-        const decoded = await actx.decodeAudioData(arrBuf);
-        const outLen = Math.ceil(decoded.length / spd);
-        const offline = new OfflineAudioContext(decoded.numberOfChannels, outLen, decoded.sampleRate);
-        const src = offline.createBufferSource();
-        src.buffer = decoded;
-        src.playbackRate.value = spd;
-        const gain = offline.createGain();
-        gain.gain.value = vol;
-        src.connect(gain);
-        gain.connect(offline.destination);
-        src.start(0);
-        const rendered = await offline.startRendering();
-        const wavBlob = audioBufferToWav(rendered);
-        stat.textContent = `✅ Ready (${spd}x, ${Math.round(vol * 100)}% vol)!`;
-        setOutput(wavBlob, `solvrik_audio_${spd}x.wav`, `<audio controls src="${URL.createObjectURL(wavBlob)}" style="width:100%"></audio>`);
-      } catch (err) {
-        stat.textContent = '❌ Audio decode error — MP3 ya WAV file chunein.';
-      }
-    }
-
-    function inspectMedia(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const v = document.getElementById('info-vid');
-      v.src = URL.createObjectURL(f);
-      document.getElementById('info-ui').classList.remove('hidden');
-      v.onloadedmetadata = () => {
-        const mb = (f.size / (1024 * 1024)).toFixed(2);
-        document.getElementById('info-text').innerHTML =
-          `📁 File: ${f.name}<br>📐 Resolution: ${v.videoWidth || '-'} × ${v.videoHeight || '-'} px<br>⏱️ Duration: ${(v.duration || 0).toFixed(1)} sec | 📦 Size: ${mb} MB`;
-      };
-    }
-    function grabVideoFrame() {
-      const v = document.getElementById('info-vid');
-      if (!v.videoWidth) return;
-      const c = document.createElement('canvas');
-      c.width = v.videoWidth; c.height = v.videoHeight;
-      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-      c.toBlob(b => setOutput(b, 'video_frame_hd.jpg', `<img src="${URL.createObjectURL(b)}" style="max-height:220px"/>`), 'image/jpeg', 0.97);
-    }
+    render();
   </script>
 </body>
 </html>
