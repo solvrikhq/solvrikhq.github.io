@@ -204,7 +204,6 @@
       background: var(--stat-bg); color: var(--subtext); border: 1px solid var(--border);
     }
 
-    /* 3-BUTTON ACTION BAR: WEB | BOT | APK */
     .tri-actions {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
       margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
@@ -290,8 +289,8 @@
       </div>
       <div class="top-actions">
         <button onclick="openTelegramDirect('SolvrikHQ')" class="ch-btn">📢 @SolvrikHQ</button>
-        <a href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk" class="app-cta-btn">
-          <span>⬇️ Solvrik Store APK</span>
+        <a href="app.html" class="app-cta-btn">
+          <span>🏪 Solvrik Store</span>
         </a>
       </div>
     </header>
@@ -302,7 +301,7 @@
         type="text"
         id="store-search"
         class="search-input"
-        placeholder="Search Solvrik: Store APK, Media Studio, ToolBox, Notes, Bots..."
+        placeholder="Search Solvrik: Store, Media Studio, ToolBox, Notes, Bots..."
         oninput="filterStore()"
       />
     </div>
@@ -312,10 +311,10 @@
         <div class="hero-tag">🌐 Web Mini Apps • Telegram Bots • Android APKs</div>
         <h2>Ek Jagah, Saare Smart Tools — Bina Privacy Compromise Kiye</h2>
         <p>
-          Har tool ke liye 3 options: seedha browser mein <strong>Web App</strong> chalayein, Telegram par <strong>Bot</strong> use karein, ya <strong>Solvrik Store APK</strong> se native Android app install karein.
+          Har tool ke liye 3 options: seedha browser mein <strong>Web App</strong> chalayein, Telegram par <strong>Bot</strong> use karein, ya <strong>Solvrik Store</strong> se native Android, Desktop &amp; iOS apps paayein.
         </p>
         <div class="hero-btns">
-          <a href="https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk" class="btn-primary">🏪 Download Solvrik Store APK</a>
+          <a href="app.html" class="btn-primary">🏪 Open Solvrik Store (Android / PC / iOS)</a>
           <button onclick="openTelegramDirect('SolvrikHQ')" class="btn-ghost">📢 Join Official Channel</button>
         </div>
       </div>
@@ -329,7 +328,7 @@
 
     <div class="cats">
       <button class="cat-chip active" onclick="setCategory('all', this)">✨ All Ecosystem</button>
-      <button class="cat-chip" onclick="setCategory('apk', this)">📱 Live APKs</button>
+      <button class="cat-chip" onclick="setCategory('apk', this)">📱 Live Apps &amp; APKs</button>
       <button class="cat-chip" onclick="setCategory('web', this)">🌐 Web Mini Apps</button>
       <button class="cat-chip" onclick="setCategory('student', this)">📚 Student &amp; Exam</button>
     </div>
@@ -424,24 +423,24 @@
       {
         id: 'solvrik-store',
         name: 'Solvrik Store (Official Hub)',
-        sub: 'Direct Android App Hub • Auto-Updates • Pre-Registration',
-        version: 'v6.0 Live',
-        cats: ['apk'],
+        sub: 'Android APK • Windows/Mac Desktop • iOS App Hub',
+        version: 'PWA Live',
+        cats: ['apk', 'web'],
         icon: '🏪',
         grad: 'linear-gradient(135deg, #2563eb, #10b981)',
-        desc: 'Solvrik ka official Android App Store — sabhi apps direct install karein aur automatic update popups paayein.',
-        bullets: ['• 1-Tap Direct APK Install & Auto-Update Popups', '• Pre-Register for Solvrik ToolBox & Notes', '• Lightweight (~5.4 MB) & Zero Ads'],
-        tags: ['Official Hub', 'Auto-Updates', 'Android'],
-        webUrl: null,
+        desc: 'Solvrik ka official App Store — Android APKs, Desktop Web Apps aur iOS shortcuts ek hi jagah se install karein.',
+        bullets: ['• Android Direct APK Downloads (Zero Play Protect Block)', '• Dedicated Tabs for Android, Desktop & iOS', '• Add to Home Screen & Auto-Updates'],
+        tags: ['Official Hub', 'Android / PC / iOS', 'Auto-Updates'],
+        webUrl: 'app.html',
         tgUser: 'SolvrikHQ',
         botLabel: '📢 Channel',
-        apkUrl: 'https://github.com/solvrikhq/solvrik-app/releases/latest/download/Solvrik-Store.apk'
+        apkUrl: 'app.html'
       },
       {
         id: 'media-suite',
         name: 'Solvrik Media & Studio ⚡',
         sub: 'YouTube/Reels Saver + 16 On-Device Video & Audio Tools',
-        version: 'v2.3 Live',
+        version: 'v2.4.1 Live',
         cats: ['apk', 'web'],
         icon: '🎬',
         grad: 'linear-gradient(135deg, #059669, #10b981)',
@@ -533,7 +532,7 @@
           : `<span class="act-btn act-soon">🌐 Coming Soon</span>`;
         const botBtn = `<button class="act-btn act-bot" onclick="openTelegramDirect('${app.tgUser}')">${app.botLabel || '🤖 Bot'}</button>`;
         const apkBtn = app.apkUrl
-          ? `<a class="act-btn act-apk" href="${app.apkUrl}">📱 APK</a>`
+          ? `<a class="act-btn act-apk" href="${app.apkUrl}">📱 APK / App</a>`
           : `<span class="act-btn act-soon">📱 Coming Soon</span>`;
 
         return `
