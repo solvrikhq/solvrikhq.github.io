@@ -96,7 +96,7 @@
       <div class="logo">S</div>
       <div>
         <strong style="font-size:16px">Solvrik Store</strong><br />
-        <small style="color:#10b981;font-weight:700;font-size:11px">Official Hub • v7.2</small>
+        <small style="color:#10b981;font-weight:700;font-size:11px">Official Hub • Free Launch Access</small>
       </div>
     </div>
     <div style="display:flex;gap:7px">
@@ -114,7 +114,7 @@
       <p style="font-size:12px;color:var(--muted);margin:4px 0 8px">
         Browser ke top-right <strong>Downloads (↓)</strong> ya notification bar mein file complete hote hi <strong>Open / Install</strong> par tap karein.
       </p>
-      <button class="btn btn-green" style="padding:8px" onclick="document.getElementById('dl-helper').style.display='none'">✅ Got It</button>
+      <button class="btn btn-green" style="padding:8px" onclick="document.getElementById('dl-helper').style.display='none'">✅ Done / Close</button>
     </div>
 
     <div id="store-body"></div>
@@ -132,9 +132,10 @@
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
-    function openTg(user) {
+    function openTg(user, text) {
       const clean = user.replace(/^@/, '');
-      window.location.href = `tg://resolve?domain=${clean}`;
+      const q = text ? `&text=${encodeURIComponent(text)}` : '';
+      window.location.href = `tg://resolve?domain=${clean}${q}`;
       setTimeout(() => { if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener'); }, 900);
     }
 
@@ -144,7 +145,7 @@
     }
 
     function shareStore() {
-      const txt = '🚀 Solvrik Store — Official Apps, PWAs, Mini Apps & Bots:\nhttps://solvrikhq.github.io/app.html';
+      const txt = '🚀 Solvrik Store — Free Official Apps, PWAs, Mini Apps & Bots:\nhttps://solvrikhq.github.io/app.html';
       if (navigator.share) navigator.share({ title: 'Solvrik Store', text: txt, url: 'https://solvrikhq.github.io/app.html' }).catch(() => {});
       else { navigator.clipboard?.writeText(txt); alert('✅ Store link copied!'); }
     }
@@ -157,14 +158,12 @@
       window.location.href = url;
     }
 
-    // Visitor & Pre-Registration Telemetry
+    // Silent Admin-Only Telemetry (Hidden from public UI)
     const uid = localStorage.getItem('solvrik_uid') || ('u_' + Math.random().toString(36).slice(2, 11));
     localStorage.setItem('solvrik_uid', uid);
-    const visits = parseInt(localStorage.getItem('solvrik_visits') || '0', 10) + 1;
-    localStorage.setItem('solvrik_visits', String(visits));
-    fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=store_pwa&ver=7.2&uid=${uid}`).catch(() => {});
+    fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=store_visit&ver=7.5&uid=${uid}`).catch(() => {});
 
-    // Auto-Check Live Store Updates from store.json
+    // Auto-Check Live Updates from store.json
     let liveMediaVer = '2.4.1';
     let liveMediaApk = 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk';
     fetch('store.json?t=' + Date.now()).then(r => r.json()).then(d => {
@@ -179,7 +178,7 @@
         liveMediaApk = m.apkUrl || liveMediaApk;
         const lastSeenVer = localStorage.getItem('solvrik_seen_media_ver');
         if (lastSeenVer && lastSeenVer !== liveMediaVer) {
-          alert(`🚀 Solvrik Media Update Available (v${liveMediaVer})!\n\nNaya update live ho gaya hai. Store se direct download karein.`);
+          alert(`🚀 Solvrik Media Update Available (v${liveMediaVer})!\n\nNaya version live ho gaya hai. Store se direct download karein.`);
         }
         localStorage.setItem('solvrik_seen_media_ver', liveMediaVer);
       }
@@ -195,7 +194,7 @@
       } else {
         localStorage.setItem(fullKey, '1');
         fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=prereg_${key}&ver=1.0&uid=${uid}`).catch(() => {});
-        alert(`🔔 Pre-Registered for ${label}! Launch hote hi aapko update milega.`);
+        alert(`🔔 Pre-Registered for ${label}! Launch hote hi aapko notification milegi.`);
       }
       render();
     }
@@ -261,9 +260,9 @@
             <div class="card live">
               <div class="card-top">
                 <div class="app-ico">🎬</div>
-                <div><strong>Solvrik Media Studio PWA</strong><br><small style="color:#10b981;font-weight:700">Live • Zero Play Protect Warning</small></div>
+                <div><strong>Solvrik Media Studio PWA</strong><br><small style="color:#10b981;font-weight:700">Live • Full Phone App UI</small></div>
               </div>
-              <p class="desc">Full phone app UI — browser mein khol kar Home Screen par add karein.</p>
+              <p class="desc">Bina Play Protect block ke browser se Home Screen par install karein.</p>
               <a class="btn btn-purple" href="media.html">🚀 Launch &amp; Install Media PWA</a>
             </div>
           `;
@@ -373,19 +372,29 @@
         box.innerHTML = `
           <div class="sec-head">⚡ INSTANT WEB MINI APPS (NO INSTALL NEEDED)</div>
           <div class="card live">
-            <div class="card-top"><div class="app-ico">🎨</div><div><strong>Exam Photo &amp; Doc Web Mini App</strong><br><small style="color:#38bdf8;font-weight:700">Zero-Upload Browser Utility</small></div></div>
-            <p class="desc">Exact 20KB–100KB exam photo compressor, passport size converter, B&amp;W document scan aur instant QR generator.</p>
-            <a class="btn btn-blue" href="studio.html">⚡ Open Photo &amp; Exam Mini App</a>
+            <div class="card-top"><div class="app-ico">📸</div><div><strong>Exact KB Exam Photo Compressor</strong><br><small style="color:#38bdf8;font-weight:700">20 KB • 50 KB • 100 KB Instant Resize</small></div></div>
+            <p class="desc">SSC, UPSC, JEE aur NEET forms ke liye exact KB size mein photo compress karein — 0 bytes upload.</p>
+            <a class="btn btn-blue" href="studio.html">⚡ Open KB Compressor</a>
           </div>
           <div class="card live">
-            <div class="card-top"><div class="app-ico">🎧</div><div><strong>Quick Audio &amp; Frame Mini Studio</strong><br><small style="color:#10b981;font-weight:700">Client-Side Web Audio Engine</small></div></div>
-            <p class="desc">Browser ke andar hi video se HD frame nikalne aur audio boost/speed badalne ka instant mini app.</p>
-            <a class="btn btn-green" href="media.html">⚡ Open Audio &amp; Frame Mini App</a>
+            <div class="card-top"><div class="app-ico">🪪</div><div><strong>Passport Photo &amp; Signature Maker</strong><br><small style="color:#10b981;font-weight:700">Standard 3.5×4.5 cm Aspect Ratio</small></div></div>
+            <p class="desc">Exam forms ke liye passport photo aur signature ko standard dimensions mein convert karein.</p>
+            <a class="btn btn-green" href="studio.html">⚡ Open Passport Tool</a>
+          </div>
+          <div class="card live">
+            <div class="card-top"><div class="app-ico">🖨️</div><div><strong>Clean Doc Scanner &amp; Ink Saver</strong><br><small style="color:#38bdf8;font-weight:700">High-Contrast B&amp;W Document Filter</small></div></div>
+            <p class="desc">Notes aur ID cards ko crystal-clear print-ready scan mein badlein.</p>
+            <a class="btn btn-blue" href="studio.html">⚡ Open Doc Scanner</a>
+          </div>
+          <div class="card live">
+            <div class="card-top"><div class="app-ico">🔳</div><div><strong>Instant HD QR Code Generator</strong><br><small style="color:#10b981;font-weight:700">UPI ID • Website • Text QR</small></div></div>
+            <p class="desc">Apne UPI ID ya website link ka high-resolution QR code 1-click mein banayein.</p>
+            <a class="btn btn-green" href="studio.html">⚡ Open QR Generator</a>
           </div>
         `;
       } else if (currentTab === 'bots') {
         box.innerHTML = `
-          <div class="sec-head">🤖 OFFICIAL TELEGRAM BOTS (ALL LIVE)</div>
+          <div class="sec-head">🤖 OFFICIAL TELEGRAM BOTS (100% FREE ACCESS)</div>
           <div class="card live">
             <div class="card-top"><div class="app-ico">🧰</div><div><strong>Solvrik ToolBox Bot</strong><br><small style="color:#10b981">@SolvrikToolsBot • 165+ Instant Tools</small></div></div>
             <p class="desc">PDF Merge/Split, Ink Saver, Exam Photo Resize, QR, Calculators &amp; 165+ tools.</p>
@@ -403,30 +412,21 @@
           </div>
         `;
       } else {
-        const preCount = ['toolbox_apk','notes_apk','toolbox_pwa','notes_pwa','win_exe','mac_dmg'].filter(k => localStorage.getItem('solvrik_prereg_' + k) === '1').length;
         box.innerHTML = `
-          <div class="sec-head">📊 LIVE STORE STATS &amp; PRE-REGISTRATIONS</div>
+          <div class="sec-head">SOLVRIK WEBSITE &amp; CUSTOM ORDERS</div>
           <div class="card live">
-            <strong style="font-size:15px">Store Visits &amp; Registration Tracker</strong>
-            <p class="desc">
-              • Your Store Sessions: <strong>${visits}</strong><br />
-              • Active Pre-Registrations: <strong>${preCount} / 6</strong><br />
-              • Latest Media Version: <strong>v${liveMediaVer}</strong><br />
-              • Visitor ID: <code>${uid}</code>
-            </p>
+            <strong style="font-size:15px">🌐 Solvrik Ki Duniya (Official Website)</strong>
+            <p class="desc">Hamare baare mein jaanein ya apna Custom Bot, Website, PWA ya Android App order karein.</p>
+            <a class="btn btn-blue" href="index.html">🌐 Open Official Website</a>
           </div>
 
           <div class="sec-head">OFFICIAL CHANNELS &amp; SOCIALS</div>
-          <a class="link-row" href="index.html">
-            <div><strong>🌐 Solvrik Ki Duniya (Official Website)</strong><br><small style="color:var(--muted)">solvrikhq.github.io</small></div>
-            <strong style="color:#2563eb">↗</strong>
-          </a>
           <div class="link-row" onclick="openTg('SolvrikHQ')">
             <div><strong>📢 Telegram Official Channel</strong><br><small style="color:var(--muted)">@SolvrikHQ</small></div>
             <strong style="color:#2563eb">↗</strong>
           </div>
           <div class="link-row" onclick="openTg('SolvrikSupportBot')">
-            <div><strong>💬 Support Desk</strong><br><small style="color:var(--muted)">@SolvrikSupportBot</small></div>
+            <div><strong>💬 Support &amp; Custom Order Desk</strong><br><small style="color:var(--muted)">@SolvrikSupportBot</small></div>
             <strong style="color:#2563eb">↗</strong>
           </div>
           <a class="link-row" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
