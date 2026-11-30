@@ -1,15 +1,15 @@
 {
-  "storeVersionName": "8.0 PWA",
-  "announcement": "🚀 Solvrik Store PWA Live — Direct Media APK + Installable PWAs + Telegram Bots (100% Free Access)!",
+  "storeVersionName": "8.1 PWA",
+  "announcement": "🚀 Solvrik Media v2.4.2 Update Live — All 10 Video + 6 Audio Studio Tools + PWA Menu Synced!",
   "apps": [
     {
       "id": "media",
       "name": "Solvrik Media",
       "icon": "🎬",
-      "versionName": "2.4.1",
+      "versionName": "2.4.2",
       "size": "~36 MB",
       "category": "Video & Audio Studio",
-      "desc": "YouTube, Shorts & Reels downloader + 15 On-Device Video & Audio Studio tools (1-Tap Choice Chips).",
+      "desc": "YouTube, Shorts & Reels downloader + All 16 Video & Audio Studio tools (1-Tap Choice Chips).",
       "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
       "pwaUrl": "media.html",
       "botUser": "SolvrikMediaBot",
