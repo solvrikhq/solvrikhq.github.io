@@ -3,593 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik Store — Smart Utility Super-App</title>
-  <meta name="theme-color" content="#090f1c" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Solvrik Store — Official App Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#050811" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
       --bg: #050811;
       --surface: #090f1c;
       --card: #121c33;
-      --card-2: #0d1526;
-      --border: rgba(148, 163, 184, 0.16);
+      --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --blue: #2563eb;
-      --emerald: #10b981;
-      --accent-bg: rgba(37, 99, 235, 0.16);
+      --green: #10b981;
+      --amber: #f59e0b;
     }
-
     @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) {
+      :root {
         --bg: #f1f5f9;
         --surface: #ffffff;
         --card: #ffffff;
-        --card-2: #f8fafc;
-        --border: rgba(15, 23, 42, 0.12);
+        --border: #cbd5e1;
         --text: #0f172a;
         --muted: #475569;
-        --accent-bg: rgba(37, 99, 235, 0.10);
       }
     }
-
-    :root[data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --card: #ffffff;
-      --card-2: #f8fafc;
-      --border: rgba(15, 23, 42, 0.12);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent-bg: rgba(37, 99, 235, 0.10);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      padding-bottom: 84px; min-height: 100vh;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    /* Maintenance Overlay */
-    #maint-overlay {
-      position: fixed; inset: 0; z-index: 200;
-      background: var(--bg); display: none;
-      align-items: center; justify-content: center; padding: 20px; text-align: center;
-    }
-    .maint-card {
-      max-width: 420px; width: 100%;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 28px 20px;
-    }
-
-    .app-bar {
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    .topbar {
       position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 15px;
-      background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
     }
-    .app-bar-left { display: flex; align-items: center; gap: 10px; }
-    .app-logo {
-      width: 36px; height: 36px; border-radius: 11px;
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
       background: linear-gradient(135deg, #2563eb, #10b981);
-      display: grid; place-items: center; color: #fff;
-      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px;
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px;
     }
-    .app-bar h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
-    .app-bar span { font-size: 11px; color: var(--emerald); font-weight: 600; display: block; }
-    .top-btns { display: flex; gap: 6px; align-items: center; }
-    .icon-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .banner {
+      background: #102347; color: #93c5fd; font-size: 12px;
+      text-align: center; padding: 7px 12px; display: none;
     }
-    .install-pill {
-      background: linear-gradient(135deg, #2563eb, #10b981); color: #fff; border: none;
-      border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
+    .pwa-bar {
+      background: linear-gradient(135deg, rgba(37,99,235,0.18), rgba(16,185,129,0.18));
+      border: 1px solid #10b981; border-radius: 14px; padding: 13px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;
     }
-
-    .announce-bar {
-      background: var(--accent-bg); border-bottom: 1px solid var(--border);
-      padding: 7px 14px; font-size: 11.5px; font-weight: 600; text-align: center; color: var(--text);
+    .plat-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px;
     }
-
-    .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
-
-    .sec-label {
-      font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.6px; margin: 16px 0 9px;
+    .plat-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 10px 8px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
-
-    .native-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .plat-btn.active { background: var(--blue); color: #fff; }
+    .sec-title { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; margin: 14px 0 10px; text-transform: uppercase; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; margin-bottom: 12px;
     }
-    .card-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .tile-ico {
-      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 21px; color: #fff;
+    .card.live { border-color: #10b981; }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .ico {
+      width: 48px; height: 48px; border-radius: 12px; background: #1e293b;
+      display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
     }
-    .native-card h3 { font-size: 14.5px; font-weight: 700; }
-    .native-card p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .open-pill {
-      background: var(--blue); color: #fff; border: none; text-decoration: none;
-      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
+    .desc { font-size: 13px; color: var(--muted); margin: 9px 0 12px; line-height: 1.45; }
+    .btn {
+      display: block; width: 100%; text-align: center; padding: 11px 14px;
+      border-radius: 11px; border: none; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer;
     }
-    .open-pill.green { background: var(--emerald); }
-
-    /* Built-in Quick Tools Grid */
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-    .quick-tile {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 13px 8px; text-align: center; cursor: pointer; color: var(--text);
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-soon { background: transparent; color: #f59e0b; border: 1px dashed #b45309; }
+    .guide-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .guide-box li { margin-left: 18px; margin-top: 6px; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px;
     }
-    .quick-tile span { font-size: 22px; display: block; margin-bottom: 5px; }
-    .quick-tile b { font-size: 12px; display: block; }
-
-    /* Search Input */
-    .search-box {
-      width: 100%; padding: 11px 14px; border-radius: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      color: var(--text); font-size: 13.5px; outline: none; margin-bottom: 12px;
-    }
-
-    .list-row {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 13px 14px; margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: inherit; cursor: pointer;
-    }
-    .list-row b { font-size: 13.5px; display: block; }
-    .list-row span { font-size: 11.5px; color: var(--muted); }
-
-    .support-card {
-      margin-top: 16px; background: var(--accent-bg);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 16px; padding: 15px;
-    }
-
-    /* Fullscreen In-App Workspace Overlay */
-    .inapp-overlay {
-      position: fixed; inset: 0; z-index: 90;
-      background: var(--bg); display: none; flex-direction: column;
-    }
-    .inapp-overlay.open { display: flex; }
-    .inapp-hdr {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border);
-    }
-    .inapp-back {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .inapp-frame { flex: 1; width: 100%; border: none; background: var(--bg); }
-
-    /* Modal Sheet for Built-in Tools & Admin */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 120;
-      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
-      display: none; align-items: flex-end; justify-content: center; padding: 12px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-sheet {
-      width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; color: var(--text);
-    }
-    .modal-sheet input, .modal-sheet textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px;
-      background: var(--card-2); border: 1px solid var(--border); color: var(--text); font-size: 13.5px;
-    }
-
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(3, 1fr); padding: 7px 10px;
-    }
-    .tab-btn {
-      background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 11px; font-weight: 600; padding: 5px; border-radius: 10px; cursor: pointer;
-    }
-    .tab-btn.active { color: var(--blue); background: var(--accent-bg); }
+    .bnav { background: none; border: none; color: var(--muted); font-weight: 700; font-size: 12px; padding: 6px; cursor: pointer; text-decoration: none; text-align: center; }
+    .bnav.active { color: #3b82f6; }
   </style>
 </head>
 <body>
-
-  <!-- REMOTE MAINTENANCE SCREEN -->
-  <div id="maint-overlay">
-    <div class="maint-card">
-      <div style="font-size:40px;margin-bottom:10px">🛠️</div>
-      <h2 id="maint-title" style="font-family:'Space Grotesk',sans-serif;font-size:20px;margin-bottom:8px">Solvrik Store Upgrading</h2>
-      <p id="maint-msg" style="font-size:13.5px;color:var(--muted);line-height:1.5;margin-bottom:18px"></p>
-      <button class="open-pill green" style="width:100%;padding:12px" onclick="openTg('SolvrikSupportBot')">💬 Contact Support Desk</button>
-    </div>
-  </div>
-
-  <!-- TOP APP BAR -->
-  <header class="app-bar">
-    <div class="app-bar-left">
-      <div class="app-logo">S</div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
       <div>
-        <h1>Solvrik Store</h1>
-        <span id="ver-label">v2.0 • Auto-Updating</span>
+        <strong style="font-size:16px">Solvrik Store</strong><br />
+        <small style="color:#10b981;font-weight:700">Official App Hub • PWA</small>
       </div>
     </div>
-    <div class="top-btns">
-      <button class="icon-btn" id="theme-btn" onclick="cycleTheme()" title="Switch Theme">🌓</button>
-      <button class="install-pill" id="install-btn" onclick="handleInstall()">📲 Install</button>
-    </div>
-  </header>
-
-  <div id="announce-bar" class="announce-bar" style="display:none"></div>
-
-  <div class="container">
-    <!-- TAB 1: HOME / ALL IN-APP TOOLS -->
-    <div id="tab-home" class="tab-page active">
-      <div class="sec-label">Pro Suites (Runs Inside App)</div>
-
-      <div class="native-card">
-        <div class="card-main">
-          <div class="tile-ico" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">🧰</div>
-          <div>
-            <h3>ToolBox &amp; Pro Studio</h3>
-            <p>4-Corner Crop, Exact KB/MB, Passport &amp; PDF Ink Saver</p>
-          </div>
-        </div>
-        <button class="open-pill" onclick="openInApp('ToolBox Pro Studio', 'studio.html')">Open</button>
-      </div>
-
-      <div class="native-card">
-        <div class="card-main">
-          <div class="tile-ico" style="background:linear-gradient(135deg,#059669,#10b981)">🎬</div>
-          <div>
-            <h3>Media &amp; Audio Studio</h3>
-            <p>500MB+ Audio Extract, Video Trim, Speed &amp; Boost</p>
-          </div>
-        </div>
-        <button class="open-pill green" onclick="openInApp('Media Studio', 'media.html')">Open</button>
-      </div>
-
-      <div class="sec-label">Instant Offline Tools (No Telegram Needed)</div>
-      <div class="quick-grid">
-        <div class="quick-tile" onclick="openToolModal('calc')"><span>🧮</span><b>Smart Calc</b></div>
-        <div class="quick-tile" onclick="openToolModal('words')"><span>📝</span><b>Word Count</b></div>
-        <div class="quick-tile" onclick="openToolModal('pass')"><span>🔐</span><b>Pass Gen</b></div>
-      </div>
-
-      <div class="sec-label">Install on Any Device</div>
-      <div class="quick-grid">
-        <a id="apk-dl-link" class="quick-tile" style="text-decoration:none" href="https://github.com/solvrikhq/solvrik-app/releases/latest" target="_blank" rel="noopener">
-          <span>🤖</span><b>Android APK</b>
-        </a>
-        <div class="quick-tile" onclick="handleInstall()"><span>💻</span><b>Shortcut</b></div>
-        <div class="quick-tile" onclick="showIosGuide()"><span>🍎</span><b>iOS Guide</b></div>
-      </div>
-    </div>
-
-    <!-- TAB 2: PERMANENT NOTES LIBRARY -->
-    <div id="tab-notes" class="tab-page">
-      <div class="sec-label">All-India Notes Library (Synced &amp; Permanent)</div>
-      <input type="text" id="notes-search" class="search-box" placeholder="Search CBSE, JEE, NEET, SSC, State Boards..." oninput="renderNotes()" />
-      <div id="notes-list"></div>
-    </div>
-
-    <!-- TAB 3: PROFILE, LINKS, ADMIN & SUPPORT -->
-    <div id="tab-profile" class="tab-page">
-      <div class="native-card">
-        <div class="card-main">
-          <div class="tile-ico" style="background:linear-gradient(135deg,#2563eb,#10b981)">🔒</div>
-          <div>
-            <h3>Zero-Knowledge Profile</h3>
-            <p>0 Bytes Stored • Auto System Theme Active</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="sec-label">Web &amp; Bot Links</div>
-      <a class="list-row" href="index.html">
-        <div><b>Solvrik Web (Main Website)</b><span>solvrikhq.github.io</span></div>
-        <span>↗</span>
-      </a>
-      <div class="list-row" onclick="openTg('SolvrikToolsBot')">
-        <div><b>ToolBox Telegram Bot</b><span>165+ Chat Utilities</span></div>
-        <span>↗</span>
-      </div>
-      <div class="list-row" onclick="openTg('SolvrikMediaBot')">
-        <div><b>Media Telegram Bot</b><span>Reels &amp; FFmpeg Bot</span></div>
-        <span>↗</span>
-      </div>
-
-      <div class="sec-label">Social Links</div>
-      <div class="list-row" onclick="openTg('SolvrikHQ')">
-        <div><b>Telegram Channel</b><span>@SolvrikHQ</span></div>
-        <span>↗</span>
-      </div>
-      <a class="list-row" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
-        <div><b>Instagram</b><span>@solvrik.hq</span></div>
-        <span>↗</span>
-      </a>
-      <a class="list-row" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">
-        <div><b>YouTube Shorts</b><span>@SolvrikHQ</span></div>
-        <span>↗</span>
-      </a>
-
-      <div class="sec-label">Controls</div>
-      <div class="list-row" onclick="openAdminModal()">
-        <div><b>🛡️ Admin Control Panel</b><span>Maintenance, Announcements &amp; Config</span></div>
-        <span>🔑</span>
-      </div>
-
-      <!-- SUPPORT AT BOTTOM OF PROFILE -->
-      <div class="support-card">
-        <h3 style="font-size:15px;margin-bottom:4px">💬 Solvrik Support &amp; Help Desk</h3>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
-          Koi help, bug report ya custom bot/app query ho toh seedha Support Desk kholein.
-        </p>
-        <button class="open-pill green" style="width:100%;padding:11px" onclick="openTg('SolvrikSupportBot')">
-          🚀 Contact Support Desk
-        </button>
-      </div>
-    </div>
+    <a href="index.html" style="text-decoration:none;background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700">🌐 Web Home</a>
   </div>
 
-  <!-- IN-APP FULLSCREEN WORKSPACE -->
-  <div class="inapp-overlay" id="inapp-overlay">
-    <div class="inapp-hdr">
-      <button class="inapp-back" onclick="closeInApp()">← Back</button>
-      <b id="inapp-title" style="font-size:14px">Solvrik Tool</b>
-      <span style="font-size:11px;color:var(--emerald);font-weight:700">🔒 Local</span>
+  <div id="ann-banner" class="banner"></div>
+
+  <div class="wrap">
+    <div class="pwa-bar">
+      <div>
+        <strong style="font-size:13.5px">📲 Install Solvrik Store App</strong><br />
+        <small style="color:var(--muted);font-size:11.5px">Zero Play Protect warning • Instant auto-updates</small>
+      </div>
+      <button id="install-pwa-btn" class="btn btn-green" style="width:auto;padding:9px 14px;font-size:12px" onclick="triggerPwaInstall()">+ Add App</button>
     </div>
-    <iframe id="inapp-frame" class="inapp-frame"></iframe>
+
+    <div class="plat-tabs">
+      <button class="plat-btn active" onclick="setPlatform('android', this)">🤖 Android</button>
+      <button class="plat-btn" onclick="setPlatform('desktop', this)">💻 Desktop</button>
+      <button class="plat-btn" onclick="setPlatform('ios', this)">🍎 iOS</button>
+    </div>
+
+    <div id="platform-content"></div>
   </div>
 
-  <!-- MODAL FOR BUILT-IN TOOLS & ADMIN -->
-  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
-    <div class="modal-sheet" id="modal-sheet"></div>
-  </div>
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-bar">
-    <button class="tab-btn active" onclick="switchTab('tab-home', this)">
-      <span>🏠</span><span>Tools</span>
-    </button>
-    <button class="tab-btn" onclick="switchTab('tab-notes', this)">
-      <span>📚</span><span>Notes</span>
-    </button>
-    <button class="tab-btn" onclick="switchTab('tab-profile', this)">
-      <span>👤</span><span>Profile</span>
-    </button>
+  <nav class="bottom-nav">
+    <button class="bnav active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏪 Store</button>
+    <a class="bnav" href="index.html">🌐 Web Hub</a>
+    <a class="bnav" href="https://t.me/SolvrikSupportBot">💬 Support</a>
   </nav>
 
   <script>
-    let APP_CONFIG = {
-      appVersion: '2.0.0',
-      maintenance: false,
-      maintenanceTitle: 'Solvrik Store Upgrading',
-      maintenanceMsg: 'Naye updates deploy ho rahe hain.',
-      announcement: '',
-      apkUrl: 'https://github.com/solvrikhq/solvrik-app/releases/latest',
-      adminPin: '2026',
-      notes: []
-    };
-
-    // Load Remote Config (Auto-Update + Maintenance + Permanent Notes)
-    async function loadRemoteConfig() {
-      try {
-        const res = await fetch('/config.json?t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          APP_CONFIG = await res.json();
-        }
-      } catch (_) {}
-
-      document.getElementById('ver-label').textContent = `v${APP_CONFIG.appVersion} • Auto-Updating`;
-      document.getElementById('apk-dl-link').href = APP_CONFIG.apkUrl;
-
-      if (APP_CONFIG.announcement) {
-        const bar = document.getElementById('announce-bar');
-        bar.textContent = APP_CONFIG.announcement;
-        bar.style.display = 'block';
-      }
-
-      if (APP_CONFIG.maintenance) {
-        document.getElementById('maint-title').textContent = APP_CONFIG.maintenanceTitle;
-        document.getElementById('maint-msg').textContent = APP_CONFIG.maintenanceMsg;
-        document.getElementById('maint-overlay').style.display = 'flex';
-      }
-      renderNotes();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    function renderNotes() {
-      const q = (document.getElementById('notes-search')?.value || '').trim().toLowerCase();
-      const list = (APP_CONFIG.notes || []).filter(n =>
-        !q || n.title.toLowerCase().includes(q) || n.category.toLowerCase().includes(q) || n.tag.toLowerCase().includes(q)
-      );
-      const box = document.getElementById('notes-list');
-      if (!list.length) {
-        box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">No matching notes found.</div>`;
-        return;
-      }
-      box.innerHTML = list.map(n => `
-        <div class="native-card">
-          <div class="card-main">
-            <div class="tile-ico" style="background:linear-gradient(135deg,#d97706,#f59e0b)">📄</div>
-            <div>
-              <h3>${n.title}</h3>
-              <p>${n.category} • ${n.tag}</p>
-            </div>
-          </div>
-          <a class="open-pill" href="${n.url}" target="_blank" rel="noopener">Open</a>
-        </div>
-      `).join('');
-    }
-
-    // System Theme Sync + Manual Override
-    function cycleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme');
-      if (!cur) {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('solvrik_theme', 'light');
-      } else if (cur === 'light') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('solvrik_theme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.removeItem('solvrik_theme');
-      }
-    }
-    const savedTheme = localStorage.getItem('solvrik_theme');
-    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openInApp(title, url) {
-      document.getElementById('inapp-title').textContent = title;
-      document.getElementById('inapp-frame').src = url;
-      document.getElementById('inapp-overlay').classList.add('open');
-    }
-    function closeInApp() {
-      document.getElementById('inapp-overlay').classList.remove('open');
-      document.getElementById('inapp-frame').src = 'about:blank';
-    }
-
-    // Built-in Instant Offline Tools
-    function openToolModal(type) {
-      const sheet = document.getElementById('modal-sheet');
-      if (type === 'calc') {
-        sheet.innerHTML = `
-          <h3 style="margin-bottom:10px">🧮 Smart Calculator</h3>
-          <input id="calc-in" placeholder="e.g. (450 * 18) / 100" oninput="runCalc()" />
-          <div id="calc-out" style="font-size:22px;font-weight:800;color:var(--emerald);padding:8px 2px">0</div>
-          <button class="open-pill" style="width:100%;margin-top:10px" onclick="closeModal()">Close</button>
-        `;
-      } else if (type === 'words') {
-        sheet.innerHTML = `
-          <h3 style="margin-bottom:10px">📝 Word &amp; Character Counter</h3>
-          <textarea id="wc-in" rows="4" placeholder="Paste or type text here..." oninput="runWC()"></textarea>
-          <div id="wc-out" style="font-size:13px;color:var(--emerald);font-weight:700">Words: 0 | Characters: 0</div>
-          <button class="open-pill" style="width:100%;margin-top:12px" onclick="closeModal()">Close</button>
-        `;
-      } else if (type === 'pass') {
-        const pwd = Array.from({length: 14}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%'[Math.floor(Math.random()*61)]).join('');
-        sheet.innerHTML = `
-          <h3 style="margin-bottom:10px">🔐 Strong Password Generator</h3>
-          <input id="pwd-val" value="${pwd}" readonly />
-          <div style="display:flex;gap:8px">
-            <button class="open-pill green" style="flex:1" onclick="navigator.clipboard.writeText(document.getElementById('pwd-val').value);alert('Copied!')">Copy</button>
-            <button class="open-pill" style="flex:1" onclick="openToolModal('pass')">New</button>
-          </div>
-        `;
-      }
-      document.getElementById('modal-bg').classList.add('open');
-    }
-
-    function runCalc() {
-      const v = document.getElementById('calc-in').value.replace(/[^0-9+\-*/().%\s]/g, '');
-      try {
-        const ans = Function('"use strict";return (' + (v || '0') + ')')();
-        document.getElementById('calc-out').textContent = isFinite(ans) ? ans : 'Error';
-      } catch { document.getElementById('calc-out').textContent = '...'; }
-    }
-    function runWC() {
-      const t = document.getElementById('wc-in').value.trim();
-      const w = t ? t.split(/\s+/).length : 0;
-      document.getElementById('wc-out').textContent = `Words: ${w} | Characters: ${t.length}`;
-    }
-
-    // PIN-Locked Admin Control Panel
-    function openAdminModal() {
-      const pin = prompt('Enter Solvrik Admin PIN:');
-      if (pin !== String(APP_CONFIG.adminPin)) {
-        if (pin !== null) alert('Incorrect Admin PIN');
-        return;
-      }
-      const sheet = document.getElementById('modal-sheet');
-      sheet.innerHTML = `
-        <h3 style="margin-bottom:8px">🛡️ Solvrik Admin Control</h3>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Yahan se Maintenance Mode ya Announcement edit karke updated config.json copy karein aur GitHub par paste kar dein:</p>
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Announcement Text</label>
-        <input id="adm-ann" value="${APP_CONFIG.announcement || ''}" />
-        <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:12px">
-          <input type="checkbox" id="adm-maint" style="width:auto;margin:0" ${APP_CONFIG.maintenance ? 'checked' : ''} /> Enable Maintenance Mode
-        </label>
-        <button class="open-pill green" style="width:100%;margin-bottom:8px" onclick="copyUpdatedConfig()">📋 Copy Updated config.json</button>
-        <button class="open-pill" style="width:100%" onclick="closeModal()">Close</button>
-      `;
-      document.getElementById('modal-bg').classList.add('open');
-    }
-
-    function copyUpdatedConfig() {
-      const updated = {
-        ...APP_CONFIG,
-        announcement: document.getElementById('adm-ann').value,
-        maintenance: document.getElementById('adm-maint').checked
-      };
-      navigator.clipboard.writeText(JSON.stringify(updated, null, 2));
-      alert('✅ Updated config.json copied! Ab ise GitHub ke config.json mein paste karke Commit kar dein.');
-    }
-
-    function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
-
-    function openTg(user) {
-      const clean = user.replace(/^@/, '');
-      window.location.href = `tg://resolve?domain=${clean}`;
-      setTimeout(() => { if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener'); }, 900);
-    }
-
-    // Proper PWA Install Handling (Android Chrome + Desktop + iOS)
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
     });
 
-    async function handleInstall() {
+    function triggerPwaInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
         deferredPrompt = null;
-      } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        showIosGuide();
       } else {
-        alert('📲 Install Shortcut karne ke liye:\n\n• Android Chrome: Upar 3-dots (⋮) → "Install app" ya "Add to Home screen"\n• Desktop Chrome/Edge: Address bar ke right side mein Install icon (⊕) dabayein.');
+        alert('Browser menu (⋮ ya Share icon) khol kar "Add to Home Screen" / "Install App" par tap karein!');
       }
     }
 
-    function showIosGuide() {
-      const sheet = document.getElementById('modal-sheet');
-      sheet.innerHTML = `
-        <h3 style="margin-bottom:8px">🍎 iPhone / iPad par Install Karein</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">
-          1. Safari browser mein neeche <b>Share (↑)</b> button tap karein.<br/>
-          2. Neeche scroll karke <b>"Add to Home Screen"</b> par tap karein.<br/>
-          3. Upar <b>"Add"</b> daba dein — Solvrik Store aapki screen par aa jayega!
-        </p>
-        <button class="open-pill" style="width:100%" onclick="closeModal()">Got It</button>
-      `;
-      document.getElementById('modal-bg').classList.add('open');
+    let storeCatalog = null;
+    let currentPlat = 'android';
+
+    async function loadStore() {
+      try {
+        const res = await fetch('store.json?t=' + Date.now());
+        storeCatalog = await res.json();
+        if (storeCatalog.announcement) {
+          const b = document.getElementById('ann-banner');
+          b.textContent = storeCatalog.announcement;
+          b.style.display = 'block';
+        }
+      } catch (e) {}
+      renderPlatform();
     }
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
+    function setPlatform(plat, btn) {
+      currentPlat = plat;
+      document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPlatform();
     }
 
-    loadRemoteConfig();
+    function renderPlatform() {
+      const box = document.getElementById('platform-content');
+      const apps = (storeCatalog && storeCatalog.apps) ? storeCatalog.apps : [
+        { id: 'media', name: 'Solvrik Media', icon: '🎬', versionName: '2.4.1', size: '~36 MB', category: 'Video & Audio Studio', desc: 'Fast YouTube, Shorts & Reels downloader + 16 On-Device Studio Tools.', apkUrl: 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk', status: 'live' },
+        { id: 'toolbox', name: 'Solvrik ToolBox', icon: '🧰', versionName: '1.0.0', size: '~6 MB', category: 'Utilities • 165+ Tools', desc: 'PDF, Photo Resize, Exam Forms & Calculators.', apkUrl: '', status: 'coming_soon' },
+        { id: 'notes', name: 'Solvrik Notes', icon: '📚', versionName: '1.0.0', size: '~5 MB', category: 'All-India Study Hub', desc: 'CBSE, State Boards, JEE & NEET notes.', apkUrl: '', status: 'coming_soon' }
+      ];
+
+      if (currentPlat === 'android') {
+        box.innerHTML = `
+          <div class="sec-title">🤖 ANDROID DIRECT APK DOWNLOADS</div>
+          ${apps.map(app => `
+            <div class="card ${app.status === 'live' ? 'live' : ''}">
+              <div class="row">
+                <div class="ico">${app.icon}</div>
+                <div>
+                  <strong style="font-size:15.5px">${app.name}</strong><br />
+                  <small style="color:${app.status === 'live' ? '#10b981' : '#f59e0b'};font-weight:700">
+                    ${app.status === 'live' ? `${app.category} • v${app.versionName} • ${app.size}` : `${app.category} • Coming Soon`}
+                  </small>
+                </div>
+              </div>
+              <p class="desc">${app.desc}</p>
+              ${app.status === 'live' && app.apkUrl
+                ? `<a class="btn btn-green" href="${app.apkUrl}">⬇️ Direct Download APK (${app.size})</a>`
+                : `<button class="btn btn-soon" onclick="alert('${app.name} Android APK jald hi live hoga! Tab tak Web ya Telegram Bot use karein.')">⏳ Coming Soon</button>`}
+            </div>
+          `).join('')}
+          <div class="guide-box">
+            <strong>📲 Android Install Guide:</strong>
+            <ol>
+              <li>Upar <strong>Direct Download APK</strong> par tap karke file download karein.</li>
+              <li>Downloaded file open karein (agar <em>Install unknown apps</em> pooche toh Allow karein).</li>
+            </ol>
+          </div>
+        `;
+      } else if (currentPlat === 'desktop') {
+        box.innerHTML = `
+          <div class="sec-title">💻 WINDOWS / MAC DESKTOP APPS & WEB</div>
+          <div class="card live">
+            <div class="row"><div class="ico">🎨</div><div><strong>Solvrik Pro Photo & PDF Studio</strong><br /><small style="color:#10b981;font-weight:700">Desktop Web App • Zero Upload</small></div></div>
+            <p class="desc">4-Corner ID Card Crop, Exact KB/MB Exam Photo Compressor aur High-DPI PDF Ink Saver seedha PC/Laptop par chalayein.</p>
+            <a class="btn btn-blue" href="studio.html">🚀 Launch Desktop Studio</a>
+          </div>
+          <div class="card live">
+            <div class="row"><div class="ico">🎬</div><div><strong>Solvrik Media Desktop Studio</strong><br /><small style="color:#10b981;font-weight:700">500MB+ Local Processing</small></div></div>
+            <p class="desc">Bina kisi file size limit ke Audio Extract, Video Trim aur Volume Boost apne computer par chalayein.</p>
+            <a class="btn btn-green" href="media.html">🚀 Launch Media Studio</a>
+          </div>
+          <div class="card">
+            <div class="row"><div class="ico">🖥️</div><div><strong>Solvrik Desktop EXE Installer</strong><br /><small style="color:#f59e0b;font-weight:700">Windows .exe • Coming Soon</small></div></div>
+            <p class="desc">Chrome/Edge ke address bar mein <strong>Install icon (⊕)</strong> dabakar aap abhi ise native Windows App ki tarah install kar sakte hain.</p>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="sec-title">🍎 IPHONE / IPAD (iOS) APP HUB</div>
+          <div class="card live">
+            <div class="row"><div class="ico">📱</div><div><strong>Solvrik iOS Web App Suite</strong><br /><small style="color:#10b981;font-weight:700">Safari / iOS Native Experience</small></div></div>
+            <p class="desc">Apple iOS par APK support nahi hota, isliye Solvrik ke saare tools iOS Safari ke liye 100% optimized hain.</p>
+            <a class="btn btn-blue" href="studio.html" style="margin-bottom:8px">🎨 Open Photo & PDF Studio</a>
+            <a class="btn btn-green" href="media.html">🎬 Open Media Studio</a>
+          </div>
+          <div class="guide-box">
+            <strong>🍎 iPhone Home Screen Par App Kaise Lagayein:</strong>
+            <ol>
+              <li>Safari browser mein <strong>solvrikhq.github.io/app.html</strong> kholein.</li>
+              <li>Neeche <strong>Share icon (⬆️)</strong> par tap karein aur <strong>"Add to Home Screen"</strong> chunein.</li>
+            </ol>
+          </div>
+        `;
+      }
+    }
+
+    loadStore();
   </script>
 </body>
 </html>
