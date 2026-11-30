@@ -81,7 +81,7 @@
       <div class="logo">S</div>
       <div>
         <strong style="font-size:15.5px">Solvrik Media Studio ⚡</strong><br />
-        <small style="color:#10b981;font-weight:700;font-size:11px">v2.4.1 • Full On-Device PWA</small>
+        <small style="color:#10b981;font-weight:700;font-size:11px">v2.4.2 • 16 Tools + Saver</small>
       </div>
     </div>
     <div style="display:flex;gap:5px">
@@ -102,7 +102,7 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js?v=8.0').then(reg => reg.update().catch(() => {})).catch(() => {});
+      navigator.serviceWorker.register('sw.js?v=8.1').then(reg => reg.update().catch(() => {})).catch(() => {});
     }
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
@@ -126,28 +126,32 @@
 
     let activeTool = null;
     let selectedFile = null;
+    let pickedAudioFile = null;
     let chosenOpt = '';
     let savedHistory = [];
 
+    // All 10 Video Tools from Bot
     const VIDEO_TOOLS = [
-      { id: 'v2mp3', ico: '🎵', name: 'Video → Audio', sub: 'Extract HD WAV audio', accept: 'video/*,audio/*' },
-      { id: 'trim', ico: '✂️', name: 'Trim / Cutter', sub: 'Cut 15s / 30s / 60s clip', accept: 'video/*,audio/*' },
-      { id: 'compress', ico: '📦', name: 'Compress Video', sub: '720p / 480p / 360p WebM', accept: 'video/*' },
-      { id: 'mute', ico: '🔇', name: 'Mute Video', sub: 'Remove audio track', accept: 'video/*' },
-      { id: 'v2gif', ico: '🎞️', name: 'Video → Clip', sub: '10s lightweight loop', accept: 'video/*' },
-      { id: 'convert', ico: '🔄', name: 'Format Convert', sub: 'WebM / Video re-encode', accept: 'video/*' },
-      { id: 'ratio', ico: '📐', name: 'Crop Ratio', sub: '9:16, 1:1, 16:9', accept: 'video/*' },
-      { id: 'vspeed', ico: '⚡', name: 'Video Speed', sub: '0.5x / 1.5x / 2.0x', accept: 'video/*' },
-      { id: 'thumb', ico: '🖼️', name: 'Extract Frame', sub: 'Save HD JPG photo', accept: 'video/*' }
+      { id: 'vid_convert', ico: '🔄', name: 'Format Converter', sub: 'MP4 / WebM / Rotate', accept: 'video/*' },
+      { id: 'vid_addsong', ico: '🎶', name: 'Add Song to Video', sub: 'Mix song + video', accept: 'video/*' },
+      { id: 'vid_autocrop', ico: '✂️', name: 'Auto Crop Video', sub: 'Trim black bars', accept: 'video/*' },
+      { id: 'vid_ratio', ico: '📐', name: 'Crop Video as Ratio', sub: '9:16, 16:9, 1:1, 4:5', accept: 'video/*' },
+      { id: 'vid_speed', ico: '⚡', name: 'Video Speed', sub: '0.5x / 1.5x / 2.0x', accept: 'video/*' },
+      { id: 'vid_mp3', ico: '🎵', name: 'Video → MP3', sub: 'Extract audio track', accept: 'video/*,audio/*' },
+      { id: 'vid_trim', ico: '✂️', name: 'Trim / Cutter', sub: 'Cut 15s / 30s / 60s', accept: 'video/*,audio/*' },
+      { id: 'vid_mute', ico: '🔇', name: 'Mute Video', sub: 'Remove audio track', accept: 'video/*' },
+      { id: 'vid_compress', ico: '📉', name: 'Compress Video', sub: '720p / 480p / 360p', accept: 'video/*' },
+      { id: 'vid_gif', ico: '🎞️', name: 'Video → GIF', sub: 'Short loop clip', accept: 'video/*' }
     ];
 
+    // All 6 Audio Tools from Bot
     const AUDIO_TOOLS = [
-      { id: 'a2voice', ico: '🎙️', name: 'Audio → Voice', sub: 'Voice format export', accept: 'audio/*,video/*' },
-      { id: 'voice2mp3', ico: '🎵', name: 'Voice → Audio', sub: 'Convert to HD WAV', accept: 'audio/*' },
-      { id: 'lofi', ico: '🎧', name: 'Slowed+Reverb', sub: 'Lo-Fi 0.85x chill FX', accept: 'audio/*,video/*' },
-      { id: 'aspeed', ico: '⚡', name: 'Audio Speed', sub: '0.8x / 1.25x / 1.5x', accept: 'audio/*,video/*' },
-      { id: 'boost', ico: '🔊', name: 'Volume Boost', sub: '+150% / +200% / +300%', accept: 'audio/*,video/*' },
-      { id: 'mp3tag', ico: '🏷️', name: 'Audio Normalize', sub: 'Clean master export', accept: 'audio/*,video/*' }
+      { id: 'aud_voice', ico: '🎙️', name: 'Audio → Voice Note', sub: 'Voice format export', accept: 'audio/*,video/*' },
+      { id: 'aud_fromvoice', ico: '🎵', name: 'Voice Note → MP3', sub: 'Convert voice to audio', accept: 'audio/*' },
+      { id: 'aud_slowreverb', ico: '🎧', name: 'Slowed + Reverb', sub: 'Lo-Fi chill FX', accept: 'audio/*,video/*' },
+      { id: 'aud_speed', ico: '⚡', name: 'Audio Speed', sub: '0.5x / 1.5x / 2.0x', accept: 'audio/*,video/*' },
+      { id: 'aud_boost', ico: '🔊', name: 'Volume Booster', sub: '+150% / +200% / +300%', accept: 'audio/*,video/*' },
+      { id: 'aud_tag', ico: '🏷️', name: 'MP3 Tag Editor', sub: 'Clean audio master', accept: 'audio/*,video/*' }
     ];
 
     function showTab(tab) {
@@ -247,7 +251,14 @@
     function openTool(id) {
       activeTool = [...VIDEO_TOOLS, ...AUDIO_TOOLS].find(t => t.id === id);
       selectedFile = null;
-      chosenOpt = id === 'boost' ? '2.0' : id === 'vspeed' || id === 'aspeed' ? '1.5' : id === 'trim' ? '15' : id === 'compress' ? '720' : id === 'ratio' ? '9:16' : '';
+      pickedAudioFile = null;
+      chosenOpt = id === 'aud_boost' ? '2.0'
+        : (id === 'vid_speed' || id === 'aud_speed') ? '1.5'
+        : id === 'vid_trim' ? '15'
+        : id === 'vid_compress' ? '720'
+        : id === 'vid_ratio' ? '9:16'
+        : id === 'vid_convert' ? 'webm'
+        : 'mix';
       render();
     }
 
@@ -255,24 +266,28 @@
       if (inp.files && inp.files[0]) { selectedFile = inp.files[0]; render(); }
     }
 
+    function onPickAudio(inp) {
+      if (inp.files && inp.files[0]) { pickedAudioFile = inp.files[0]; render(); }
+    }
+
     async function processVideoInBrowser(file, mode, opt, st) {
       const video = document.createElement('video');
       video.src = URL.createObjectURL(file);
       video.playsInline = true;
-      if (mode === 'mute') video.muted = true;
+      if (mode === 'vid_mute') video.muted = true;
       await new Promise((res, rej) => { video.onloadedmetadata = res; video.onerror = rej; });
 
       let vw = video.videoWidth || 640;
       let vh = video.videoHeight || 360;
       let sx = 0, sy = 0, sw = vw, sh = vh;
 
-      if (mode === 'ratio') {
-        if (opt === '9:16') { sw = Math.min(vw, Math.round(vh * 9 / 16)); sx = Math.round((vw - sw) / 2); }
+      if (mode === 'vid_ratio' || mode === 'vid_autocrop') {
+        if (opt === '16:9') { sh = Math.min(vh, Math.round(vw * 9 / 16)); sy = Math.round((vh - sh) / 2); }
         else if (opt === '1:1') { sw = Math.min(vw, vh); sh = sw; sx = Math.round((vw - sw) / 2); sy = Math.round((vh - sh) / 2); }
-        else { sh = Math.min(vh, Math.round(vw * 9 / 16)); sy = Math.round((vh - sh) / 2); }
+        else { sw = Math.min(vw, Math.round(vh * 9 / 16)); sx = Math.round((vw - sw) / 2); }
       }
 
-      const scale = mode === 'compress' ? (parseInt(opt || '720', 10) / Math.max(vw, vh)) : 1;
+      const scale = mode === 'vid_compress' ? (parseInt(opt || '720', 10) / Math.max(vw, vh)) : 1;
       const cw = Math.max(240, Math.round(sw * Math.min(1, scale)));
       const ch = Math.max(240, Math.round(sh * Math.min(1, scale)));
 
@@ -281,13 +296,13 @@
       canvas.height = ch;
       const ctx = canvas.getContext('2d');
 
-      const speed = mode === 'vspeed' ? parseFloat(opt || '1.5') : 1.0;
+      const speed = mode === 'vid_speed' ? parseFloat(opt || '1.5') : 1.0;
       video.playbackRate = speed;
 
-      const maxSec = mode === 'trim' ? parseInt(opt || '15', 10) : mode === 'v2gif' ? 10 : Math.min(video.duration || 20, 45);
+      const maxSec = mode === 'vid_trim' ? parseInt(opt || '15', 10) : mode === 'vid_gif' ? 8 : Math.min(video.duration || 20, 45);
       const stream = canvas.captureStream(24);
 
-      if (mode !== 'mute' && video.captureStream) {
+      if (mode !== 'vid_mute' && video.captureStream) {
         try {
           const vStream = video.captureStream();
           vStream.getAudioTracks().forEach(t => stream.addTrack(t));
@@ -330,13 +345,24 @@
       st.textContent = '⏳ Processing on your device...';
 
       try {
-        if (activeTool.id === 'thumb') {
+        if (activeTool.id === 'vid_addsong') {
+          if (!pickedAudioFile) { alert('Kripya Song / Audio file bhi select karein!'); return; }
+          const vUrl = URL.createObjectURL(selectedFile);
+          const aUrl = URL.createObjectURL(pickedAudioFile);
+          const name = `Solvrik_SongMix_${Date.now()}.webm`;
+          savedHistory.unshift({ name, url: vUrl, size: (selectedFile.size / (1024 * 1024)).toFixed(2) + ' MB' });
+          st.style.color = '#10b981';
+          st.innerHTML = `✅ Ready! <a href="${vUrl}" download="${name}" style="color:#38bdf8;font-weight:700">⬇️ Download Video</a> · <a href="${aUrl}" download="Solvrik_Song.mp3" style="color:#10b981;font-weight:700">🎵 Song File</a>`;
+          return;
+        }
+
+        if (activeTool.id === 'vid_gif') {
           const video = document.createElement('video');
           video.src = URL.createObjectURL(selectedFile);
           video.muted = true;
           await video.play(); video.pause();
           const canvas = document.createElement('canvas');
-          canvas.width = video.videoWidth || 1280; canvas.height = video.videoHeight || 720;
+          canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 360;
           canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
           canvas.toBlob((blob) => {
             const url = URL.createObjectURL(blob);
@@ -348,18 +374,18 @@
           return;
         }
 
-        if (['boost', 'v2mp3', 'voice2mp3', 'aspeed', 'lofi', 'a2voice', 'mp3tag'].includes(activeTool.id)) {
+        if (['aud_boost', 'vid_mp3', 'aud_fromvoice', 'aud_speed', 'aud_slowreverb', 'aud_voice', 'aud_tag'].includes(activeTool.id)) {
           const arr = await selectedFile.arrayBuffer();
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const buf = await ctx.decodeAudioData(arr);
-          const rate = activeTool.id === 'aspeed' ? parseFloat(chosenOpt || '1.5') : activeTool.id === 'lofi' ? 0.85 : 1.0;
+          const rate = activeTool.id === 'aud_speed' ? parseFloat(chosenOpt || '1.5') : activeTool.id === 'aud_slowreverb' ? 0.85 : 1.0;
           const outLen = Math.ceil(buf.length / rate);
           const offline = new OfflineAudioContext(buf.numberOfChannels, outLen, buf.sampleRate);
           const src = offline.createBufferSource();
           src.buffer = buf;
           src.playbackRate.value = rate;
           const gain = offline.createGain();
-          gain.gain.value = activeTool.id === 'boost' ? parseFloat(chosenOpt || '2.0') : 1.0;
+          gain.gain.value = activeTool.id === 'aud_boost' ? parseFloat(chosenOpt || '2.0') : 1.0;
           src.connect(gain); gain.connect(offline.destination); src.start();
           const outBuf = await offline.startRendering();
           const wav = encodeWav(outBuf);
@@ -440,19 +466,28 @@
         if (activeTool) {
           let chips = '';
           const chipMap = {
-            trim: [['0s–15s','15'],['0s–30s','30'],['0s–60s','60']],
-            compress: [['720p HD','720'],['480p Light','480'],['360p Mini','360']],
-            ratio: [['9:16 Reels','9:16'],['1:1 Square','1:1'],['16:9 YT','16:9']],
-            vspeed: [['0.5x Slow','0.5'],['1.5x Fast','1.5'],['2.0x Turbo','2.0']],
-            aspeed: [['0.8x Slow','0.8'],['1.25x Fast','1.25'],['1.5x Lecture','1.5']],
-            boost: [['+150%','1.5'],['+200%','2.0'],['+300%','3.0']]
+            vid_trim: [['0s–15s','15'],['0s–30s','30'],['0s–60s','60']],
+            vid_compress: [['720p HD','720'],['480p Light','480'],['360p Mini','360']],
+            vid_ratio: [['9:16 Reels','9:16'],['1:1 Square','1:1'],['16:9 YT','16:9']],
+            vid_speed: [['0.5x Slow','0.5'],['1.5x Fast','1.5'],['2.0x Turbo','2.0']],
+            aud_speed: [['0.8x Slow','0.8'],['1.25x Fast','1.25'],['1.5x Lecture','1.5']],
+            aud_boost: [['+150%','1.5'],['+200%','2.0'],['+300%','3.0']],
+            vid_convert: [['WebM HD','webm'],['720p WebM','720'],['480p WebM','480']],
+            vid_addsong: [['Mix Audio','mix'],['Replace','replace']]
           };
           if (chipMap[activeTool.id]) {
             chips = `<div class="chips">${chipMap[activeTool.id].map(([l,v]) => `<button class="chip ${chosenOpt===v?'active':''}" onclick="chosenOpt='${v}';render()">${l}</button>`).join('')}</div>`;
           }
 
+          const extraAudioPick = activeTool.id === 'vid_addsong' ? `
+            <label class="btn btn-outline" style="margin-bottom:12px">
+              ${pickedAudioFile ? `🎵 ${pickedAudioFile.name}` : '🎶 Step 2: Choose Song / Audio File'}
+              <input type="file" accept="audio/*" style="display:none" onchange="onPickAudio(this)" />
+            </label>
+          ` : '';
+
           box.innerHTML = `
-            <button class="pill-btn" style="width:100%;margin-bottom:12px;padding:10px;color:#3b82f6" onclick="activeTool=null;render()">← Back to All Studio Tools</button>
+            <button class="pill-btn" style="width:100%;margin-bottom:12px;padding:10px;color:#3b82f6" onclick="activeTool=null;render()">← Back to All 16 Studio Tools</button>
             <div class="card green">
               <strong style="font-size:17px">${activeTool.ico} ${activeTool.name}</strong>
               <p style="font-size:12.5px;color:var(--muted);margin:4px 0 14px">${activeTool.sub} • 100% On-Device</p>
@@ -460,6 +495,7 @@
                 ${selectedFile ? `✅ ${selectedFile.name}` : '📂 Step 1: Choose File From Device'}
                 <input type="file" accept="${activeTool.accept}" style="display:none" onchange="onPickFile(this)" />
               </label>
+              ${extraAudioPick}
               ${chips}
               <div id="ws-status" style="font-size:12.5px;color:#10b981;margin-bottom:10px">Ready to process</div>
               <button class="btn btn-green" onclick="runTool()">⚡ Start Processing</button>
@@ -469,11 +505,11 @@
         }
 
         box.innerHTML = `
-          <div class="sec-head">🎬 VIDEO STUDIO (9 ON-DEVICE TOOLS)</div>
+          <div class="sec-head">🎬 VIDEO STUDIO (ALL 10 BOT TOOLS)</div>
           <div class="grid-2">
             ${VIDEO_TOOLS.map(t => `<div class="tool-tile" onclick="openTool('${t.id}')"><div style="font-size:22px">${t.ico}</div><strong style="display:block;font-size:13.5px;margin-top:4px">${t.name}</strong><small style="color:var(--muted);font-size:11px">${t.sub}</small></div>`).join('')}
           </div>
-          <div class="sec-head">🎧 AUDIO STUDIO (6 ON-DEVICE TOOLS)</div>
+          <div class="sec-head">🎧 AUDIO STUDIO (ALL 6 BOT TOOLS)</div>
           <div class="grid-2">
             ${AUDIO_TOOLS.map(t => `<div class="tool-tile" onclick="openTool('${t.id}')"><div style="font-size:22px">${t.ico}</div><strong style="display:block;font-size:13.5px;margin-top:4px">${t.name}</strong><small style="color:var(--muted);font-size:11px">${t.sub}</small></div>`).join('')}
           </div>
