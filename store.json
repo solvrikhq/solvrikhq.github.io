@@ -1,6 +1,6 @@
 {
   "storeVersionName": "8.2 PWA",
-  "announcement": "🚀 Solvrik Media v2.4.3 Update Live — Full 16 Tools + All Sub-Options + Instant Auto-Update!",
+  "announcement": "🚀 Solvrik Media v2.4.3 Update Live — Full 16 Tools + Inner Options + Auto-Update Ready!",
   "apps": [
     {
       "id": "media",
@@ -9,7 +9,7 @@
       "versionName": "2.4.3",
       "size": "~36 MB",
       "category": "Video & Audio Studio",
-      "desc": "YouTube, Shorts & Reels downloader + All 16 Video & Audio Studio tools with full sub-options.",
+      "desc": "YouTube, Shorts & Reels saver + All 16 Video & Audio Studio tools with full inner options.",
       "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
       "pwaUrl": "media.html",
       "botUser": "SolvrikMediaBot",
