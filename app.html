@@ -128,14 +128,15 @@
   </nav>
 
   <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js?v=8.0').then(reg => reg.update().catch(() => {})).catch(() => {});
+    }
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
-    function openTg(user, text) {
+    function openTg(user) {
       const clean = user.replace(/^@/, '');
-      const q = text ? `&text=${encodeURIComponent(text)}` : '';
-      window.location.href = `tg://resolve?domain=${clean}${q}`;
+      window.location.href = `tg://resolve?domain=${clean}`;
       setTimeout(() => { if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener'); }, 900);
     }
 
@@ -158,10 +159,10 @@
       window.location.href = url;
     }
 
-    // Silent Admin-Only Telemetry (Hidden from public UI)
+    // Silent Admin-Only Telemetry
     const uid = localStorage.getItem('solvrik_uid') || ('u_' + Math.random().toString(36).slice(2, 11));
     localStorage.setItem('solvrik_uid', uid);
-    fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=store_visit&ver=7.5&uid=${uid}`).catch(() => {});
+    fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=store_visit&ver=8.0&uid=${uid}`).catch(() => {});
 
     // Auto-Check Live Updates from store.json
     let liveMediaVer = '2.4.1';
@@ -224,7 +225,7 @@
 
         if (plat === 'android') {
           platformHtml = `
-            <div class="guide-strip">🤖 <strong>Android Platform:</strong> Direct <strong>.APK</strong> files download karein ya <strong>Full PWA Apps</strong> ko Chrome se Home Screen par install karein.</div>
+            <div class="guide-strip">🤖 <strong>Android Platform:</strong> Direct <strong>Solvrik Media APK</strong> download karein ya <strong>Media PWA</strong> ko Chrome se Home Screen par install karein.</div>
 
             <div class="sec-head">📱 NATIVE ANDROID APKS (.APK)</div>
             <div class="card live">
@@ -232,7 +233,7 @@
                 <div class="app-ico">🎬</div>
                 <div><strong>Solvrik Media APK (v${liveMediaVer})</strong><br><small style="color:#10b981;font-weight:700">Live • ~36 MB • Direct Android Installer</small></div>
               </div>
-              <p class="desc">YouTube, Shorts &amp; Reels quality/size saver + 16 hardware FFmpeg Studio tools.</p>
+              <p class="desc">YouTube, Shorts &amp; Reels quality/size saver + 15 hardware FFmpeg Studio tools.</p>
               <button class="btn btn-green" onclick="startApkDownload('Solvrik-Media-v${liveMediaVer}.apk', '${liveMediaApk}')">⬇️ Download Solvrik-Media.apk</button>
             </div>
 
@@ -276,7 +277,7 @@
                 <div class="app-ico">🎬</div>
                 <div><strong>Solvrik Media Studio (iOS PWA)</strong><br><small style="color:#10b981;font-weight:700">Live • Safari Share (⬆️) → Add to Home Screen</small></div>
               </div>
-              <p class="desc">iPhone aur iPad ke liye full app experience — link saver aur 16 studio tools ke saath.</p>
+              <p class="desc">iPhone aur iPad ke liye full app experience — link saver aur 15 studio tools ke saath.</p>
               <a class="btn btn-purple" href="media.html">🍎 Open &amp; Add to iPhone Home Screen</a>
             </div>
 
@@ -353,7 +354,7 @@
         box.innerHTML = `
           <div class="pwa-bar">
             <div>
-              <strong style="font-size:13.5px">📲 Install Solvrik Store App</strong><br />
+              <strong style="font-size:13.5px">📲 Install Solvrik Store PWA</strong><br />
               <small style="color:var(--muted);font-size:11.5px">Add to Home Screen / Dock • Auto-Updates</small>
             </div>
             <button class="btn btn-purple" style="width:auto;padding:8px 13px" onclick="triggerInstall('Solvrik Store')">+ Add App</button>
@@ -402,7 +403,7 @@
           </div>
           <div class="card live">
             <div class="card-top"><div class="app-ico">🎬</div><div><strong>Solvrik Media Bot</strong><br><small style="color:#10b981">@SolvrikMediaBot • Video, Reels &amp; Audio Bot</small></div></div>
-            <p class="desc">YouTube, Shorts, Reels downloader aur fast audio/video tools seedha Telegram par.</p>
+            <p class="desc">Reels/video links aur fast audio/video tools seedha Telegram par.</p>
             <button class="btn btn-teal" onclick="openTg('SolvrikMediaBot')">🚀 Open @SolvrikMediaBot</button>
           </div>
           <div class="card live">
