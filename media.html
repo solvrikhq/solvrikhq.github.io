@@ -37,7 +37,7 @@
       text-decoration: none; cursor: pointer;
     }
     .upd-bar {
-      background: rgba(16, 185, 129, 0.15); border-bottom: 1px solid #10b981;
+      background: rgba(16, 185, 129, 0.16); border-bottom: 1px solid #10b981;
       padding: 8px 14px; font-size: 12px; color: #34d399; display: none;
       align-items: center; justify-content: space-between; gap: 8px;
     }
@@ -143,7 +143,6 @@
       location.reload(true);
     }
 
-    // Auto-check store.json for newer version release
     fetch('store.json?t=' + Date.now()).then(r => r.json()).then(d => {
       const m = (d.apps || []).find(a => a.id === 'media');
       if (m && m.versionName && m.versionName !== CURRENT_VER) {
