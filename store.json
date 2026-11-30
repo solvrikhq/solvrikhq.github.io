@@ -1,6 +1,6 @@
 {
-  "storeVersionName": "6.5 PWA",
-  "announcement": "🚀 Solvrik Store PWA Live — Direct Android APKs + Installable Web Mini Apps (Zero Play Protect Warning)!",
+  "storeVersionName": "7.0 PWA",
+  "announcement": "🚀 Solvrik Store PWA Live — Web • Bot • APK • PWA (Android, iOS, Desktop & Mac Ready)!",
   "apps": [
     {
       "id": "media",
@@ -9,9 +9,10 @@
       "versionName": "2.4.1",
       "size": "~36 MB",
       "category": "Video & Audio Studio",
-      "desc": "Fast YouTube, Shorts & Reels saver with size/duration preview + 16 On-Device Video & Audio Studio Tools.",
+      "desc": "YouTube, Shorts & Reels saver + 16 On-Device Video & Audio Studio Tools (1-Tap Choice Chips).",
       "apkUrl": "https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk",
       "pwaUrl": "media.html",
+      "botUser": "SolvrikMediaBot",
       "status": "live"
     },
     {
@@ -21,9 +22,10 @@
       "versionName": "4.2 HD",
       "size": "~6 MB",
       "category": "Utilities • 165+ Tools",
-      "desc": "Auto-Crop ID Card Scan, Exact 10KB–5MB Exam Photo Compressor & High-DPI PDF Ink Saver.",
+      "desc": "Exact 20KB–100KB Exam Photo Compressor, Passport Resize & High-DPI PDF Ink Saver.",
       "apkUrl": "",
       "pwaUrl": "studio.html",
+      "botUser": "SolvrikToolsBot",
       "status": "coming_soon"
     },
     {
@@ -31,11 +33,12 @@
       "name": "Solvrik Notes",
       "icon": "📚",
       "versionName": "2.1 Special",
-      "size": "~5 MB",
+      "size": "Bot Live",
       "category": "All-India Study Hub",
-      "desc": "CBSE, 6 State Boards, JEE, NEET, CUET & SSC chapter-wise notes & PYQs library.",
+      "desc": "CBSE, 6 State Boards, JEE, NEET, CUET & SSC chapter-wise notes & PYQs library (Telegram Bot Live).",
       "apkUrl": "",
-      "pwaUrl": "notes.html",
+      "pwaUrl": "",
+      "botUser": "SolvrikNotesBot",
       "status": "coming_soon"
     }
   ]
