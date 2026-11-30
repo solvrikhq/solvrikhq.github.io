@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Solvrik Notes — All-India Study Hub PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#050811" />
+  <style>
+    :root {
+      --bg: #050811; --surface: #090f1c; --card: #121c33;
+      --stroke: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9; --surface: #ffffff; --card: #ffffff;
+        --stroke: #cbd5e1; --text: #0f172a; --muted: #475569;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .topbar {
+      position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; background: var(--surface); border-bottom: 1px solid var(--stroke);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px;
+    }
+    .pill-btn {
+      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--stroke);
+      background: var(--card); color: var(--text); font-size: 12px; font-weight: 700; text-decoration: none;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 15px; padding: 15px; margin-bottom: 12px; }
+    .btn {
+      display: block; width: 100%; padding: 11px; border-radius: 10px;
+      background: #d97706; color: #fff; font-weight: 700; font-size: 13px; text-align: center; text-decoration: none; margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <strong style="font-size:16px">Solvrik Notes Hub 📚</strong><br />
+        <small style="color:#f59e0b;font-weight:700;font-size:11.5px">All-India Boards &amp; Competitive PWA</small>
+      </div>
+    </div>
+    <a class="pill-btn" href="app.html">🏪 Store</a>
+  </div>
+
+  <div class="container">
+    <div class="card" style="border-color:#f59e0b">
+      <strong style="font-size:16px">📖 CBSE &amp; 6 State Boards (Class 9–12)</strong>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px">NCERT Chapter-wise Notes, Formula Sheets &amp; PYQs — CBSE, UP, Bihar, MP, Rajasthan, Haryana &amp; Maharashtra Boards.</p>
+      <a class="btn" href="https://t.me/SolvrikNotesBot?start=boards">🤖 Access Board Notes</a>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:16px">🎯 JEE, NEET, CUET, NDA &amp; SSC</strong>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px">Short revision notes, mind-maps aur previous year papers free mein download karein.</p>
+      <a class="btn" style="background:#2563eb" href="https://t.me/SolvrikNotesBot?start=exams">🚀 Open Competitive Library</a>
+    </div>
+  </div>
+</body>
+</html>
