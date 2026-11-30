@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik Store — Apps, PWAs &amp; Bots Hub</title>
+  <title>Solvrik Store — Apps, PWAs, Mini Apps &amp; Bots Hub</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#050811" />
   <style>
@@ -36,21 +36,29 @@
       padding: 8px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--stroke);
       color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
     }
-    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .banner {
+      background: #102347; color: #93c5fd; font-size: 11.5px;
+      text-align: center; padding: 7px 12px; display: none;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
     .pwa-bar {
       background: linear-gradient(135deg, rgba(37,99,235,0.16), rgba(16,185,129,0.16));
       border: 1px solid #10b981; border-radius: 14px; padding: 12px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
     }
+    .dl-toast {
+      background: rgba(16, 185, 129, 0.16); border: 1px solid #10b981; border-radius: 13px;
+      padding: 12px 14px; margin-bottom: 12px; display: none;
+    }
     .plat-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       background: var(--surface); padding: 5px; border-radius: 12px; border: 1px solid var(--stroke); margin-bottom: 10px;
     }
-    .plat-chip { border: none; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .plat-chip { border: none; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .plat-chip.active { background: var(--blue); color: #fff; }
     .guide-strip {
       background: var(--card); border: 1px dashed var(--stroke); border-radius: 11px;
-      padding: 9px 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px;
+      padding: 10px 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.45;
     }
     .sec-head { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; margin: 16px 0 9px; text-transform: uppercase; }
     .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 15px; padding: 14px; margin-bottom: 11px; }
@@ -71,6 +79,7 @@
     .link-row {
       background: var(--card); border: 1px solid var(--stroke); border-radius: 14px;
       padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      text-decoration: none; color: inherit;
     }
     .bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
@@ -87,21 +96,34 @@
       <div class="logo">S</div>
       <div>
         <strong style="font-size:16px">Solvrik Store</strong><br />
-        <small style="color:#10b981;font-weight:700;font-size:11px">Official App, PWA &amp; Bot Hub</small>
+        <small style="color:#10b981;font-weight:700;font-size:11px">Official Hub • v7.2</small>
       </div>
     </div>
     <div style="display:flex;gap:7px">
-      <a class="icon-btn" href="index.html">🌐 About</a>
+      <a class="icon-btn" href="index.html">🌐 Website</a>
+      <button class="icon-btn" onclick="openTg('SolvrikHQ')">📢 Channel</button>
       <button class="icon-btn" onclick="shareStore()">📤</button>
     </div>
   </div>
 
-  <div class="container" id="store-body"></div>
+  <div id="ann-banner" class="banner"></div>
+
+  <div class="container">
+    <div id="dl-helper" class="dl-toast">
+      <strong style="font-size:13.5px;color:#10b981" id="dl-helper-title">⬇️ Downloading Solvrik-Media.apk...</strong>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 8px">
+        Browser ke top-right <strong>Downloads (↓)</strong> ya notification bar mein file complete hote hi <strong>Open / Install</strong> par tap karein.
+      </p>
+      <button class="btn btn-green" style="padding:8px" onclick="document.getElementById('dl-helper').style.display='none'">✅ Got It</button>
+    </div>
+
+    <div id="store-body"></div>
+  </div>
 
   <nav class="bottom-bar">
     <button class="tab-btn active" id="tb-apps" onclick="setTab('apps')">📱 Apps &amp; PWAs</button>
+    <button class="tab-btn" id="tb-mini" onclick="setTab('mini')">⚡ Mini Apps</button>
     <button class="tab-btn" id="tb-bots" onclick="setTab('bots')">🤖 Bots</button>
-    <button class="tab-btn" id="tb-web" onclick="setTab('web')">⚡ Web Tools</button>
     <button class="tab-btn" id="tb-menu" onclick="setTab('menu')">👤 Menu</button>
   </nav>
 
@@ -118,32 +140,62 @@
 
     function triggerInstall(name) {
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      else alert(`📲 Install ${name} on Home Screen:\n\n• Android (Chrome): Top-right (⋮) → "Add to Home Screen"\n• iOS (Safari): Bottom Share (⬆️) → "Add to Home Screen"\n• Desktop / Mac (Chrome/Edge): Address bar right icon (⊕)`);
+      else alert(`📲 Install ${name} on Home Screen:\n\n• Android (Chrome): Top-right (⋮) → "Add to Home Screen"\n• iOS (Safari): Bottom Share (⬆️) → "Add to Home Screen"\n• Windows / Mac (Chrome/Edge): Address bar right icon (⊕)`);
     }
 
     function shareStore() {
-      const txt = '🚀 Solvrik Store — Apps, PWAs & Bots Hub:\nhttps://solvrikhq.github.io/app.html';
+      const txt = '🚀 Solvrik Store — Official Apps, PWAs, Mini Apps & Bots:\nhttps://solvrikhq.github.io/app.html';
       if (navigator.share) navigator.share({ title: 'Solvrik Store', text: txt, url: 'https://solvrikhq.github.io/app.html' }).catch(() => {});
       else { navigator.clipboard?.writeText(txt); alert('✅ Store link copied!'); }
     }
 
-    // Track Unique Visitor & Pre-Registrations
+    function startApkDownload(appName, url) {
+      const box = document.getElementById('dl-helper');
+      document.getElementById('dl-helper-title').textContent = `⬇️ Downloading ${appName}...`;
+      box.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.location.href = url;
+    }
+
+    // Visitor & Pre-Registration Telemetry
     const uid = localStorage.getItem('solvrik_uid') || ('u_' + Math.random().toString(36).slice(2, 11));
     localStorage.setItem('solvrik_uid', uid);
     const visits = parseInt(localStorage.getItem('solvrik_visits') || '0', 10) + 1;
     localStorage.setItem('solvrik_visits', String(visits));
-    fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=store_pwa&ver=7.1&uid=${uid}`).catch(() => {});
+    fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=store_pwa&ver=7.2&uid=${uid}`).catch(() => {});
+
+    // Auto-Check Live Store Updates from store.json
+    let liveMediaVer = '2.4.1';
+    let liveMediaApk = 'https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk';
+    fetch('store.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      if (d.announcement) {
+        const b = document.getElementById('ann-banner');
+        b.textContent = d.announcement;
+        b.style.display = 'block';
+      }
+      const m = (d.apps || []).find(a => a.id === 'media');
+      if (m) {
+        liveMediaVer = m.versionName || liveMediaVer;
+        liveMediaApk = m.apkUrl || liveMediaApk;
+        const lastSeenVer = localStorage.getItem('solvrik_seen_media_ver');
+        if (lastSeenVer && lastSeenVer !== liveMediaVer) {
+          alert(`🚀 Solvrik Media Update Available (v${liveMediaVer})!\n\nNaya update live ho gaya hai. Store se direct download karein.`);
+        }
+        localStorage.setItem('solvrik_seen_media_ver', liveMediaVer);
+      }
+      render();
+    }).catch(() => {});
 
     function togglePreReg(key, label) {
       const fullKey = 'solvrik_prereg_' + key;
       const isDone = localStorage.getItem(fullKey) === '1';
       if (isDone) {
         localStorage.removeItem(fullKey);
-        alert(`Pre-registration cancelled for ${label}.`);
+        alert(`Pre-registration removed for ${label}.`);
       } else {
         localStorage.setItem(fullKey, '1');
         fetch(`https://solvrik-core.onrender.com/api/telemetry/ping?app=prereg_${key}&ver=1.0&uid=${uid}`).catch(() => {});
-        alert(`🔔 Pre-Registered for ${label}! Launch hote hi aapko sabse pehle update milega.`);
+        alert(`🔔 Pre-Registered for ${label}! Launch hote hi aapko update milega.`);
       }
       render();
     }
@@ -162,22 +214,148 @@
       const box = document.getElementById('store-body');
 
       if (currentTab === 'apps') {
-        const guide = plat === 'android'
-          ? '🤖 <strong>Android:</strong> Solvrik Media ka direct APK download karein ya Media PWA ko Home Screen par add karein.'
-          : plat === 'ios'
-            ? '🍎 <strong>iOS (iPhone / iPad):</strong> Safari mein Solvrik Media PWA kholein → Share (⬆️) → <em>Add to Home Screen</em>.'
-            : '💻 <strong>Desktop / Mac:</strong> Chrome/Edge mein Solvrik Media PWA kholein → Address bar ke right mein <em>Install App (⊕)</em> dabayein.';
-
         const prToolApk = localStorage.getItem('solvrik_prereg_toolbox_apk') === '1';
         const prNotesApk = localStorage.getItem('solvrik_prereg_notes_apk') === '1';
         const prToolPwa = localStorage.getItem('solvrik_prereg_toolbox_pwa') === '1';
         const prNotesPwa = localStorage.getItem('solvrik_prereg_notes_pwa') === '1';
+        const prWin = localStorage.getItem('solvrik_prereg_win_exe') === '1';
+        const prMac = localStorage.getItem('solvrik_prereg_mac_dmg') === '1';
+
+        let platformHtml = '';
+
+        if (plat === 'android') {
+          platformHtml = `
+            <div class="guide-strip">🤖 <strong>Android Platform:</strong> Direct <strong>.APK</strong> files download karein ya <strong>Full PWA Apps</strong> ko Chrome se Home Screen par install karein.</div>
+
+            <div class="sec-head">📱 NATIVE ANDROID APKS (.APK)</div>
+            <div class="card live">
+              <div class="card-top">
+                <div class="app-ico">🎬</div>
+                <div><strong>Solvrik Media APK (v${liveMediaVer})</strong><br><small style="color:#10b981;font-weight:700">Live • ~36 MB • Direct Android Installer</small></div>
+              </div>
+              <p class="desc">YouTube, Shorts &amp; Reels quality/size saver + 16 hardware FFmpeg Studio tools.</p>
+              <button class="btn btn-green" onclick="startApkDownload('Solvrik-Media-v${liveMediaVer}.apk', '${liveMediaApk}')">⬇️ Download Solvrik-Media.apk</button>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="app-ico">🧰</div>
+                <div><strong>Solvrik ToolBox APK</strong><br><small style="color:#f59e0b;font-weight:700">Coming Soon • 165+ Offline &amp; Cloud Tools</small></div>
+              </div>
+              <button class="btn btn-pre ${prToolApk?'done':''}" style="margin-top:10px" onclick="togglePreReg('toolbox_apk', 'Solvrik ToolBox APK')">
+                ${prToolApk ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="app-ico">📚</div>
+                <div><strong>Solvrik Notes APK</strong><br><small style="color:#f59e0b;font-weight:700">Coming Soon • All-India Boards &amp; JEE/NEET</small></div>
+              </div>
+              <button class="btn btn-pre ${prNotesApk?'done':''}" style="margin-top:10px" onclick="togglePreReg('notes_apk', 'Solvrik Notes APK')">
+                ${prNotesApk ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
+              </button>
+            </div>
+
+            <div class="sec-head">📲 INSTALLABLE ANDROID PWAS</div>
+            <div class="card live">
+              <div class="card-top">
+                <div class="app-ico">🎬</div>
+                <div><strong>Solvrik Media Studio PWA</strong><br><small style="color:#10b981;font-weight:700">Live • Zero Play Protect Warning</small></div>
+              </div>
+              <p class="desc">Full phone app UI — browser mein khol kar Home Screen par add karein.</p>
+              <a class="btn btn-purple" href="media.html">🚀 Launch &amp; Install Media PWA</a>
+            </div>
+          `;
+        } else if (plat === 'ios') {
+          platformHtml = `
+            <div class="guide-strip">🍎 <strong>iOS (iPhone &amp; iPad):</strong> Apple iOS par <code>.apk</code> files nahi chalti — isliye iOS ke liye hamare <strong>Native Safari PWAs</strong> aur <strong>Telegram Bots</strong> 100% optimized hain!</div>
+
+            <div class="sec-head">📲 IOS NATIVE WEB APPS (SAFARI HOME SCREEN)</div>
+            <div class="card live">
+              <div class="card-top">
+                <div class="app-ico">🎬</div>
+                <div><strong>Solvrik Media Studio (iOS PWA)</strong><br><small style="color:#10b981;font-weight:700">Live • Safari Share (⬆️) → Add to Home Screen</small></div>
+              </div>
+              <p class="desc">iPhone aur iPad ke liye full app experience — link saver aur 16 studio tools ke saath.</p>
+              <a class="btn btn-purple" href="media.html">🍎 Open &amp; Add to iPhone Home Screen</a>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="app-ico">🧰</div>
+                <div><strong>Solvrik ToolBox (iOS PWA)</strong><br><small style="color:#f59e0b;font-weight:700">Coming Soon • Tab tak Web Mini App / Bot use karein</small></div>
+              </div>
+              <button class="btn btn-pre ${prToolPwa?'done':''}" style="margin-top:10px" onclick="togglePreReg('toolbox_pwa', 'Solvrik ToolBox iOS PWA')">
+                ${prToolPwa ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="app-ico">📚</div>
+                <div><strong>Solvrik Notes (iOS PWA)</strong><br><small style="color:#f59e0b;font-weight:700">Coming Soon • Abhi @SolvrikNotesBot Live Hai</small></div>
+              </div>
+              <button class="btn btn-pre ${prNotesPwa?'done':''}" style="margin-top:10px" onclick="togglePreReg('notes_pwa', 'Solvrik Notes iOS PWA')">
+                ${prNotesPwa ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
+              </button>
+            </div>
+          `;
+        } else if (plat === 'windows') {
+          platformHtml = `
+            <div class="guide-strip">🪟 <strong>Windows PC:</strong> Chrome ya Edge browser mein <strong>Desktop PWA</strong> khol kar address bar ke <strong>Install (⊕)</strong> button se seedha Windows App banayein.</div>
+
+            <div class="sec-head">💻 WINDOWS DESKTOP PWAS &amp; INSTALLERS</div>
+            <div class="card live">
+              <div class="card-top">
+                <div class="app-ico">🎬</div>
+                <div><strong>Solvrik Media Studio (Windows App)</strong><br><small style="color:#10b981;font-weight:700">Live • Install via Chrome / Edge (⊕)</small></div>
+              </div>
+              <p class="desc">Windows 10/11 par standalone desktop window mein chalayein.</p>
+              <a class="btn btn-purple" href="media.html">🪟 Launch Windows Desktop App</a>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="app-ico">📦</div>
+                <div><strong>Solvrik Desktop Suite (.EXE Installer)</strong><br><small style="color:#f59e0b;font-weight:700">Windows 64-bit .exe • Coming Soon</small></div>
+              </div>
+              <button class="btn btn-pre ${prWin?'done':''}" style="margin-top:10px" onclick="togglePreReg('win_exe', 'Solvrik Windows .EXE')">
+                ${prWin ? '🔔 Pre-Registered for Windows .EXE' : '⏳ Windows .EXE Coming Soon • Pre-Register'}
+              </button>
+            </div>
+          `;
+        } else {
+          platformHtml = `
+            <div class="guide-strip">🍏 <strong>macOS (MacBook / iMac):</strong> Safari mein <em>File → Add to Dock</em> ya Chrome mein <em>Install App (⊕)</em> se Mac app banayein.</div>
+
+            <div class="sec-head">🍏 MACOS DESKTOP APPS &amp; INSTALLERS</div>
+            <div class="card live">
+              <div class="card-top">
+                <div class="app-ico">🎬</div>
+                <div><strong>Solvrik Media Studio (macOS App)</strong><br><small style="color:#10b981;font-weight:700">Live • Add to Mac Dock</small></div>
+              </div>
+              <p class="desc">Apple Silicon aur Intel Mac par bina kisi extra install ke run karein.</p>
+              <a class="btn btn-purple" href="media.html">🍏 Launch macOS App</a>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="app-ico">💿</div>
+                <div><strong>Solvrik Mac Universal (.DMG)</strong><br><small style="color:#f59e0b;font-weight:700">macOS .dmg Package • Coming Soon</small></div>
+              </div>
+              <button class="btn btn-pre ${prMac?'done':''}" style="margin-top:10px" onclick="togglePreReg('mac_dmg', 'Solvrik Mac .DMG')">
+                ${prMac ? '🔔 Pre-Registered for Mac .DMG' : '⏳ Mac .DMG Coming Soon • Pre-Register'}
+              </button>
+            </div>
+          `;
+        }
 
         box.innerHTML = `
           <div class="pwa-bar">
             <div>
               <strong style="font-size:13.5px">📲 Install Solvrik Store App</strong><br />
-              <small style="color:var(--muted);font-size:11.5px">Add to Home Screen • Zero Play Protect Block</small>
+              <small style="color:var(--muted);font-size:11.5px">Add to Home Screen / Dock • Auto-Updates</small>
             </div>
             <button class="btn btn-purple" style="width:auto;padding:8px 13px" onclick="triggerInstall('Solvrik Store')">+ Add App</button>
           </div>
@@ -185,90 +363,24 @@
           <div class="plat-bar">
             <button class="plat-chip ${plat==='android'?'active':''}" onclick="plat='android';render()">🤖 Android</button>
             <button class="plat-chip ${plat==='ios'?'active':''}" onclick="plat='ios';render()">🍎 iOS</button>
-            <button class="plat-chip ${plat==='desktop'?'active':''}" onclick="plat='desktop';render()">💻 Desktop / Mac</button>
+            <button class="plat-chip ${plat==='windows'?'active':''}" onclick="plat='windows';render()">🪟 Windows</button>
+            <button class="plat-chip ${plat==='mac'?'active':''}" onclick="plat='mac';render()">🍏 Mac</button>
           </div>
-          <div class="guide-strip">${guide}</div>
 
-          <!-- SECTION 1: FULL INSTALLABLE PWA APPS -->
-          <div class="sec-head">📲 FULL PWA APPS (PHONE APP UI • ADD TO HOME SCREEN)</div>
+          ${platformHtml}
+        `;
+      } else if (currentTab === 'mini') {
+        box.innerHTML = `
+          <div class="sec-head">⚡ INSTANT WEB MINI APPS (NO INSTALL NEEDED)</div>
           <div class="card live">
-            <div class="card-top">
-              <div class="app-ico">🎬</div>
-              <div>
-                <strong style="font-size:15.5px">Solvrik Media Studio PWA</strong><br />
-                <small style="color:#10b981;font-weight:700">Live • Full Phone App UI + Link Saver + 16 Studio Tools</small>
-              </div>
-            </div>
-            <p class="desc">Bilkul Android App jaisa full interface — YouTube/Shorts/Reels quality &amp; size fetcher + saare 16 Video &amp; Audio Studio tools.</p>
-            <a class="btn btn-purple" href="media.html">🚀 Launch &amp; Install Solvrik Media PWA</a>
+            <div class="card-top"><div class="app-ico">🎨</div><div><strong>Exam Photo &amp; Doc Web Mini App</strong><br><small style="color:#38bdf8;font-weight:700">Zero-Upload Browser Utility</small></div></div>
+            <p class="desc">Exact 20KB–100KB exam photo compressor, passport size converter, B&amp;W document scan aur instant QR generator.</p>
+            <a class="btn btn-blue" href="studio.html">⚡ Open Photo &amp; Exam Mini App</a>
           </div>
-
-          <div class="card">
-            <div class="card-top">
-              <div class="app-ico">🧰</div>
-              <div>
-                <strong style="font-size:15px">Solvrik ToolBox Full PWA</strong><br />
-                <small style="color:#f59e0b;font-weight:700">Coming Soon • 165+ Offline + Online Utilities</small>
-              </div>
-            </div>
-            <p class="desc">Full native-style PWA build ho raha hai. Tab tak Web Mini App ya Telegram Bot use karein.</p>
-            <button class="btn btn-pre ${prToolPwa?'done':''}" onclick="togglePreReg('toolbox_pwa', 'Solvrik ToolBox PWA')">
-              ${prToolPwa ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
-            </button>
-          </div>
-
-          <div class="card">
-            <div class="card-top">
-              <div class="app-ico">📚</div>
-              <div>
-                <strong style="font-size:15px">Solvrik Notes Full PWA</strong><br />
-                <small style="color:#f59e0b;font-weight:700">Coming Soon • CBSE, State Boards, JEE &amp; NEET</small>
-              </div>
-            </div>
-            <p class="desc">Abhi Notes ka Telegram Bot live hai; full PWA jald launch hoga.</p>
-            <button class="btn btn-pre ${prNotesPwa?'done':''}" onclick="togglePreReg('notes_pwa', 'Solvrik Notes PWA')">
-              ${prNotesPwa ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
-            </button>
-          </div>
-
-          <!-- SECTION 2: NATIVE ANDROID APKS -->
-          <div class="sec-head">📱 NATIVE ANDROID APKS</div>
           <div class="card live">
-            <div class="card-top">
-              <div class="app-ico">🎬</div>
-              <div>
-                <strong style="font-size:15.5px">Solvrik Media APK (v2.4.1)</strong><br />
-                <small style="color:#10b981;font-weight:700">Live • ~36 MB • Direct Download</small>
-              </div>
-            </div>
-            <p class="desc">Hardware FFmpeg + Direct YouTube/Reels Saver + 16 On-Device Studio Tools.</p>
-            <a class="btn btn-green" href="https://github.com/solvrikhq/solvrik-media-app/releases/latest/download/Solvrik-Media.apk">⬇️ Download Solvrik-Media.apk</a>
-          </div>
-
-          <div class="card">
-            <div class="card-top">
-              <div class="app-ico">🧰</div>
-              <div>
-                <strong style="font-size:15px">Solvrik ToolBox Android APK</strong><br />
-                <small style="color:#f59e0b;font-weight:700">Coming Soon • Pre-Register Now</small>
-              </div>
-            </div>
-            <button class="btn btn-pre ${prToolApk?'done':''}" style="margin-top:10px" onclick="togglePreReg('toolbox_apk', 'Solvrik ToolBox APK')">
-              ${prToolApk ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
-            </button>
-          </div>
-
-          <div class="card">
-            <div class="card-top">
-              <div class="app-ico">📚</div>
-              <div>
-                <strong style="font-size:15px">Solvrik Notes Android APK</strong><br />
-                <small style="color:#f59e0b;font-weight:700">Coming Soon • Pre-Register Now</small>
-              </div>
-            </div>
-            <button class="btn btn-pre ${prNotesApk?'done':''}" style="margin-top:10px" onclick="togglePreReg('notes_apk', 'Solvrik Notes APK')">
-              ${prNotesApk ? '🔔 Pre-Registered (Notify On Launch)' : '⏳ Coming Soon • Tap to Pre-Register'}
-            </button>
+            <div class="card-top"><div class="app-ico">🎧</div><div><strong>Quick Audio &amp; Frame Mini Studio</strong><br><small style="color:#10b981;font-weight:700">Client-Side Web Audio Engine</small></div></div>
+            <p class="desc">Browser ke andar hi video se HD frame nikalne aur audio boost/speed badalne ka instant mini app.</p>
+            <a class="btn btn-green" href="media.html">⚡ Open Audio &amp; Frame Mini App</a>
           </div>
         `;
       } else if (currentTab === 'bots') {
@@ -290,40 +402,39 @@
             <button class="btn btn-teal" onclick="openTg('SolvrikNotesBot')">🚀 Open @SolvrikNotesBot</button>
           </div>
         `;
-      } else if (currentTab === 'web') {
-        box.innerHTML = `
-          <div class="sec-head">⚡ INSTANT BROWSER WEB TOOLS</div>
-          <div class="card live">
-            <div class="card-top"><div class="app-ico">🎨</div><div><strong>Photo &amp; Exam Form Web Utility</strong><br><small style="color:#38bdf8">Zero-Upload Browser Tool</small></div></div>
-            <p class="desc">Exact 20KB–100KB exam photo compressor, passport resize, B&amp;W scan aur HD QR generator.</p>
-            <a class="btn btn-blue" href="studio.html">⚡ Open Photo &amp; Exam Web Tool</a>
-          </div>
-        `;
       } else {
-        const preCount = ['toolbox_pwa','notes_pwa','toolbox_apk','notes_apk'].filter(k => localStorage.getItem('solvrik_prereg_' + k) === '1').length;
+        const preCount = ['toolbox_apk','notes_apk','toolbox_pwa','notes_pwa','win_exe','mac_dmg'].filter(k => localStorage.getItem('solvrik_prereg_' + k) === '1').length;
         box.innerHTML = `
-          <div class="sec-head">📊 LIVE STORE STATS &amp; YOUR ACTIVITY</div>
+          <div class="sec-head">📊 LIVE STORE STATS &amp; PRE-REGISTRATIONS</div>
           <div class="card live">
-            <strong style="font-size:15px">Visitor &amp; Pre-Registration Counter</strong>
-            <p class="desc" id="live-stats-txt">
-              • Your Store Visits: <strong>${visits}</strong><br />
-              • Your Active Pre-Registrations: <strong>${preCount} / 4</strong><br />
-              • Device ID: <code>${uid}</code><br />
-              • Status: Synced with Solvrik Cloud Telemetry
+            <strong style="font-size:15px">Store Visits &amp; Registration Tracker</strong>
+            <p class="desc">
+              • Your Store Sessions: <strong>${visits}</strong><br />
+              • Active Pre-Registrations: <strong>${preCount} / 6</strong><br />
+              • Latest Media Version: <strong>v${liveMediaVer}</strong><br />
+              • Visitor ID: <code>${uid}</code>
             </p>
           </div>
 
-          <div class="sec-head">OFFICIAL LINKS</div>
+          <div class="sec-head">OFFICIAL CHANNELS &amp; SOCIALS</div>
+          <a class="link-row" href="index.html">
+            <div><strong>🌐 Solvrik Ki Duniya (Official Website)</strong><br><small style="color:var(--muted)">solvrikhq.github.io</small></div>
+            <strong style="color:#2563eb">↗</strong>
+          </a>
+          <div class="link-row" onclick="openTg('SolvrikHQ')">
+            <div><strong>📢 Telegram Official Channel</strong><br><small style="color:var(--muted)">@SolvrikHQ</small></div>
+            <strong style="color:#2563eb">↗</strong>
+          </div>
           <div class="link-row" onclick="openTg('SolvrikSupportBot')">
             <div><strong>💬 Support Desk</strong><br><small style="color:var(--muted)">@SolvrikSupportBot</small></div>
             <strong style="color:#2563eb">↗</strong>
           </div>
-          <div class="link-row" onclick="openTg('SolvrikHQ')">
-            <div><strong>📢 Official Channel</strong><br><small style="color:var(--muted)">@SolvrikHQ</small></div>
+          <a class="link-row" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
+            <div><strong>📸 Instagram</strong><br><small style="color:var(--muted)">@solvrik.hq</small></div>
             <strong style="color:#2563eb">↗</strong>
-          </div>
-          <a class="link-row" style="text-decoration:none;color:inherit" href="index.html">
-            <div><strong>🌐 Solvrik Ki Duniya (Main Website)</strong><br><small style="color:var(--muted)">solvrikhq.github.io</small></div>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">
+            <div><strong>▶️ YouTube Shorts</strong><br><small style="color:var(--muted)">@SolvrikHQ</small></div>
             <strong style="color:#2563eb">↗</strong>
           </a>
         `;
