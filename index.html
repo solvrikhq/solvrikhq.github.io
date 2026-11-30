@@ -2,409 +2,170 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Solvrik HQ — Solvrik Ki Duniya | Free Privacy-First Tech Ecosystem</title>
-  <meta name="description" content="Solvrik HQ: 100% Free & Zero-Knowledge Tech Ecosystem — 180+ Student Utility Tools, Telegram Bots, Installable PWAs, Web Mini Apps & Android Apps." />
-  <meta name="theme-color" content="#050811" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvrik HQ — 165+ Tools, Media Studio, Telegram Bots &amp; Custom Builds</title>
+  <meta name="description" content="Solvrik HQ (Solvrik) — All-in-one utility, media, study, and automation hub with 165+ tools, Media Studio PWA &amp; APK, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom bot/web/app builds." />
+  <meta name="keywords" content="Solvrik, Solvrik HQ, SolvrikToolsBot, SolvrikMediaBot, SolvrikNotesBot, Media Studio PWA, Exam Photo Compressor, Telegram Bots, Custom Bots" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="Solvrik HQ — Tools, Media Studio &amp; Automation Hub" />
+  <meta property="og:description" content="165+ instant tools, Media Studio, Telegram bots, and custom bot/website/PWA/app development under Solvrik HQ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solvrikhq.github.io/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Solvrik HQ",
+    "alternateName": ["Solvrik", "Solvrik Official"],
+    "url": "https://solvrikhq.github.io/",
+    "description": "Solvrik HQ is a creator and developer utility ecosystem offering 165+ tools, Media Studio, Telegram bots, and custom automation builds.",
+    "sameAs": [
+      "https://www.youtube.com/@SolvrikHQ",
+      "https://www.instagram.com/solvrik.hq/",
+      "https://t.me/SolvrikHQ",
+      "https://github.com/solvrikhq"
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #050811; --topbar: rgba(9, 15, 28, 0.92); --card: rgba(17, 25, 44, 0.88);
-      --stat: rgba(5, 8, 17, 0.68); --border: rgba(148, 163, 184, 0.16);
-      --glow: rgba(59, 130, 246, 0.45); --blue: #2563eb; --cyan: #38bdf8;
-      --emerald: #10b981; --amber: #f59e0b; --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8;
-      --hero: linear-gradient(135deg, rgba(30, 58, 138, 0.52) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(6, 78, 59, 0.42) 100%);
+      --bg: #050811;
+      --surface: #0b1222;
+      --card: #111b33;
+      --stroke: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --blue: #2563eb;
+      --purple: #7c3aed;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f1f5f9; --topbar: rgba(255, 255, 255, 0.94); --card: #ffffff;
-        --stat: #f8fafc; --border: #cbd5e1; --glow: #3b82f6;
-        --blue: #2563eb; --cyan: #0284c7; --emerald: #059669; --amber: #d97706;
-        --text: #0f172a; --sub: #334155; --muted: #475569;
-        --hero: linear-gradient(135deg, #dbeafe 0%, #ffffff 55%, #d1fae5 100%);
-      }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 60px; }
+    .nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 18px; background: var(--surface);
+      border: 1px solid var(--stroke); border-radius: 16px; margin-bottom: 20px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
-    .strip {
-      display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px;
-      background: rgba(16, 185, 129, 0.14); border-bottom: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--emerald); text-align: center;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .shell { max-width: 1100px; margin: 0 auto; padding: 14px 16px 72px; }
-    .topbar {
-      position: sticky; top: 10px; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: var(--topbar); backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-radius: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #10b981);
-      display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px; color: #fff;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff;
     }
-    .top-acts { display: flex; gap: 8px; }
-    .btn-pill {
-      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--stat); color: var(--text); font-size: 12.5px; font-weight: 700;
-      text-decoration: none; cursor: pointer;
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 13px; border-radius: 10px; text-decoration: none;
+      font-size: 13px; font-weight: 700; color: var(--text);
+      background: var(--card); border: 1px solid var(--stroke);
     }
-    .btn-store {
-      padding: 8px 14px; border-radius: 10px; border: none;
-      background: linear-gradient(135deg, #2563eb, #10b981); color: #fff;
-      font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
-    }
+    .pill.primary { background: var(--green); color: #fff; border-color: var(--green); }
     .hero {
-      margin-top: 16px; padding: 28px; border-radius: 22px; background: var(--hero); border: 1px solid var(--glow);
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+      background: linear-gradient(135deg, rgba(37,99,235,0.18), rgba(16,185,129,0.16));
+      border: 1px solid var(--stroke); border-radius: 20px; padding: 26px 20px; margin-bottom: 22px;
     }
-    .tag {
-      display: inline-block; padding: 4px 11px; border-radius: 20px;
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    .hero h1 { font-size: 28px; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 720px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      display: inline-block; padding: 11px 16px; border-radius: 11px;
+      text-decoration: none; font-weight: 700; font-size: 13.5px; color: #fff;
     }
-    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 3.5vw, 36px); line-height: 1.18; margin-top: 10px; }
-    .hero p { color: var(--sub); font-size: 14.5px; margin-top: 10px; }
-    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .cta-main {
-      padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    .btn-green { background: var(--green); }
+    .btn-blue { background: var(--blue); }
+    .btn-purple { background: var(--purple); }
+    .sec-title { font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 22px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--stroke);
+      border-radius: 16px; padding: 16px;
     }
-    .cta-sec {
-      padding: 12px 18px; border-radius: 12px; background: var(--stat); border: 1px solid var(--border);
-      color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer;
-    }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-box { background: var(--stat); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat-box b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: var(--cyan); }
-    .stat-box span { font-size: 12px; color: var(--muted); }
-
-    .sec-hdr {
-      display: flex; justify-content: space-between; align-items: center;
-      margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
-    }
-    .sec-hdr h2 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
-    .sec-hdr span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
-    .card.vip { border-color: rgba(245, 158, 11, 0.45); }
-    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin-bottom: 8px; }
-    .card p { font-size: 13.5px; color: var(--sub); line-height: 1.55; }
-    .badge-vip {
-      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
-      padding: 3px 8px; border-radius: 7px; background: rgba(245, 158, 11, 0.16); color: var(--amber); font-weight: 700; margin-bottom: 8px;
-    }
-    .list { list-style: none; margin-top: 10px; font-size: 13px; color: var(--muted); }
-    .list li { padding: 3px 0; }
-
-    .explore-banner {
-      margin-top: 28px; padding: 26px; border-radius: 22px; text-align: center;
-      background: var(--hero); border: 1px solid var(--emerald);
-    }
-    .explore-banner h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 8px; }
-    .explore-banner p { font-size: 14px; color: var(--sub); max-width: 60ch; margin: 0 auto 16px; }
-
-    .privacy-vault {
-      margin-top: 28px; padding: 20px; border-radius: 20px;
-      background: var(--hero); border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .privacy-vault h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--emerald); margin-bottom: 12px; }
-    .pv-item { background: var(--stat); border: 1px solid var(--border); border-radius: 13px; padding: 14px; }
-    .pv-item b { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 4px; }
-    .pv-item span { font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-    .soc-tile {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: inherit; cursor: pointer;
-    }
-    .soc-tile strong { display: block; font-size: 14px; }
-    .soc-tile span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
-
-    .support-box {
-      margin-top: 26px; background: var(--card); border: 1px solid var(--glow); border-radius: 20px; padding: 22px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
-    }
-    .q-form select, .q-form input {
-      width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--stat);
-      border: 1px solid var(--border); color: var(--text); font-size: 13px; margin-bottom: 9px;
-    }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .card a { color: #38bdf8; text-decoration: none; font-weight: 700; font-size: 13px; }
+    .social-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     footer {
-      margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--stroke);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-      font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      color: var(--muted); font-size: 12.5px;
     }
-    @media (max-width: 860px) {
-      .hero, .grid-2, .grid-3, .support-box { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
+    footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
   </style>
 </head>
 <body>
-  <div class="strip">
-    <span class="dot"></span>
-    <span>SOLVRIK HQ // 100% FREE ACCESS NOW · ZERO-KNOWLEDGE PRIVACY · 4-IN-1 TECH ECOSYSTEM</span>
-  </div>
-
-  <div class="shell">
-    <header class="topbar">
+  <div class="wrap">
+    <header class="nav">
       <div class="brand">
         <div class="logo">S</div>
         <div>
-          <strong style="font-size:16px;font-family:'Space Grotesk',sans-serif">Solvrik HQ</strong><br />
-          <small style="color:var(--emerald);font-weight:700;font-size:11px">Solvrik Ki Duniya</small>
+          <strong>Solvrik HQ</strong><br />
+          <small style="color:#10b981;font-weight:700">Tools • Media Studio • Bots</small>
         </div>
       </div>
-      <div class="top-acts">
-        <button class="btn-pill" onclick="openTg('SolvrikHQ')">📢 Official Channel</button>
-        <a class="btn-store" href="app.html">🏪 Open Solvrik Store</a>
-      </div>
+      <nav class="nav-links">
+        <a class="pill" href="app.html">🏪 Store PWA</a>
+        <a class="pill" href="media.html">🎬 Media PWA</a>
+        <a class="pill" href="studio.html">⚡ Photo Tool</a>
+        <a class="pill primary" href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">💬 Order Custom Build</a>
+      </nav>
     </header>
 
-    <!-- HERO: ABOUT SOLVRIK KI DUNIYA -->
     <section class="hero">
-      <div>
-        <span class="tag">🎁 Free Unlimited Access • Zero Ads</span>
-        <h1>Solvrik Ki Duniya — Smart Utilities, Zero Tracking</h1>
-        <p>
-          Solvrik HQ ek independent, privacy-first software ecosystem hai jise students, creators aur businesses ke kaam ko fast, automated aur ad-free banane ke liye design kiya gaya hai. Abhi sabhi core tools 100% FREE hain!
-        </p>
-        <div class="hero-btns">
-          <a class="cta-main" href="app.html">🏪 Explore Solvrik Store (Apps, PWAs &amp; Bots)</a>
-          <a class="cta-sec" href="#order-services">🛠️ Order Custom Bot / Website / App</a>
-        </div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box"><b>180+</b><span>Free Utility Tools</span></div>
-        <div class="stat-box"><b>0 Bytes</b><span>User Files Stored</span></div>
-        <div class="stat-box"><b>4-in-1</b><span>Web • Bot • APK • PWA</span></div>
-        <div class="stat-box"><b>₹0</b><span>Free Launch Access</span></div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: WHO WE ARE & WHAT WE BUILD -->
-    <div id="story" class="sec-hdr">
-      <h2>About Solvrik HQ · Hum Kaun Hain &amp; Kya Banate Hain</h2>
-      <span>FOUNDER VISION &amp; STACK</span>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>👨‍💻 Founder's Vision &amp; Journey</h3>
-        <p>
-          Aaj ke internet par ek chhoti si PDF compress karne, exam photo resize karne, ya video se audio nikalne ke liye websites ads dikhati hain aur aapki private files apne servers par save karti hain.
-        </p>
-        <p style="margin-top:8px">
-          <strong>Solvrik HQ</strong> isi problem ko khatam karne ke liye banaya gaya — jahan har utility tool ya toh seedha aapke device par locally process hota hai, ya auto-purge workers par run hokar turant delete ho jaata hai.
-        </p>
-      </div>
-      <div class="card">
-        <h3>⚙️ Hamara 4-in-1 Multi-Platform Engine</h3>
-        <p>
-          Ek hi ecosystem ko har device par accessible banane ke liye hum 4 layers mein software build karte hain:
-        </p>
-        <ul class="list">
-          <li>• <strong>Native Android APKs:</strong> Hardware-accelerated FFmpeg &amp; media engines.</li>
-          <li>• <strong>Installable PWAs:</strong> Android, iOS, Windows &amp; Mac par Home Screen apps.</li>
-          <li>• <strong>Browser Web Mini Apps:</strong> Zero-upload instant client-side utilities.</li>
-          <li>• <strong>24×7 Telegram Bots:</strong> Cloud automation &amp; All-India study libraries.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- SECTION 2: CORE PUBLIC ECOSYSTEM -->
-    <div class="sec-hdr">
-      <h2>Solvrik Ecosystem Pillars · Free Public Products</h2>
-      <span>EXPLORE IN STORE</span>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>🎬 1. Solvrik Media &amp; Studio</h3>
-        <p>
-          YouTube, Shorts aur Reels saver + 16 on-device Video &amp; Audio Studio tools (Audio Extractor, Trim, Lo-Fi, Volume Boost, Frame Capture).
-        </p>
-        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Open in Solvrik Store →</a>
-      </div>
-      <div class="card">
-        <h3>🧰 2. Solvrik ToolBox (165+ Tools)</h3>
-        <p>
-          Students aur exam forms ke liye exact KB photo compressor, ID card scanner, PDF merge/split/ink-saver aur 165+ daily utilities.
-        </p>
-        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Open in Solvrik Store →</a>
-      </div>
-      <div class="card">
-        <h3>📚 3. Solvrik All-India Notes</h3>
-        <p>
-          CBSE, 6 State Boards (UP, Bihar, MP, Rajasthan, Haryana, MH), JEE, NEET, CUET aur SSC ki structured study library.
-        </p>
-        <a href="app.html" style="display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none">Open in Solvrik Store →</a>
-      </div>
-    </div>
-
-    <!-- SECTION 3: 2 PRIVATE SPECIAL-ORDER PREMIUM BOTS -->
-    <div class="sec-hdr">
-      <h2>Private &amp; Premium Special-Order Bots</h2>
-      <span>BUILT ON SPECIAL ORDER</span>
-    </div>
-    <div class="grid-2">
-      <div class="card vip">
-        <span class="badge-vip">🔒 PRIVATE SPECIAL ORDER • BOT 01</span>
-        <h3>💎 Paid / VIP Membership &amp; Auto-Access Bot</h3>
-        <p>
-          Creators, Educators aur Communities ke liye custom-built private Telegram bot — jisme automated payment verification, time-limited VIP channel access, expiry reminders aur full admin control panel milta hai.
-        </p>
-        <ul class="list">
-          <li>• Automated UPI / QR Payment &amp; Instant Access Grant</li>
-          <li>• Auto-Expiry &amp; Renewal Alerts for Members</li>
-          <li>• Dedicated Admin Control &amp; Broadcast Suite</li>
-        </ul>
-        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Private VIP Membership Bot order karna hai.')">💬 Order This Bot</button>
-      </div>
-
-      <div class="card vip">
-        <span class="badge-vip">🔒 PRIVATE SPECIAL ORDER • BOT 02</span>
-        <h3>🏢 Custom Enterprise &amp; Coaching Automation Bot</h3>
-        <p>
-          Coaching institutes, agencies aur digital brands ke liye private white-label Telegram bot — custom notes/course vault, force-join verification, lead capture aur 24×7 cloud uptime ke saath.
-        </p>
-        <ul class="list">
-          <li>• Custom Branded Bot Name, Commands &amp; Menus</li>
-          <li>• Protected Study / Digital Asset Delivery Vault</li>
-          <li>• Live User Analytics &amp; Zero-Downtime Cloud Hosting</li>
-        </ul>
-        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Custom Enterprise / Coaching Bot order karna hai.')">💬 Order This Bot</button>
-      </div>
-    </div>
-
-    <!-- SECTION 4: CUSTOM DEVELOPMENT & SERVICES CATALOG -->
-    <div id="order-services" class="sec-hdr">
-      <h2>Order Custom Bot, Website, App &amp; Automation</h2>
-      <span>CUSTOM DEVELOPMENT SERVICES</span>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>🤖 Custom Telegram Bots</h3>
-        <p>Utility bots, Auto-Filter/File bots, Course/Notes delivery bots, Force-Join &amp; Referral bots with full Admin Panel.</p>
-        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Custom Telegram Bot banwana hai.')">🛠️ Order Telegram Bot</button>
-      </div>
-      <div class="card">
-        <h3>🌐 Websites &amp; Installable PWAs</h3>
-        <p>Fast dark/light websites, Coaching &amp; Test portals, Landing pages aur Android/iOS/Desktop installable PWAs.</p>
-        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Custom Website / PWA banwana hai.')">🛠️ Order Website / PWA</button>
-      </div>
-      <div class="card">
-        <h3>📱 Android Apps &amp; Mini Apps</h3>
-        <p>Custom Android APKs, Telegram Mini Apps, Payment/Key verification systems aur 24×7 Cloud Server setup.</p>
-        <button class="cta-sec" style="margin-top:12px;width:100%" onclick="openTg('SolvrikSupportBot', 'Hi Solvrik HQ, mujhe Custom Android App / Mini App banwana hai.')">🛠️ Order App / Mini App</button>
-      </div>
-    </div>
-
-    <!-- EXPLORE STORE CALL TO ACTION -->
-    <section class="explore-banner">
-      <h2>🏪 Ready to Explore All Solvrik Apps, PWAs &amp; Bots?</h2>
+      <h1>Fast Utility Tools, Media Studio &amp; Smart Bots</h1>
       <p>
-        Android APKs download karne, iOS/Windows/Mac par PWAs install karne, Web Mini Apps chalane ya Telegram Bots use karne ke liye <strong>Solvrik Store</strong> mein jaayein.
+        <strong>Solvrik HQ</strong> brings together 165+ everyday student &amp; creator tools, a browser &amp; mobile
+        Media Studio with 16 editing utilities, study notes bots, and custom bot/website/PWA/app development in one place.
       </p>
-      <a class="cta-main" href="app.html">🚀 Visit Solvrik Store Now</a>
-    </section>
-
-    <!-- ZERO-KNOWLEDGE PRIVACY VAULT -->
-    <section class="privacy-vault">
-      <h3>🔒 Solvrik Zero-Knowledge Privacy Guarantee</h3>
-      <div class="grid-3">
-        <div class="pv-item">
-          <b>1. 100% On-Device Processing</b>
-          <span>PWAs, Web Mini Apps aur Android APKs aapke apne device par run hote hain — files server par upload nahi hoti.</span>
-        </div>
-        <div class="pv-item">
-          <b>2. Auto-Purge Bot Workers</b>
-          <span>Telegram bots mein bheji gayi files process hote hi temporary memory se delete ho jaati hain.</span>
-        </div>
-        <div class="pv-item">
-          <b>3. Zero Trackers &amp; Zero Ads</b>
-          <span>Na third-party ad SDKs, na personal data harvesting, aur na koi unnecessary permissions.</span>
-        </div>
+      <div class="cta-row">
+        <a class="btn btn-green" href="media.html">🚀 Launch Media Studio PWA</a>
+        <a class="btn btn-blue" href="app.html">🏪 Explore Solvrik Store</a>
+        <a class="btn btn-purple" href="https://t.me/SolvrikToolsBot" target="_blank" rel="noopener">🧰 Open ToolBox Bot</a>
       </div>
     </section>
 
-    <!-- OFFICIAL SOCIALS & CHANNELS -->
-    <div class="sec-hdr">
-      <h2>Official Social Channels &amp; Direct Links</h2>
-      <span>CONNECT WITH SOLVRIK HQ</span>
-    </div>
-    <div class="grid-4">
-      <div class="soc-tile" onclick="openTg('SolvrikHQ')">
-        <div><strong>Telegram Channel</strong><span>@SolvrikHQ</span></div>
-        <strong style="color:var(--cyan)">↗</strong>
+    <div class="sec-title">Core Solvrik Ecosystem</div>
+    <div class="grid">
+      <div class="card">
+        <h3>🎬 Solvrik Media Studio</h3>
+        <p>Trim, speed, ratio crop, volume boost, audio extraction, and direct media saving via PWA &amp; Android build.</p>
+        <a href="media.html">Open Media Studio →</a>
       </div>
-      <div class="soc-tile" onclick="openTg('SolvrikSupportBot')">
-        <div><strong>Support Desk</strong><span>@SolvrikSupportBot</span></div>
-        <strong style="color:var(--cyan)">↗</strong>
+      <div class="card">
+        <h3>🧰 Solvrik ToolBox (@SolvrikToolsBot)</h3>
+        <p>165+ PDF, image/exam photo KB compressor, text/developer tools, and quick calculators on Telegram.</p>
+        <a href="https://t.me/SolvrikToolsBot" target="_blank" rel="noopener">Open @SolvrikToolsBot →</a>
       </div>
-      <a class="soc-tile" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">
-        <div><strong>Instagram</strong><span>@solvrik.hq</span></div>
-        <strong style="color:var(--cyan)">↗</strong>
-      </a>
-      <a class="soc-tile" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">
-        <div><strong>YouTube Shorts</strong><span>@SolvrikHQ</span></div>
-        <strong style="color:var(--cyan)">↗</strong>
-      </a>
+      <div class="card">
+        <h3>📚 Solvrik Notes (@SolvrikNotesBot)</h3>
+        <p>Organized study notes and exam resources for boards and competitive exams right inside Telegram.</p>
+        <a href="https://t.me/SolvrikNotesBot" target="_blank" rel="noopener">Open @SolvrikNotesBot →</a>
+      </div>
     </div>
 
-    <!-- QUICK ORDER & SUPPORT DESK -->
-    <div class="sec-hdr">
-      <h2>Direct Order &amp; Query Launcher</h2>
-      <span>INSTANT RESPONSE</span>
+    <div class="sec-title">Official Channels &amp; Creator Hub</div>
+    <div class="card">
+      <h3>Follow @SolvrikHQ Everywhere</h3>
+      <p>Daily shorts, tool demos, update alerts, and direct support for custom bot/website/app orders.</p>
+      <div class="social-bar">
+        <a class="btn btn-blue" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">▶️ YouTube (@SolvrikHQ)</a>
+        <a class="btn btn-purple" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">📸 Instagram (@solvrik.hq)</a>
+        <a class="btn btn-green" href="https://t.me/SolvrikHQ" target="_blank" rel="noopener">📢 Telegram (@SolvrikHQ)</a>
+        <a class="btn btn-blue" href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">💬 Support (@SolvrikSupportBot)</a>
+      </div>
     </div>
-    <section class="support-box">
-      <div>
-        <h3>💬 Apna Project Order Ya Query Seedha Bhejein</h3>
-        <p>
-          Topic select karein, apna requirement likhein aur 1-click mein hamare Support Desk par bhejein.
-        </p>
-        <div class="hero-btns">
-          <button class="cta-sec" onclick="openTg('SolvrikSupportBot')">💬 Open Support Chat</button>
-          <a class="cta-sec" href="app.html">🏪 Open Solvrik Store</a>
-        </div>
-      </div>
-      <div class="q-form">
-        <select id="q-topic">
-          <option value="Order Custom Bot">🤖 Order Custom Telegram Bot</option>
-          <option value="Order Website / PWA">🌐 Order Website / Installable PWA</option>
-          <option value="Order Android App">📱 Order Custom Android App</option>
-          <option value="Private VIP Bot">💎 Order Private VIP / Coaching Bot</option>
-          <option value="Support / Feedback">💬 Tool Help / Feedback</option>
-        </select>
-        <input type="text" id="q-msg" placeholder="Apni requirement ya message likhein..." />
-        <button class="btn-store" style="width:100%;padding:11px" onclick="sendQuery()">🚀 Send Order / Query</button>
-      </div>
-    </section>
 
     <footer>
-      <span>© 2026 Solvrik HQ · Built With Privacy &amp; Precision</span>
-      <span><a href="app.html" style="color:var(--cyan);text-decoration:none">Solvrik Store</a> · <a href="https://www.instagram.com/solvrik.hq/" target="_blank" style="color:var(--muted);text-decoration:none">Instagram</a> · <a href="https://www.youtube.com/@SolvrikHQ" target="_blank" style="color:var(--muted);text-decoration:none">YouTube</a></span>
+      <div>© 2026 Solvrik HQ • Built for speed &amp; simplicity</div>
+      <div>
+        <a href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/SolvrikHQ" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">Support</a>
+      </div>
     </footer>
   </div>
-
-  <script>
-    function openTg(user, text) {
-      const clean = user.replace(/^@/, '');
-      const q = text ? `&text=${encodeURIComponent(text)}` : '';
-      window.location.href = `tg://resolve?domain=${clean}${q}`;
-      setTimeout(() => { if (!document.hidden) window.open(`https://telegram.me/${clean}`, '_blank', 'noopener'); }, 900);
-    }
-    function sendQuery() {
-      const t = document.getElementById('q-topic').value;
-      const m = document.getElementById('q-msg').value.trim();
-      openTg('SolvrikSupportBot', m ? `[${t}] ${m}` : `[${t}] Hi Solvrik HQ, mujhe iske baare mein baat karni hai.`);
-    }
-  </script>
 </body>
 </html>
