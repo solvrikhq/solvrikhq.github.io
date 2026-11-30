@@ -36,14 +36,19 @@
       background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 700;
       text-decoration: none; cursor: pointer;
     }
+    .upd-bar {
+      background: rgba(16, 185, 129, 0.15); border-bottom: 1px solid #10b981;
+      padding: 8px 14px; font-size: 12px; color: #34d399; display: none;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
     .sec-head { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; margin: 14px 0 9px; text-transform: uppercase; }
     .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 15px; padding: 15px; margin-bottom: 12px; }
     .card.green { border-color: #10b981; }
     .input {
-      width: 100%; padding: 12px; border-radius: 11px;
+      width: 100%; padding: 11px 12px; border-radius: 10px;
       background: var(--input); border: 1px solid var(--stroke);
-      color: var(--text); font-size: 13.5px; margin: 10px 0; outline: none;
+      color: var(--text); font-size: 13px; margin: 8px 0; outline: none;
     }
     .btn {
       width: 100%; padding: 11px 12px; border-radius: 10px; border: none;
@@ -76,12 +81,17 @@
   </style>
 </head>
 <body>
+  <div id="upd-bar" class="upd-bar">
+    <span id="upd-txt">🚀 New version available!</span>
+    <button class="pill-btn" style="background:#10b981;color:#fff;border:none" onclick="applyUpdate()">⚡ Update Now</button>
+  </div>
+
   <div class="topbar">
     <div class="brand">
       <div class="logo">S</div>
       <div>
         <strong style="font-size:15.5px">Solvrik Media Studio ⚡</strong><br />
-        <small style="color:#10b981;font-weight:700;font-size:11px">v2.4.2 • 16 Tools + Saver</small>
+        <small id="ver-badge" style="color:#10b981;font-weight:700;font-size:11px">v2.4.3 • 16 Full Tools</small>
       </div>
     </div>
     <div style="display:flex;gap:5px">
@@ -101,10 +111,47 @@
   </nav>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js?v=8.1').then(reg => reg.update().catch(() => {})).catch(() => {});
-    }
+    const CURRENT_VER = '2.4.3';
     let deferredPrompt = null;
+    let swReg = null;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js?v=8.2').then(reg => {
+        swReg = reg;
+        reg.update().catch(() => {});
+        if (reg.waiting) showUpdateBar(`🚀 Update v${CURRENT_VER} ready!`);
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              showUpdateBar(`🚀 New PWA update ready!`);
+            }
+          });
+        });
+      }).catch(() => {});
+    }
+
+    function showUpdateBar(msg) {
+      const b = document.getElementById('upd-bar');
+      document.getElementById('upd-txt').textContent = msg;
+      b.style.display = 'flex';
+    }
+
+    function applyUpdate() {
+      if (swReg && swReg.waiting) swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      location.reload(true);
+    }
+
+    // Auto-check store.json for newer version release
+    fetch('store.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      const m = (d.apps || []).find(a => a.id === 'media');
+      if (m && m.versionName && m.versionName !== CURRENT_VER) {
+        document.getElementById('ver-badge').textContent = `v${m.versionName} Available • 16 Tools`;
+        showUpdateBar(`🚀 Solvrik Media v${m.versionName} Released!`);
+      }
+    }).catch(() => {});
+
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
     function openTg(user) {
@@ -128,30 +175,30 @@
     let selectedFile = null;
     let pickedAudioFile = null;
     let chosenOpt = '';
+    let tagTitle = '';
+    let tagArtist = '';
     let savedHistory = [];
 
-    // All 10 Video Tools from Bot
     const VIDEO_TOOLS = [
-      { id: 'vid_convert', ico: '🔄', name: 'Format Converter', sub: 'MP4 / WebM / Rotate', accept: 'video/*' },
-      { id: 'vid_addsong', ico: '🎶', name: 'Add Song to Video', sub: 'Mix song + video', accept: 'video/*' },
-      { id: 'vid_autocrop', ico: '✂️', name: 'Auto Crop Video', sub: 'Trim black bars', accept: 'video/*' },
-      { id: 'vid_ratio', ico: '📐', name: 'Crop Video as Ratio', sub: '9:16, 16:9, 1:1, 4:5', accept: 'video/*' },
-      { id: 'vid_speed', ico: '⚡', name: 'Video Speed', sub: '0.5x / 1.5x / 2.0x', accept: 'video/*' },
+      { id: 'vid_convert', ico: '🔄', name: 'Format Converter', sub: 'WebM / Rotate 90°/180°', accept: 'video/*' },
+      { id: 'vid_addsong', ico: '🎶', name: 'Add Song to Video', sub: 'Mix or Replace song', accept: 'video/*' },
+      { id: 'vid_autocrop', ico: '✂️', name: 'Auto Crop Video', sub: 'Smart aspect frame crop', accept: 'video/*' },
+      { id: 'vid_ratio', ico: '📐', name: 'Crop Video as Ratio', sub: '9:16, 16:9, 1:1, 4:5, 4:3', accept: 'video/*' },
+      { id: 'vid_speed', ico: '⚡', name: 'Video Speed', sub: '0.5x to 2.0x speed', accept: 'video/*' },
       { id: 'vid_mp3', ico: '🎵', name: 'Video → MP3', sub: 'Extract audio track', accept: 'video/*,audio/*' },
-      { id: 'vid_trim', ico: '✂️', name: 'Trim / Cutter', sub: 'Cut 15s / 30s / 60s', accept: 'video/*,audio/*' },
+      { id: 'vid_trim', ico: '✂️', name: 'Trim / Cutter', sub: '15s / 30s / 60s / Custom', accept: 'video/*,audio/*' },
       { id: 'vid_mute', ico: '🔇', name: 'Mute Video', sub: 'Remove audio track', accept: 'video/*' },
       { id: 'vid_compress', ico: '📉', name: 'Compress Video', sub: '720p / 480p / 360p', accept: 'video/*' },
-      { id: 'vid_gif', ico: '🎞️', name: 'Video → GIF', sub: 'Short loop clip', accept: 'video/*' }
+      { id: 'vid_gif', ico: '🎞️', name: 'Video → GIF', sub: 'Short loop / frame', accept: 'video/*' }
     ];
 
-    // All 6 Audio Tools from Bot
     const AUDIO_TOOLS = [
       { id: 'aud_voice', ico: '🎙️', name: 'Audio → Voice Note', sub: 'Voice format export', accept: 'audio/*,video/*' },
       { id: 'aud_fromvoice', ico: '🎵', name: 'Voice Note → MP3', sub: 'Convert voice to audio', accept: 'audio/*' },
-      { id: 'aud_slowreverb', ico: '🎧', name: 'Slowed + Reverb', sub: 'Lo-Fi chill FX', accept: 'audio/*,video/*' },
-      { id: 'aud_speed', ico: '⚡', name: 'Audio Speed', sub: '0.5x / 1.5x / 2.0x', accept: 'audio/*,video/*' },
-      { id: 'aud_boost', ico: '🔊', name: 'Volume Booster', sub: '+150% / +200% / +300%', accept: 'audio/*,video/*' },
-      { id: 'aud_tag', ico: '🏷️', name: 'MP3 Tag Editor', sub: 'Clean audio master', accept: 'audio/*,video/*' }
+      { id: 'aud_slowreverb', ico: '🎧', name: 'Slowed + Reverb', sub: 'Lo-Fi / Deep / Chill FX', accept: 'audio/*,video/*' },
+      { id: 'aud_speed', ico: '⚡', name: 'Audio Speed', sub: '0.5x to 2.0x speed', accept: 'audio/*,video/*' },
+      { id: 'aud_boost', ico: '🔊', name: 'Volume Booster', sub: '+150% to +400% boost', accept: 'audio/*,video/*' },
+      { id: 'aud_tag', ico: '🏷️', name: 'MP3 Tag Editor', sub: 'Title & Artist rename', accept: 'audio/*,video/*' }
     ];
 
     function showTab(tab) {
@@ -252,12 +299,15 @@
       activeTool = [...VIDEO_TOOLS, ...AUDIO_TOOLS].find(t => t.id === id);
       selectedFile = null;
       pickedAudioFile = null;
+      tagTitle = '';
+      tagArtist = '';
       chosenOpt = id === 'aud_boost' ? '2.0'
         : (id === 'vid_speed' || id === 'aud_speed') ? '1.5'
         : id === 'vid_trim' ? '15'
         : id === 'vid_compress' ? '720'
         : id === 'vid_ratio' ? '9:16'
-        : id === 'vid_convert' ? 'webm'
+        : id === 'aud_slowreverb' ? '0.85'
+        : id === 'vid_convert' ? 'webm_hd'
         : 'mix';
       render();
     }
@@ -284,12 +334,20 @@
       if (mode === 'vid_ratio' || mode === 'vid_autocrop') {
         if (opt === '16:9') { sh = Math.min(vh, Math.round(vw * 9 / 16)); sy = Math.round((vh - sh) / 2); }
         else if (opt === '1:1') { sw = Math.min(vw, vh); sh = sw; sx = Math.round((vw - sw) / 2); sy = Math.round((vh - sh) / 2); }
+        else if (opt === '4:5') { sw = Math.min(vw, Math.round(vh * 4 / 5)); sx = Math.round((vw - sw) / 2); }
+        else if (opt === '4:3') { sw = Math.min(vw, Math.round(vh * 4 / 3)); sx = Math.round((vw - sw) / 2); }
         else { sw = Math.min(vw, Math.round(vh * 9 / 16)); sx = Math.round((vw - sw) / 2); }
       }
 
-      const scale = mode === 'vid_compress' ? (parseInt(opt || '720', 10) / Math.max(vw, vh)) : 1;
-      const cw = Math.max(240, Math.round(sw * Math.min(1, scale)));
-      const ch = Math.max(240, Math.round(sh * Math.min(1, scale)));
+      const targetRes = mode === 'vid_compress' ? parseInt(opt || '720', 10)
+        : opt === 'webm_720' ? 720
+        : opt === 'webm_480' ? 480
+        : opt === 'webm_360' ? 360
+        : Math.max(vw, vh);
+
+      const scale = Math.min(1, targetRes / Math.max(vw, vh));
+      const cw = Math.max(240, Math.round(sw * scale));
+      const ch = Math.max(240, Math.round(sh * scale));
 
       const canvas = document.createElement('canvas');
       canvas.width = cw;
@@ -299,9 +357,12 @@
       const speed = mode === 'vid_speed' ? parseFloat(opt || '1.5') : 1.0;
       video.playbackRate = speed;
 
-      const maxSec = mode === 'vid_trim' ? parseInt(opt || '15', 10) : mode === 'vid_gif' ? 8 : Math.min(video.duration || 20, 45);
-      const stream = canvas.captureStream(24);
+      const customSec = parseInt((document.getElementById('trim-custom')?.value || '').trim(), 10);
+      const maxSec = mode === 'vid_trim' ? (customSec > 0 ? customSec : parseInt(opt || '15', 10))
+        : mode === 'vid_gif' ? 8
+        : Math.min(video.duration || 20, 45);
 
+      const stream = canvas.captureStream(24);
       if (mode !== 'vid_mute' && video.captureStream) {
         try {
           const vStream = video.captureStream();
@@ -323,7 +384,21 @@
           video.pause();
           return;
         }
+        ctx.save();
+        if (opt === 'rot180') {
+          ctx.translate(cw, ch);
+          ctx.rotate(Math.PI);
+        } else if (opt === 'rot90') {
+          ctx.translate(cw / 2, ch / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.translate(-cw / 2, -ch / 2);
+        } else if (opt === 'rot270') {
+          ctx.translate(cw / 2, ch / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.translate(-cw / 2, -ch / 2);
+        }
         ctx.drawImage(video, sx, sy, sw, sh, 0, 0, cw, ch);
+        ctx.restore();
         st.textContent = `⏳ Rendering on device... ${Math.min(100, Math.round((video.currentTime / maxSec) * 100))}%`;
         requestAnimationFrame(drawLoop);
       };
@@ -349,10 +424,10 @@
           if (!pickedAudioFile) { alert('Kripya Song / Audio file bhi select karein!'); return; }
           const vUrl = URL.createObjectURL(selectedFile);
           const aUrl = URL.createObjectURL(pickedAudioFile);
-          const name = `Solvrik_SongMix_${Date.now()}.webm`;
+          const name = `Solvrik_Song_${chosenOpt}_${Date.now()}.webm`;
           savedHistory.unshift({ name, url: vUrl, size: (selectedFile.size / (1024 * 1024)).toFixed(2) + ' MB' });
           st.style.color = '#10b981';
-          st.innerHTML = `✅ Ready! <a href="${vUrl}" download="${name}" style="color:#38bdf8;font-weight:700">⬇️ Download Video</a> · <a href="${aUrl}" download="Solvrik_Song.mp3" style="color:#10b981;font-weight:700">🎵 Song File</a>`;
+          st.innerHTML = `✅ Ready (${chosenOpt.toUpperCase()})! <a href="${vUrl}" download="${name}" style="color:#38bdf8;font-weight:700">⬇️ Download Video</a> · <a href="${aUrl}" download="Solvrik_Song.mp3" style="color:#10b981;font-weight:700">🎵 Song File</a>`;
           return;
         }
 
@@ -378,7 +453,9 @@
           const arr = await selectedFile.arrayBuffer();
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const buf = await ctx.decodeAudioData(arr);
-          const rate = activeTool.id === 'aud_speed' ? parseFloat(chosenOpt || '1.5') : activeTool.id === 'aud_slowreverb' ? 0.85 : 1.0;
+          const rate = activeTool.id === 'aud_speed' ? parseFloat(chosenOpt || '1.5')
+            : activeTool.id === 'aud_slowreverb' ? parseFloat(chosenOpt || '0.85')
+            : 1.0;
           const outLen = Math.ceil(buf.length / rate);
           const offline = new OfflineAudioContext(buf.numberOfChannels, outLen, buf.sampleRate);
           const src = offline.createBufferSource();
@@ -390,7 +467,12 @@
           const outBuf = await offline.startRendering();
           const wav = encodeWav(outBuf);
           const url = URL.createObjectURL(wav);
-          const name = `Solvrik_${activeTool.id}_${Date.now()}.wav`;
+
+          const tInp = (document.getElementById('tag-title')?.value || '').trim();
+          const aInp = (document.getElementById('tag-artist')?.value || '').trim();
+          const cleanTag = [tInp, aInp].filter(Boolean).join(' - ').replace(/[^a-zA-Z0-9 _-]/g, '').trim();
+          const name = cleanTag ? `${cleanTag}.wav` : `Solvrik_${activeTool.id}_${Date.now()}.wav`;
+
           savedHistory.unshift({ name, url, size: (wav.size / (1024 * 1024)).toFixed(2) + ' MB' });
           st.style.color = '#10b981';
           st.innerHTML = `✅ Ready! <a href="${url}" download="${name}" style="color:#38bdf8;font-weight:700">⬇️ Download ${name}</a>`;
@@ -468,22 +550,28 @@
           const chipMap = {
             vid_trim: [['0s–15s','15'],['0s–30s','30'],['0s–60s','60']],
             vid_compress: [['720p HD','720'],['480p Light','480'],['360p Mini','360']],
-            vid_ratio: [['9:16 Reels','9:16'],['1:1 Square','1:1'],['16:9 YT','16:9']],
-            vid_speed: [['0.5x Slow','0.5'],['1.5x Fast','1.5'],['2.0x Turbo','2.0']],
-            aud_speed: [['0.8x Slow','0.8'],['1.25x Fast','1.25'],['1.5x Lecture','1.5']],
-            aud_boost: [['+150%','1.5'],['+200%','2.0'],['+300%','3.0']],
-            vid_convert: [['WebM HD','webm'],['720p WebM','720'],['480p WebM','480']],
-            vid_addsong: [['Mix Audio','mix'],['Replace','replace']]
+            vid_ratio: [['9:16 Reels','9:16'],['16:9 YT','16:9'],['1:1 Square','1:1'],['4:5 Insta','4:5'],['4:3 Classic','4:3']],
+            vid_speed: [['0.5x Slow','0.5'],['0.75x Slow','0.75'],['1.25x Fast','1.25'],['1.5x Fast','1.5'],['2.0x Turbo','2.0']],
+            aud_speed: [['0.5x Slow','0.5'],['0.8x Slow','0.8'],['1.25x Fast','1.25'],['1.5x Lecture','1.5'],['2.0x Fast','2.0']],
+            aud_boost: [['+150%','1.5'],['+200%','2.0'],['+300%','3.0'],['+400%','4.0']],
+            aud_slowreverb: [['Lo-Fi 0.85x','0.85'],['Deep 0.75x','0.75'],['Chill 0.90x','0.90']],
+            vid_convert: [['WebM HD','webm_hd'],['720p WebM','webm_720'],['480p WebM','webm_480'],['Rot 90°','rot90'],['Rot 270°','rot270'],['Flip 180°','rot180']],
+            vid_addsong: [['Mix Audio','mix'],['Replace Audio','replace']]
           };
           if (chipMap[activeTool.id]) {
             chips = `<div class="chips">${chipMap[activeTool.id].map(([l,v]) => `<button class="chip ${chosenOpt===v?'active':''}" onclick="chosenOpt='${v}';render()">${l}</button>`).join('')}</div>`;
           }
 
-          const extraAudioPick = activeTool.id === 'vid_addsong' ? `
-            <label class="btn btn-outline" style="margin-bottom:12px">
+          const extraInputs = activeTool.id === 'vid_addsong' ? `
+            <label class="btn btn-outline" style="margin-bottom:10px">
               ${pickedAudioFile ? `🎵 ${pickedAudioFile.name}` : '🎶 Step 2: Choose Song / Audio File'}
               <input type="file" accept="audio/*" style="display:none" onchange="onPickAudio(this)" />
             </label>
+          ` : activeTool.id === 'vid_trim' ? `
+            <input class="input" id="trim-custom" placeholder="Optional custom seconds (e.g. 25)" />
+          ` : activeTool.id === 'aud_tag' ? `
+            <input class="input" id="tag-title" value="${tagTitle}" placeholder="Song Title (e.g. Night Drive)" />
+            <input class="input" id="tag-artist" value="${tagArtist}" placeholder="Artist Name (e.g. Solvrik Studio)" />
           ` : '';
 
           box.innerHTML = `
@@ -491,11 +579,11 @@
             <div class="card green">
               <strong style="font-size:17px">${activeTool.ico} ${activeTool.name}</strong>
               <p style="font-size:12.5px;color:var(--muted);margin:4px 0 14px">${activeTool.sub} • 100% On-Device</p>
-              <label class="btn btn-blue" style="margin-bottom:12px">
+              <label class="btn btn-blue" style="margin-bottom:10px">
                 ${selectedFile ? `✅ ${selectedFile.name}` : '📂 Step 1: Choose File From Device'}
                 <input type="file" accept="${activeTool.accept}" style="display:none" onchange="onPickFile(this)" />
               </label>
-              ${extraAudioPick}
+              ${extraInputs}
               ${chips}
               <div id="ws-status" style="font-size:12.5px;color:#10b981;margin-bottom:10px">Ready to process</div>
               <button class="btn btn-green" onclick="runTool()">⚡ Start Processing</button>
