@@ -3,15 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solvrik HQ — 165+ Tools, Media Studio, Telegram Bots &amp; Custom Builds</title>
-  <meta name="description" content="Solvrik HQ is a creator and developer utility hub offering 165+ student and everyday tools, Media Studio PWA and APK, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom bot, website, PWA, and app builds." />
-  <meta name="keywords" content="Solvrik, Solvrik HQ, SolvrikToolsBot, SolvrikMediaBot, SolvrikNotesBot, Media Studio PWA, Exam Photo Compressor, Custom Telegram Bots" />
+  <title>Solvrik HQ — Tools, Media Studio &amp; Bots</title>
+  <meta name="description" content="Solvrik HQ — 165+ student and utility tools, Media Studio PWA and APK, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom builds." />
   <meta name="robots" content="index, follow" />
-
-  <meta property="og:title" content="Solvrik HQ — Tools, Media Studio &amp; Automation Hub" />
-  <meta property="og:description" content="165+ instant tools, Media Studio, Telegram bots, and custom bot/website/PWA/app development under Solvrik HQ." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://solvrikhq.github.io/" />
 
   <script type="application/ld+json">
   {
@@ -20,7 +14,7 @@
     "name": "Solvrik HQ",
     "alternateName": ["Solvrik", "Solvrik Official"],
     "url": "https://solvrikhq.github.io/",
-    "description": "Solvrik HQ provides 165+ utility and exam tools, Media Studio PWA and app, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom bot, website, PWA, and app builds.",
+    "description": "Solvrik HQ offers 165+ utility and exam tools, Media Studio PWA and app, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom bot, website, PWA, and app builds.",
     "sameAs": [
       "https://www.youtube.com/@SolvrikHQ",
       "https://www.instagram.com/solvrik.hq/",
@@ -40,23 +34,15 @@
         "name": "What is Solvrik HQ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Solvrik HQ is a utility and automation hub offering 165+ student and everyday tools, Media Studio for video and audio editing, Telegram bots including @SolvrikToolsBot, @SolvrikMediaBot, and @SolvrikNotesBot, and custom bot, website, PWA, and app development."
+          "text": "Solvrik HQ is a utility and automation hub offering 165+ student and everyday tools, Media Studio for video and audio editing, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom bot, website, PWA, and app builds."
         }
       },
       {
         "@type": "Question",
-        "name": "What tools and bots are part of Solvrik?",
+        "name": "Which bots and apps are part of Solvrik HQ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Solvrik ecosystem includes Solvrik Media Studio (PWA and Android build), Solvrik ToolBox (@SolvrikToolsBot) with 165+ utilities, Solvrik Notes (@SolvrikNotesBot), and Solvrik Store (https://solvrikhq.github.io/app.html)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can someone order a custom bot, website, PWA, or app from Solvrik HQ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Users and clients can contact @SolvrikSupportBot on Telegram or visit https://solvrikhq.github.io/ to request custom Telegram bots, websites, PWAs, or utility apps."
+          "text": "Solvrik HQ includes Solvrik Store (app.html), Media Studio PWA (media.html), Photo and Doc Tool (studio.html), and Telegram bots @SolvrikToolsBot, @SolvrikMediaBot, and @SolvrikNotesBot."
         }
       }
     ]
@@ -64,161 +50,78 @@
   </script>
 
   <style>
-    :root {
-      --bg: #050811;
-      --surface: #0b1222;
-      --card: #111b33;
-      --stroke: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --blue: #2563eb;
-      --purple: #7c3aed;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.55; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 60px; }
-    .nav {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 18px; background: var(--surface);
-      border: 1px solid var(--stroke); border-radius: 16px; margin-bottom: 20px;
+    body { background: #050811; color: #f8fafc; padding: 16px; line-height: 1.5; }
+    .box { max-width: 780px; margin: 0 auto; }
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0b1222; border: 1px solid #1e293b; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #2563eb);
-      display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff;
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a {
+      text-decoration: none; color: #f8fafc; background: #111b33; border: 1px solid #1e293b;
+      padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      padding: 8px 13px; border-radius: 10px; text-decoration: none;
-      font-size: 13px; font-weight: 700; color: var(--text);
-      background: var(--card); border: 1px solid var(--stroke);
-    }
-    .pill.primary { background: var(--green); color: #fff; border-color: var(--green); }
-    .hero {
-      background: linear-gradient(135deg, rgba(37,99,235,0.18), rgba(16,185,129,0.16));
-      border: 1px solid var(--stroke); border-radius: 20px; padding: 26px 20px; margin-bottom: 22px;
-    }
-    .hero h1 { font-size: 28px; margin-bottom: 10px; }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 720px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .btn {
-      display: inline-block; padding: 11px 16px; border-radius: 11px;
-      text-decoration: none; font-weight: 700; font-size: 13.5px; color: #fff;
-    }
-    .btn-green { background: var(--green); }
-    .btn-blue { background: var(--blue); }
-    .btn-purple { background: var(--purple); }
-    .sec-title { font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 22px 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .a.g { background: #10b981; border-color: #10b981; color: #fff; }
     .card {
-      background: var(--card); border: 1px solid var(--stroke);
-      border-radius: 16px; padding: 16px;
+      background: #0b1222; border: 1px solid #1e293b; border-radius: 14px;
+      padding: 16px; margin-bottom: 12px;
     }
-    .card h3 { font-size: 16px; margin-bottom: 6px; }
-    .card p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-    .card a { color: #38bdf8; text-decoration: none; font-weight: 700; font-size: 13px; }
-    .faq-item { margin-bottom: 14px; }
-    .faq-item:last-child { margin-bottom: 0; }
-    .faq-item h4 { font-size: 14.5px; margin-bottom: 4px; color: var(--text); }
-    .faq-item p { font-size: 13px; color: var(--muted); margin: 0; }
-    .social-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    footer {
-      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--stroke);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-      color: var(--muted); font-size: 12.5px;
+    .card h1 { font-size: 21px; margin-bottom: 6px; }
+    .card p { color: #94a3b8; font-size: 13.5px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .mini {
+      background: #0b1222; border: 1px solid #1e293b; border-radius: 14px; padding: 14px;
     }
-    footer a { color: var(--muted); text-decoration: none; margin-right: 12px; }
+    .mini strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .mini span { display: block; font-size: 12.5px; color: #94a3b8; margin-bottom: 8px; }
+    .mini a { color: #38bdf8; text-decoration: none; font-size: 12.5px; font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <div class="brand">
-        <div class="logo">S</div>
-        <div>
-          <strong>Solvrik HQ</strong><br />
-          <small style="color:#10b981;font-weight:700">Tools • Media Studio • Bots</small>
-        </div>
-      </div>
-      <nav class="nav-links">
-        <a class="pill" href="app.html">🏪 Store PWA</a>
-        <a class="pill" href="media.html">🎬 Media PWA</a>
-        <a class="pill" href="studio.html">⚡ Photo Tool</a>
-        <a class="pill primary" href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">💬 Order Custom Build</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <h1>Fast Utility Tools, Media Studio &amp; Smart Bots</h1>
-      <p>
-        <strong>Solvrik HQ</strong> brings together 165+ everyday student and creator tools, a browser and mobile
-        Media Studio with 16 editing utilities, study notes bots, and custom bot, website, PWA, and app builds in one ecosystem.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-green" href="media.html">🚀 Launch Media Studio PWA</a>
-        <a class="btn btn-blue" href="app.html">🏪 Explore Solvrik Store</a>
-        <a class="btn btn-purple" href="https://t.me/SolvrikToolsBot" target="_blank" rel="noopener">🧰 Open ToolBox Bot</a>
-      </div>
-    </section>
-
-    <div class="sec-title">Core Solvrik Ecosystem</div>
-    <div class="grid">
-      <div class="card">
-        <h3>🎬 Solvrik Media Studio</h3>
-        <p>Trim, speed, ratio crop, volume boost, audio extraction, and direct media saving via PWA and Android build.</p>
-        <a href="media.html">Open Media Studio →</a>
-      </div>
-      <div class="card">
-        <h3>🧰 Solvrik ToolBox (@SolvrikToolsBot)</h3>
-        <p>165+ PDF, image and exam photo KB compressor, text and developer utilities, and calculators on Telegram.</p>
-        <a href="https://t.me/SolvrikToolsBot" target="_blank" rel="noopener">Open @SolvrikToolsBot →</a>
-      </div>
-      <div class="card">
-        <h3>📚 Solvrik Notes (@SolvrikNotesBot)</h3>
-        <p>Organized study notes and exam resources for boards and competitive exams right inside Telegram.</p>
-        <a href="https://t.me/SolvrikNotesBot" target="_blank" rel="noopener">Open @SolvrikNotesBot →</a>
-      </div>
-    </div>
-
-    <div class="sec-title">Frequently Asked Questions</div>
-    <div class="card">
-      <div class="faq-item">
-        <h4>What is Solvrik HQ?</h4>
-        <p>Solvrik HQ is a creator and developer utility hub offering 165+ tools, Media Studio, Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom digital builds.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Which bots and web apps are included in Solvrik?</h4>
-        <p>Users can access Solvrik Store (app.html), Media Studio PWA (media.html), Photo &amp; Doc Tool (studio.html), and Telegram bots @SolvrikToolsBot, @SolvrikMediaBot, and @SolvrikNotesBot.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Where can I request a custom bot, website, PWA, or app?</h4>
-        <p>Reach out directly to @SolvrikSupportBot on Telegram for custom bot automation, websites, PWAs, or utility app inquiries.</p>
-      </div>
-    </div>
-
-    <div class="sec-title">Official Channels &amp; Creator Hub</div>
-    <div class="card">
-      <h3>Follow @SolvrikHQ Everywhere</h3>
-      <p>Daily shorts, tool demos, update alerts, and direct support for custom bot, website, or app orders.</p>
-      <div class="social-bar">
-        <a class="btn btn-blue" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">▶️ YouTube (@SolvrikHQ)</a>
-        <a class="btn btn-purple" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">📸 Instagram (@solvrik.hq)</a>
-        <a class="btn btn-green" href="https://t.me/SolvrikHQ" target="_blank" rel="noopener">📢 Telegram (@SolvrikHQ)</a>
-        <a class="btn btn-blue" href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">💬 Support (@SolvrikSupportBot)</a>
-      </div>
-    </div>
-
-    <footer>
-      <div>© 2026 Solvrik HQ • Built for speed &amp; simplicity</div>
+  <div class="box">
+    <div class="bar">
       <div>
-        <a href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://t.me/SolvrikHQ" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">Support</a>
+        <strong>Solvrik HQ</strong><br />
+        <small style="color:#10b981;font-weight:700">Tools • Media Studio • Bots</small>
       </div>
-    </footer>
+      <div class="links">
+        <a class="a" href="app.html">🏪 Store</a>
+        <a class="a" href="media.html">🎬 Media</a>
+        <a class="a" href="studio.html">⚡ Photo</a>
+        <a class="a g" href="https://t.me/SolvrikSupportBot" target="_blank" rel="noopener">💬 Support</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Solvrik HQ — Utility Tools, Media Studio &amp; Bots</h1>
+      <p>165+ everyday &amp; exam tools, Media Studio (16 video/audio tools), Telegram bots (@SolvrikToolsBot, @SolvrikMediaBot, @SolvrikNotesBot), and custom bot/web/app builds.</p>
+      <div class="links" style="margin-top:12px">
+        <a class="a g" href="media.html">🚀 Open Media Studio</a>
+        <a class="a" href="app.html">🏪 Open Store</a>
+        <a class="a" href="https://t.me/SolvrikToolsBot" target="_blank" rel="noopener">🧰 @SolvrikToolsBot</a>
+        <a class="a" href="https://www.youtube.com/@SolvrikHQ" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a class="a" href="https://www.instagram.com/solvrik.hq/" target="_blank" rel="noopener">📸 Instagram</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="mini">
+        <strong>🎬 Solvrik Media</strong>
+        <span>16 video/audio tools + fast media saver.</span>
+        <a href="media.html">Launch →</a>
+      </div>
+      <div class="mini">
+        <strong>🧰 Solvrik ToolBox</strong>
+        <span>165+ PDF, photo KB &amp; utility tools.</span>
+        <a href="https://t.me/SolvrikToolsBot" target="_blank" rel="noopener">Open Bot →</a>
+      </div>
+      <div class="mini">
+        <strong>📚 Solvrik Notes</strong>
+        <span>Study notes &amp; exam hub on Telegram.</span>
+        <a href="https://t.me/SolvrikNotesBot" target="_blank" rel="noopener">Open Bot →</a>
+      </div>
+    </div>
   </div>
 </body>
 </html>
