@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvrik HQ — Key Verification</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body {
+      background: #050811; color: #f8fafc; min-height: 100vh;
+      display: grid; place-items: center; padding: 16px;
+    }
+    .card {
+      max-width: 420px; width: 100%; background: #0f172a;
+      border: 1px solid #1e293b; border-radius: 18px; padding: 24px; text-align: center;
+    }
+    h2 { font-size: 20px; margin-bottom: 8px; }
+    p { color: #94a3b8; font-size: 13.5px; margin-bottom: 18px; line-height: 1.5; }
+    .btn {
+      display: block; width: 100%; padding: 13px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 14.5px;
+    }
+    .code {
+      background: #050811; border: 1px dashed #334155; padding: 10px;
+      border-radius: 10px; font-family: monospace; font-size: 14px;
+      color: #38bdf8; margin-bottom: 16px; word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>✅ Verification Step Complete!</h2>
+    <p id="desc">Neeche button dabakar apne Telegram bot mein 24-Hour Free Access activate karein.</p>
+    <div class="code" id="tokenBox">Checking key...</div>
+    <a class="btn" id="openBtn" href="https://t.me/SolvrikHQ">🚀 Activate 24-Hour Key</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const bot = (params.get("bot") || "SolvrikToolsBot").replace(/^@/, "");
+    const token = (params.get("token") || "").trim();
+
+    if (token) {
+      document.getElementById("tokenBox").textContent = "KEY-" + token;
+      const tgDeepLink = `tg://resolve?domain=${bot}&start=key_${encodeURIComponent(token)}`;
+      const tgWebLink = `https://t.me/${bot}?start=key_${encodeURIComponent(token)}`;
+      const btn = document.getElementById("openBtn");
+      btn.href = tgWebLink;
+      btn.onclick = function () {
+        window.location.href = tgDeepLink;
+      };
+    } else {
+      document.getElementById("tokenBox").textContent = "Invalid or Expired Link";
+      document.getElementById("desc").textContent = "Dubara bot mein jaakar naya key link generate karein.";
+    }
+  </script>
+</body>
+</html>
