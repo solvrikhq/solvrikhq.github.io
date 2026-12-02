@@ -31,28 +31,35 @@
 <body>
   <div class="card">
     <h2>✅ Verification Step Complete!</h2>
-    <p id="desc">Neeche button dabakar apne Telegram bot mein 24-Hour Free Access activate karein.</p>
+    <p id="desc">Neeche button dabakar apna 24-Hour Access activate karein.</p>
     <div class="code" id="tokenBox">Checking key...</div>
-    <a class="btn" id="openBtn" href="https://t.me/SolvrikHQ">🚀 Activate 24-Hour Key</a>
+    <a class="btn" id="openBtn" href="https://solvrikhq.github.io/">🚀 Activate 24-Hour Key</a>
   </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
+    const appTarget = (params.get("app") || "").trim().toLowerCase();
     const bot = (params.get("bot") || "SolvrikToolsBot").replace(/^@/, "");
     const token = (params.get("token") || "").trim();
+    const btn = document.getElementById("openBtn");
 
-    if (token) {
+    if (token && appTarget === "media") {
+      document.getElementById("tokenBox").textContent = "APP-KEY-" + token;
+      document.getElementById("desc").textContent = "Neeche button dabakar Solvrik Media App mein 24-Hour Access unlock karein.";
+      const appDeepLink = `solvrikmedia://key?token=${encodeURIComponent(token)}`;
+      btn.href = appDeepLink;
+      btn.textContent = "📱 Activate in Solvrik Media App";
+    } else if (token) {
       document.getElementById("tokenBox").textContent = "KEY-" + token;
       const tgDeepLink = `tg://resolve?domain=${bot}&start=key_${encodeURIComponent(token)}`;
       const tgWebLink = `https://t.me/${bot}?start=key_${encodeURIComponent(token)}`;
-      const btn = document.getElementById("openBtn");
       btn.href = tgWebLink;
       btn.onclick = function () {
         window.location.href = tgDeepLink;
       };
     } else {
       document.getElementById("tokenBox").textContent = "Invalid or Expired Link";
-      document.getElementById("desc").textContent = "Dubara bot mein jaakar naya key link generate karein.";
+      document.getElementById("desc").textContent = "Dubara app ya bot mein jaakar naya key link generate karein.";
     }
   </script>
 </body>
