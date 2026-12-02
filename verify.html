@@ -46,17 +46,11 @@
     if (token && appTarget === "media") {
       document.getElementById("tokenBox").textContent = "APP-KEY-" + token;
       document.getElementById("desc").textContent = "Neeche button dabakar Solvrik Media App mein 24-Hour Access unlock karein.";
-      const appDeepLink = `solvrikmedia://key?token=${encodeURIComponent(token)}`;
-      btn.href = appDeepLink;
+      btn.href = `solvrikmedia://key?token=${encodeURIComponent(token)}`;
       btn.textContent = "📱 Activate in Solvrik Media App";
     } else if (token) {
       document.getElementById("tokenBox").textContent = "KEY-" + token;
-      const tgDeepLink = `tg://resolve?domain=${bot}&start=key_${encodeURIComponent(token)}`;
-      const tgWebLink = `https://t.me/${bot}?start=key_${encodeURIComponent(token)}`;
-      btn.href = tgWebLink;
-      btn.onclick = function () {
-        window.location.href = tgDeepLink;
-      };
+      btn.href = `https://t.me/${bot}?start=key_${encodeURIComponent(token)}`;
     } else {
       document.getElementById("tokenBox").textContent = "Invalid or Expired Link";
       document.getElementById("desc").textContent = "Dubara app ya bot mein jaakar naya key link generate karein.";
